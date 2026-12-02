@@ -1,0 +1,10 @@
+table,rows,columns,missing_cells,exact_duplicates,memory_mb
+customers,30490,5,0,0,10.65
+geolocation,10653,5,0,0,2.08
+order_items,34555,7,0,0,12.09
+order_payments,32001,5,0,0,5.49
+order_reviews,30448,7,48248,0,12.97
+orders,30490,8,1730,0,18.07
+products,12895,9,781,0,2.66
+sellers,1484,4,0,0,0.39
+category_translation,72,2,0,0,0.01

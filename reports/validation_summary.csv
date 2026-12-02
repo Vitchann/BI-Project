@@ -1,0 +1,57 @@
+check,violations,status
+customers schema mismatch,0,PASS
+geolocation schema mismatch,0,PASS
+order_items schema mismatch,0,PASS
+order_payments schema mismatch,0,PASS
+order_reviews schema mismatch,0,PASS
+orders schema mismatch,0,PASS
+products schema mismatch,0,PASS
+sellers schema mismatch,0,PASS
+category_translation schema mismatch,0,PASS
+customers duplicate key,0,PASS
+customers missing key,0,PASS
+orders duplicate key,0,PASS
+orders missing key,0,PASS
+order_items duplicate key,0,PASS
+order_items missing key,0,PASS
+order_payments duplicate key,0,PASS
+order_payments missing key,0,PASS
+order_reviews duplicate key,0,PASS
+order_reviews missing key,0,PASS
+products duplicate key,0,PASS
+products missing key,0,PASS
+sellers duplicate key,0,PASS
+sellers missing key,0,PASS
+category_translation duplicate key,0,PASS
+category_translation missing key,0,PASS
+geolocation duplicate key,0,PASS
+geolocation missing key,0,PASS
+orders.customer_id FK,0,PASS
+order_items.order_id FK,0,PASS
+order_items.product_id FK,0,PASS
+order_items.seller_id FK,0,PASS
+order_payments.order_id FK,0,PASS
+order_reviews.order_id FK,0,PASS
+purchase date range,0,PASS
+order_purchase_timestamp before order_approved_at,0,PASS
+order_purchase_timestamp before order_delivered_carrier_date,0,PASS
+order_delivered_carrier_date before order_delivered_customer_date,13,WARNING
+order_items.price negative or missing,0,PASS
+order_items.freight_value negative or missing,0,PASS
+order_payments.payment_value negative or missing,0,PASS
+order_payments.payment_installments negative or missing,0,PASS
+review score outside 1–5,0,PASS
+category coverage,0,PASS
+customers ZIP format,0,PASS
+sellers ZIP format,0,PASS
+geolocation ZIP format,0,PASS
+customers geographic coverage,86,WARNING
+sellers geographic coverage,6,WARNING
+orders row count change,0,PASS
+order_items row count change,0,PASS
+order_payments row count change,0,PASS
+order_reviews row count change,0,PASS
+price total changed,0,PASS
+freight_value total changed,0,PASS
+payment_value total changed,0,PASS
+order status distribution changed,0,PASS

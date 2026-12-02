@@ -1,0 +1,9 @@
+table,action,affected
+customers,remove exact duplicates,0
+products,remove exact duplicates,0
+sellers,remove exact duplicates,0
+category_translation,remove exact duplicates,0
+geolocation,remove exact duplicates,233153
+products,missing category to unknown,259
+category_translation,add fallback labels,1
+geolocation,aggregate valid coordinates by ZIP and modal city/state,611600
