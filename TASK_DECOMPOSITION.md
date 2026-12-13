@@ -36,10 +36,10 @@
 | V18 | [ ] | Orchestrate ETL | `00_Master_ETL.dtsx` | V15–V17 |
 | V19 | [ ] | Validate warehouse | `07_validate_data_warehouse.sql`, validation report | V18 |
 | V20 | [ ] | Hand over warehouse | `Olist_DW.bak`, restore instructions | V19 |
-| V21 | [ ] | Prepare classification features | Order-level feature dataset | V04 |
-| V22 | [ ] | Train Decision Tree | Classification notebook | V21 |
-| V23 | [ ] | Evaluate classifier | Confusion matrix, precision, recall, F1 | V22 |
-| V24 | [ ] | Recommend delivery-risk actions | Decision support recommendations | V23 |
+| V21 | [x] | Prepare classification features | Order-level feature dataset | Completed in `data_mining/decision_tree/` |
+| V22 | [x] | Train Decision Tree | Classification notebook | Completed; temporal validation and saved pipeline |
+| V23 | [x] | Evaluate classifier | Confusion matrix, precision, recall, F1 | Completed; November–December holdout |
+| V24 | [x] | Recommend delivery-risk actions | Decision support recommendations | Completed; deployment not recommended at measured performance |
 | V25 | [ ] | Document engineering and classification | Technical report section | V19, V24 |
 
 ### Definition of Done
@@ -166,9 +166,9 @@ Use feature branches and focused commits. Share large CSVs and database backups 
 
 | Owner | Completed | Total |
 |---|---:|---:|
-| Viet | 5 | 25 |
+| Viet | 9 | 25 |
 | Phong | 0 confirmed | 25 |
 | Both | 0 confirmed | 10 |
-| Total | 5 | 60 |
+| Total | 9 | 60 |
 
-Confirmed completion rate: **8.3% by task count**, not by effort. Data preparation completion is based on Viet's report, not an independent rerun. SQL Server connectivity was demonstrated; database initialization and SSAS Multidimensional mode remain unverified. The proposed task split and schedule should be reviewed by both members. Update this file as deliverables are verified.
+Confirmed completion rate: **15.0% by task count**, not by effort. Data preparation completion is based on Viet's report, not an independent rerun. Decision Tree notebooks were executed and their outputs retained. SQL Server connectivity was demonstrated; database initialization and SSAS Multidimensional mode remain unverified. The proposed task split and schedule should be reviewed by both members. Update this file as deliverables are verified.

@@ -2,7 +2,7 @@
 
 A Business Intelligence (BI) and Decision Support System (DSS) for the Brazilian e-commerce marketplace, developed by **Phong and Viet** as an academic team project.
 
-**Status:** Data preparation completed (team-reported); dimensional design drafted; implementation pending.
+**Status:** Data preparation completed (team-reported); dimensional design drafted; Decision Tree experiment completed; other implementation work remains in progress.
 
 ## 1. Project overview
 
@@ -45,7 +45,7 @@ The preparation pipeline preserves raw data, filters related records by keys, cl
 | ETL              | SQL Server Integration Services (SSIS), Visual Studio / SSDT extensions |
 | OLAP             | SQL Server Analysis Services (SSAS Multidimensional), MDX               |
 | Reporting        | Power BI Desktop, Microsoft Excel PivotTables                           |
-| Data mining      | Python, scikit-learn (planned)                                          |
+| Data mining      | Python, scikit-learn (Decision Tree implemented)                         |
 | Collaboration    | Git, GitHub, VS Code                                                    |
 
 ## 4. System architecture
@@ -148,7 +148,7 @@ Planned dashboard pages: Executive Sales Overview (BQ01–02), Customer & Market
 | K-means        | RFM customer segmentation         | Silhouette, cluster sizes, stability and interpretability |
 | Decision Tree  | Late delivery risk classification | Precision, recall, F1, PR-AUC, confusion matrix           |
 
-RFM uses customer_unique_id and delivered purchases. Check whether frequency has sufficient variation before accepting segmentation. For classification, define prediction time, exclude post-prediction features, use chronological splits and compare with a baseline. No model performance is claimed yet.
+RFM uses customer_unique_id and delivered purchases. Check whether frequency has sufficient variation before accepting segmentation. The [Decision Tree experiment](data_mining/decision_tree/README.md) uses purchase-time features, chronological splits, label-maturity cutoffs and a dummy baseline. On the November–December 2017 holdout, late-class F1 is 0.059 and PR-AUC is 0.100; these results do not support deployment.
 
 ## 10. Repository structure
 
