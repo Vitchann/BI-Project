@@ -148,7 +148,7 @@ Planned dashboard pages: Executive Sales Overview (BQ01–02), Customer & Market
 | K-means        | RFM customer segmentation         | Silhouette, cluster sizes, stability and interpretability |
 | Decision Tree  | Late delivery risk classification | Precision, recall, F1, PR-AUC, confusion matrix           |
 
-RFM uses customer_unique_id and delivered purchases. Check whether frequency has sufficient variation before accepting segmentation. The [Decision Tree experiment](data_mining/decision_tree/README.md) uses purchase-time features, chronological splits, label-maturity cutoffs and a dummy baseline. On the November–December 2017 holdout, late-class F1 is 0.059 and PR-AUC is 0.100; these results do not support deployment.
+RFM uses customer_unique_id and delivered purchases. Check whether frequency has sufficient variation before accepting segmentation. The [Decision Tree experiments](data_mining/decision_tree/README.md) now audit geographic data and compare stratified random, retrospective temporal, and availability-aware temporal settings. The availability-aware tree remains unsuitable for deployment; see its measured results and limitations in the experiment README.
 
 ## 10. Repository structure
 
