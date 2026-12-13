@@ -6,7 +6,7 @@
 
 ## 1. Ownership and status
 
-- **Viet:** Data Engineering, SQL Server, SSIS, and Decision Tree classification.
+- **Viet:** Data Engineering, SQL Server, SSIS, and Decision Tree multiclass delivery delay severity classification.
 - **Phong:** Business Intelligence, SSAS, MDX, reporting, and K-means clustering.
 - **Both:** Requirements approval, integration, validation, and final submission.
 
@@ -21,35 +21,44 @@
 | V03 | [x] | Data cleaning | `03_data_cleaning.ipynb` | V02 |
 | V04 | [x] | Data validation | `04_data_validation.ipynb`, processed CSVs | V03 |
 | V05 | [x] | Environment setup | SQL Server, SSMS, Visual Studio; verified SQL connection | Completed |
-| V06 | [ ] | Finalize warehouse design | ERD, grain, keys | Drafted; J01 |
+| V06 | [x] | Finalize warehouse design | Implemented fact constellation, grain, keys | Implementation confirmed; formal documentation review pending |
 | V07 | [ ] | Finalize data dictionary | `docs/warehouse/data_dictionary.md` | Drafted; V06 |
 | V08 | [ ] | Source-to-target mapping | `docs/warehouse/source_to_target_mapping.md` | Drafted; V04, V06 |
-| V09 | [ ] | Initialize databases | `01_create_databases.sql` | Script drafted; execution unconfirmed |
-| V10 | [ ] | Create nine staging tables | `02_create_staging_tables.sql` | V08, V09 |
-| V11 | [ ] | Create geography reference | `03_create_reference_tables.sql` | V09 |
-| V12 | [ ] | Create six dimensions | `04_create_dimension_tables.sql` | J02, V09 |
-| V13 | [ ] | Create four facts | `05_create_fact_tables.sql` | V12 |
-| V14 | [ ] | Seed date and unknown members | `06_seed_dimensions.sql` | V12 |
-| V15 | [ ] | Load staging via SSIS | `01_Load_Staging.dtsx` | V04, V10 |
-| V16 | [ ] | Load reference and dimensions | `02_Load_Dimensions.dtsx` | V11, V12, V14, V15 |
-| V17 | [ ] | Load facts via SSIS | `03_Load_Facts.dtsx` | V13, V16 |
-| V18 | [ ] | Orchestrate ETL | `00_Master_ETL.dtsx` | V15–V17 |
-| V19 | [ ] | Validate warehouse | `07_validate_data_warehouse.sql`, validation report | V18 |
-| V20 | [ ] | Hand over warehouse | `Olist_DW.bak`, restore instructions | V19 |
-| V21 | [x] | Prepare classification features | Order-level feature dataset | Completed in `data_mining/decision_tree/` |
-| V22 | [x] | Train Decision Tree | Classification notebook | Completed; temporal validation and saved pipeline |
-| V23 | [x] | Evaluate classifier | Confusion matrix, precision, recall, F1 | Completed; November–December holdout |
-| V24 | [x] | Recommend delivery-risk actions | Decision support recommendations | Completed; deployment not recommended at measured performance |
-| V25 | [ ] | Document engineering and classification | Technical report section | V19, V24 |
+| V09 | [x] | Initialize databases | `01_create_databases.sql` | Executed |
+| V10 | [x] | Create nine staging tables | `02_create_staging_tables.sql` | V08, V09 |
+| V11 | [x] | Create geography reference | `03_create_reference_tables.sql` | V09 |
+| V12 | [x] | Create six dimensions | `04_create_dimension_tables.sql` | J02, V09 |
+| V13 | [x] | Create four facts | `05_create_fact_tables.sql` | V12 |
+| V14 | [x] | Seed date and unknown members | `06_seed_dimensions.sql` | V12 |
+| V15 | [x] | Load staging via SSIS | `01_Load_Staging.dtsx` | V04, V10 |
+| V16 | [x] | Load reference and dimensions | `02_Load_Dimensions.dtsx` | V11, V12, V14, V15 |
+| V17 | [x] | Load facts via SSIS | `03_Load_Facts.dtsx` | V13, V16 |
+| V18 | N/A | Master ETL orchestration | Out of scope | Three packages run manually in order |
+| V19 | [x] | Validate warehouse | Embedded SSIS checks and SSMS reconciliation | V15–V17; standalone script status unconfirmed |
+| V20 | [x] | Back up warehouse and prepare handover | `Olist_DW.bak`, restore instructions | Backup reported complete; Phong restore unconfirmed |
+| V21 | [x] | Prepare severity dataset and validate class bands | `01_data_preparation.ipynb`; four-class target from DelayDays | Completed; processed cohort reconciled |
+| V22 | [x] | Train multiclass Decision Tree | `02_model_training.ipynb`; dummy, default and tuned trees | Completed; E01/E02/E03 evaluated |
+| V23 | [x] | Evaluate severity classifier | `03_model_evaluation.ipynb`; macro-F1, balanced accuracy, per-class metrics, ordinal error | Completed; severe detection remains poor |
+| V24 | [x] | Recommend severity-based logistics actions | Risk tiers and evidence-based monitoring priorities | Completed as conditional actions; no deployment recommended |
+| V25 | [ ] | Document engineering and severity classification | Technical report section | V19, V24 |
 
 ### Definition of Done
 
 - All nine processed CSVs load successfully into staging.
 - The warehouse contains six dimensions, four facts and one geography reference table, with validated keys and grain.
-- ETL runs in dependency order and can be rerun without unintended duplicates.
+- ETL packages have run successfully in dependency order; full pipeline rerun remains unconfirmed. No Master ETL is required.
 - Order counts, item values, freight and payments reconcile against the processed data at their respective grains.
-- Classification uses only features available at the defined prediction time, with a held-out evaluation set and no target leakage.
-- Phong receives a tested backup, schema documentation and reproducible scripts.
+- Severity classification uses only purchase-time features, with held-out evaluation, explicit label availability and no target leakage. All four classes are assessed against a majority baseline.
+- Backup is prepared; Phong confirms compatible SQL Server restore and access before integration.
+
+### Revised Decision Tree acceptance criteria
+
+- Derive four ordered labels from existing `FactOrder.DelayDays` (0, 1–3, 4–7, 8+ days) without modifying SQL or SSIS. Independently counted raw eligible cohort: 27,580 / 557 / 503 / 854 orders respectively; reconcile processed data and warehouse counts before fitting.
+- Reuse the three existing Decision Tree notebooks. Treat prior binary experiments as historical, not completed multiclass work.
+- Freeze class bands before evaluation; document imbalance, temporal drift, label availability and any training-only preprocessing.
+- Compare dummy/default/tuned trees. Use macro-F1 for model selection with per-class recall and average precision as supporting metrics. Report severe-delay recall and ordinal class error. Separate retrospective benchmarks from availability-aware evaluation.
+- Report actual output and limitations; weak performance is acceptable as an honest academic finding, not evidence of production readiness.
+- Keep one final dataset and one selected pipeline, one metrics CSV, necessary figures and existing README. No extra logs, duplicate notebooks or temporary scripts. Use focused commits; no automatic push or merge.
 
 ## 3. Phong — Business Intelligence & Clustering
 
@@ -84,7 +93,7 @@
 ### Definition of Done
 
 - All ten business questions have agreed definitions, filters, denominators and measurable KPIs.
-- RFM uses `customer_unique_id` and a documented reference date and monetary-value definition.
+- RFM uses `customer_unique_id`, delivered purchases, reference date 2018-01-01, distinct order frequency and merchandise value excluding freight.
 - Cluster selection is supported by evaluation and interpretable segment profiles.
 - SSAS Multidimensional cube deploys and processes successfully; measure groups respect dimension relationships and fact grain.
 - MDX results reconcile with SQL reference queries; unsupported dimension/measure combinations are not presented as valid results.
@@ -94,7 +103,7 @@
 
 | ID | Done | Task | Dependency / Status |
 |---|---|---|---|
-| J01 | [ ] | Approve ten business questions | Drafted |
+| J01 | [x] | Agree ten business questions | Existing ten questions retained |
 | J02 | [ ] | Approve warehouse schema and grain | V06–V08; drafted |
 | J03 | [ ] | Approve KPI definitions | P03, J01 |
 | J04 | [ ] | Integrate ETL, cube, reports and models | V20, P20, V23, P09 |
@@ -109,35 +118,30 @@
 
 ```mermaid
 flowchart TD
-    A[Processed dataset - completed] --> B[Viet: DW design and SQL]
-    A --> C[Phong: KPI and dashboard design]
-    A --> D[Phong: RFM and K-means]
-    A --> E[Viet: Decision Tree]
-    B --> F[SSIS ETL and validation]
-    C --> B
-    F --> G[Warehouse backup and handover]
-    G --> H[Phong: SSAS cube]
-    H --> I[MDX, Power BI and Excel]
-    D --> J[Integration and final report]
-    E --> J
-    I --> J
+    A[Processed dataset - completed] --> B[Warehouse and three SSIS packages - completed]
+    B --> C[Backup - completed]
+    C --> D[Phong: restore and SSAS cube]
+    D --> E[Phong: MDX, Power BI and Excel]
+    A --> F[Viet: revised severity Decision Tree]
+    A --> G[Phong: RFM and K-means]
+    E --> H[Joint reconciliation and final report]
+    F --> H
+    G --> H
 ```
 
-Phong can prepare KPIs, dashboard wireframes, the SSAS project and clustering while Viet builds the warehouse. Cube processing requires a populated warehouse. Both members must agree on the schema and KPI contract before finalizing their dependent work.
+The revised mining problem does not block Phong's BI or clustering work. No database reload or schema change is required. Both members retain the existing ten business questions and KPI definitions.
 
-## 6. Proposed seven-day schedule
+## 6. Remaining work sequence
 
-| Day | Viet | Phong |
+| Phase | Viet | Phong |
 |---|---|---|
-| 1 | Finalize ERD, dictionary and mapping; initialize databases | Environment, business questions and KPIs |
-| 2 | Staging, reference, dimension and fact DDL | Wireframes, RFM preparation |
-| 3 | SSIS staging and dimensions | K-means selection and training |
-| 4 | SSIS facts, validation and handover | Segment profiling, restore DW, start SSAS |
-| 5 | Classification features and training | Cube, hierarchies, measures and MDX |
-| 6 | Model evaluation and documentation | Power BI, Excel and documentation |
-| 7 | Integration, testing, report and presentation | Integration, testing, report and presentation |
+| 1 | Reconcile severity counts; revise dataset notebook | Confirm restore, SSAS environment and KPI contract; prepare RFM |
+| 2 | Train and validate multiclass tree | Build cube, dimensions and measures; train K-means |
+| 3 | Evaluate, interpret and document tree | Process cube, run MDX and build reports; profile clusters |
+| 4 | Complete engineering and mining report | Complete BI and clustering report |
+| 5 | Joint validation, report, slides and demo | Joint validation, report, slides and demo |
 
-This is a provisional schedule, not a confirmed deadline or effort estimate.
+This is a dependency-based plan, not a new deadline or a claim of completed work.
 
 ## 7. Repository ownership
 
@@ -147,28 +151,28 @@ This is a provisional schedule, not a confirmed deadline or effort estimate.
 | `notebook/` | Viet |
 | `docs/warehouse/`, `sql/`, `ssis/` | Viet |
 | `docs/business/`, `ssas/`, `mdx/`, `powerbi/`, `excel/` | Phong |
-| `data_mining/classification/` | Viet |
-| `data_mining/clustering/` | Phong |
+| `data_mining/decision_tree/` | Viet |
+| `data_mining/kmeans/` | Phong |
 | `reports/`, `README.md`, `TASK_DECOMPOSITION.md` | Both |
 
 Use feature branches and focused commits. Share large CSVs and database backups through an agreed storage location rather than committing them to Git. Do not commit credentials or machine-specific connection secrets.
 
 ## 8. Warehouse handover checklist
 
-- [ ] Nine processed CSVs and validation summary.
+- [x] Nine processed CSVs and validation results (team-reported).
 - [ ] Approved ERD, data dictionary and source-to-target mapping.
 - [ ] SQL scripts and SSIS project with configurable paths and connections.
-- [ ] `Olist_DW.bak` and restore instructions (compatible SQL Server version).
-- [ ] Reconciliation results and known data-quality limitations.
+- [x] `Olist_DW.bak` and restore instructions (SQL Server 2025 or compatible newer version; backup reported complete).
+- [x] Warehouse reconciliation results; remaining limitations documented in README.
 - [ ] Phong confirms successful restore and access.
 
 ## 9. Current progress baseline
 
-| Owner | Completed | Total |
+| Owner | Completed | Applicable tasks |
 |---|---:|---:|
-| Viet | 9 | 25 |
+| Viet | 21 | 24 |
 | Phong | 0 confirmed | 25 |
-| Both | 0 confirmed | 10 |
-| Total | 9 | 60 |
+| Both | 1 | 10 |
+| Total | 22 | 59 |
 
-Confirmed completion rate: **15.0% by task count**, not by effort. Data preparation completion is based on Viet's report, not an independent rerun. Decision Tree notebooks were executed and their outputs retained. SQL Server connectivity was demonstrated; database initialization and SSAS Multidimensional mode remain unverified. The proposed task split and schedule should be reviewed by both members. Update this file as deliverables are verified.
+V18 is excluded because Master ETL was removed from scope. Completion is based on reported execution and observed reconciliation results, not an independent rerun. Documentation tasks V07–V08 remain open until their files are verified. The multiclass Decision Tree notebooks were executed and their results retained; the selected model is not suitable for deployment. Phong's actual progress and restore remain unconfirmed. Update checkboxes only when deliverables are verified.
