@@ -29,6 +29,7 @@ Thumbs.db
 # SSIS generated files
 *.ispac
 *.log
+BuildLog.xml
 
 # SQL Server files
 *.bak
