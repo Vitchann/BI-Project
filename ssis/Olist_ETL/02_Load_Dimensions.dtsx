@@ -1,0 +1,200 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/13/2026 6:27:16 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESKTOP-M185412"
+  DTS:CreatorName="DESKTOP-M185412\LENOVO"
+  DTS:DTSID="{0B3ED542-2345-4B43-849A-D3B5036C64D6}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="1066"
+  DTS:ObjectName="02_Load_Dimensions"
+  DTS:PackageType="5"
+  DTS:VersionBuild="5"
+  DTS:VersionGUID="{6328AA6C-30A1-4877-A75F-DC0ADF7FC92C}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[localhost.Olist_DW]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{8F0B80BD-1183-4F5A-99A8-E124C6FEA697}"
+      DTS:ObjectName="localhost.Olist_DW">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=Olist_DW;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-02_Load_Dimensions-{8F0B80BD-1183-4F5A-99A8-E124C6FEA697}localhost.Olist_DW;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\SQL_Load_Dimensions"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{8D978B68-67E7-4E0C-A145-BD939D9F43CB}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL_Load_Dimensions"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{8F0B80BD-1183-4F5A-99A8-E124C6FEA697}"
+          SQLTask:SqlStatementSource="SET NOCOUNT ON;&#xA;SET XACT_ABORT ON;&#xA;&#xA;BEGIN TRANSACTION;&#xA;&#xA;-- =============================================&#xA;-- 1. LOAD DIMCUSTOMER&#xA;-- =============================================&#xA;&#xA;UPDATE d&#xA;SET&#xA;    d.CustomerUniqueID = s.customer_unique_id,&#xA;    d.ZIPCode = s.customer_zip_code_prefix,&#xA;    d.City = s.customer_city,&#xA;    d.State = s.customer_state,&#xA;    d.Latitude = g.Latitude,&#xA;    d.Longitude = g.Longitude&#xA;FROM dbo.DimCustomer AS d&#xA;INNER JOIN Olist_Staging.dbo.StgCustomers AS s&#xA;    ON d.CustomerID = s.customer_id&#xA;LEFT JOIN dbo.RefGeography AS g&#xA;    ON s.customer_zip_code_prefix = g.ZIPCode&#xA;WHERE d.CustomerKey &lt;&gt; 0;&#xA;&#xA;INSERT INTO dbo.DimCustomer&#xA;(&#xA;    CustomerID,&#xA;    CustomerUniqueID,&#xA;    ZIPCode,&#xA;    City,&#xA;    State,&#xA;    Latitude,&#xA;    Longitude&#xA;)&#xA;SELECT&#xA;    s.customer_id,&#xA;    s.customer_unique_id,&#xA;    s.customer_zip_code_prefix,&#xA;    s.customer_city,&#xA;    s.customer_state,&#xA;    g.Latitude,&#xA;    g.Longitude&#xA;FROM Olist_Staging.dbo.StgCustomers AS s&#xA;LEFT JOIN dbo.RefGeography AS g&#xA;    ON s.customer_zip_code_prefix = g.ZIPCode&#xA;WHERE NOT EXISTS (&#xA;    SELECT 1&#xA;    FROM dbo.DimCustomer AS d&#xA;    WHERE d.CustomerID = s.customer_id&#xA;);&#xA;&#xA;-- =============================================&#xA;-- 2. LOAD DIMSELLER&#xA;-- =============================================&#xA;&#xA;UPDATE d&#xA;SET&#xA;    d.ZIPCode = s.seller_zip_code_prefix,&#xA;    d.City = s.seller_city,&#xA;    d.State = s.seller_state,&#xA;    d.Latitude = g.Latitude,&#xA;    d.Longitude = g.Longitude&#xA;FROM dbo.DimSeller AS d&#xA;INNER JOIN Olist_Staging.dbo.StgSellers AS s&#xA;    ON d.SellerID = s.seller_id&#xA;LEFT JOIN dbo.RefGeography AS g&#xA;    ON s.seller_zip_code_prefix = g.ZIPCode&#xA;WHERE d.SellerKey &lt;&gt; 0;&#xA;&#xA;INSERT INTO dbo.DimSeller&#xA;(&#xA;    SellerID,&#xA;    ZIPCode,&#xA;    City,&#xA;    State,&#xA;    Latitude,&#xA;    Longitude&#xA;)&#xA;SELECT&#xA;    s.seller_id,&#xA;    s.seller_zip_code_prefix,&#xA;    s.seller_city,&#xA;    s.seller_state,&#xA;    g.Latitude,&#xA;    g.Longitude&#xA;FROM Olist_Staging.dbo.StgSellers AS s&#xA;LEFT JOIN dbo.RefGeography AS g&#xA;    ON s.seller_zip_code_prefix = g.ZIPCode&#xA;WHERE NOT EXISTS (&#xA;    SELECT 1&#xA;    FROM dbo.DimSeller AS d&#xA;    WHERE d.SellerID = s.seller_id&#xA;);&#xA;&#xA;-- =============================================&#xA;-- 3. LOAD DIMPRODUCT&#xA;-- =============================================&#xA;&#xA;UPDATE d&#xA;SET&#xA;    d.CategoryName = p.product_category_name,&#xA;    d.CategoryNameEnglish =&#xA;        t.product_category_name_english,&#xA;    d.NameLength = p.product_name_lenght,&#xA;    d.DescriptionLength =&#xA;        p.product_description_lenght,&#xA;    d.PhotosQuantity = p.product_photos_qty,&#xA;    d.WeightGrams = p.product_weight_g,&#xA;    d.LengthCM = p.product_length_cm,&#xA;    d.HeightCM = p.product_height_cm,&#xA;    d.WidthCM = p.product_width_cm&#xA;FROM dbo.DimProduct AS d&#xA;INNER JOIN Olist_Staging.dbo.StgProducts AS p&#xA;    ON d.ProductID = p.product_id&#xA;LEFT JOIN Olist_Staging.dbo.StgCategoryTranslation AS t&#xA;    ON p.product_category_name = t.product_category_name&#xA;WHERE d.ProductKey &lt;&gt; 0;&#xA;&#xA;INSERT INTO dbo.DimProduct&#xA;(&#xA;    ProductID,&#xA;    CategoryName,&#xA;    CategoryNameEnglish,&#xA;    NameLength,&#xA;    DescriptionLength,&#xA;    PhotosQuantity,&#xA;    WeightGrams,&#xA;    LengthCM,&#xA;    HeightCM,&#xA;    WidthCM&#xA;)&#xA;SELECT&#xA;    p.product_id,&#xA;    p.product_category_name,&#xA;    t.product_category_name_english,&#xA;    p.product_name_lenght,&#xA;    p.product_description_lenght,&#xA;    p.product_photos_qty,&#xA;    p.product_weight_g,&#xA;    p.product_length_cm,&#xA;    p.product_height_cm,&#xA;    p.product_width_cm&#xA;FROM Olist_Staging.dbo.StgProducts AS p&#xA;LEFT JOIN Olist_Staging.dbo.StgCategoryTranslation AS t&#xA;    ON p.product_category_name = t.product_category_name&#xA;WHERE NOT EXISTS (&#xA;    SELECT 1&#xA;    FROM dbo.DimProduct AS d&#xA;    WHERE d.ProductID = p.product_id&#xA;);&#xA;&#xA;-- =============================================&#xA;-- 4. LOAD DIMORDERSTATUS&#xA;-- =============================================&#xA;&#xA;INSERT INTO dbo.DimOrderStatus (StatusName)&#xA;SELECT DISTINCT s.order_status&#xA;FROM Olist_Staging.dbo.StgOrders AS s&#xA;WHERE s.order_status IS NOT NULL&#xA;AND NOT EXISTS (&#xA;    SELECT 1&#xA;    FROM dbo.DimOrderStatus AS d&#xA;    WHERE d.StatusName = s.order_status&#xA;);&#xA;&#xA;-- =============================================&#xA;-- 5. LOAD DIMPAYMENTTYPE&#xA;-- =============================================&#xA;&#xA;INSERT INTO dbo.DimPaymentType (PaymentType)&#xA;SELECT DISTINCT s.payment_type&#xA;FROM Olist_Staging.dbo.StgOrderPayments AS s&#xA;WHERE s.payment_type IS NOT NULL&#xA;AND NOT EXISTS (&#xA;    SELECT 1&#xA;    FROM dbo.DimPaymentType AS d&#xA;    WHERE d.PaymentType = s.payment_type&#xA;);&#xA;&#xA;COMMIT TRANSACTION;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL_Load_RefGeography"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Load geography reference data"
+      DTS:DTSID="{54C2B67C-ADEB-407D-8224-1E7776FD8AEF}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL_Load_RefGeography"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{8F0B80BD-1183-4F5A-99A8-E124C6FEA697}"
+          SQLTask:SqlStatementSource="SET NOCOUNT ON;&#xA;SET XACT_ABORT ON;&#xA;&#xA;BEGIN TRANSACTION;&#xA;&#xA;-- Update existing geography records&#xA;UPDATE g&#xA;SET&#xA;    g.City = s.geolocation_city,&#xA;    g.State = s.geolocation_state,&#xA;    g.Latitude = s.geolocation_lat,&#xA;    g.Longitude = s.geolocation_lng&#xA;FROM dbo.RefGeography AS g&#xA;INNER JOIN Olist_Staging.dbo.StgGeolocation AS s&#xA;    ON g.ZIPCode = s.geolocation_zip_code_prefix;&#xA;&#xA;-- Insert new geography records&#xA;INSERT INTO dbo.RefGeography&#xA;(&#xA;    ZIPCode,&#xA;    City,&#xA;    State,&#xA;    Latitude,&#xA;    Longitude&#xA;)&#xA;SELECT&#xA;    s.geolocation_zip_code_prefix,&#xA;    s.geolocation_city,&#xA;    s.geolocation_state,&#xA;    s.geolocation_lat,&#xA;    s.geolocation_lng&#xA;FROM Olist_Staging.dbo.StgGeolocation AS s&#xA;WHERE NOT EXISTS (&#xA;    SELECT 1&#xA;    FROM dbo.RefGeography AS g&#xA;    WHERE g.ZIPCode = s.geolocation_zip_code_prefix&#xA;);&#xA;&#xA;COMMIT TRANSACTION;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL_ValidateDimensions"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Validate reference and dimension tables"
+      DTS:DTSID="{E163B0F5-85EC-4E21-B223-857C1F2D553A}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL_ValidateDimensions"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{8F0B80BD-1183-4F5A-99A8-E124C6FEA697}"
+          SQLTask:SqlStatementSource="SET NOCOUNT ON;&#xA;&#xA;-- 1. Validate geography&#xA;IF (SELECT COUNT(*) FROM dbo.RefGeography) &lt;&gt;&#xA;   (SELECT COUNT(*) FROM Olist_Staging.dbo.StgGeolocation)&#xA;    THROW 51001, 'Invalid RefGeography row count.', 1;&#xA;&#xA;-- 2. Validate customers&#xA;IF (SELECT COUNT(*) FROM dbo.DimCustomer) &lt;&gt;&#xA;   (SELECT COUNT(*) + 1 FROM Olist_Staging.dbo.StgCustomers)&#xA;    THROW 51002, 'Invalid DimCustomer row count.', 1;&#xA;&#xA;-- 3. Validate sellers&#xA;IF (SELECT COUNT(*) FROM dbo.DimSeller) &lt;&gt;&#xA;   (SELECT COUNT(*) + 1 FROM Olist_Staging.dbo.StgSellers)&#xA;    THROW 51003, 'Invalid DimSeller row count.', 1;&#xA;&#xA;-- 4. Validate products&#xA;IF (SELECT COUNT(*) FROM dbo.DimProduct) &lt;&gt;&#xA;   (SELECT COUNT(*) + 1 FROM Olist_Staging.dbo.StgProducts)&#xA;    THROW 51004, 'Invalid DimProduct row count.', 1;&#xA;&#xA;-- 5. Validate order statuses&#xA;IF (SELECT COUNT(*) FROM dbo.DimOrderStatus) &lt;&gt;&#xA;   (SELECT COUNT(DISTINCT order_status) + 1&#xA;    FROM Olist_Staging.dbo.StgOrders)&#xA;    THROW 51005, 'Invalid DimOrderStatus row count.', 1;&#xA;&#xA;-- 6. Validate payment types&#xA;IF (SELECT COUNT(*) FROM dbo.DimPaymentType) &lt;&gt;&#xA;   (SELECT COUNT(DISTINCT payment_type) + 1&#xA;    FROM Olist_Staging.dbo.StgOrderPayments)&#xA;    THROW 51006, 'Invalid DimPaymentType row count.', 1;&#xA;&#xA;-- 7. Validate unknown members&#xA;IF NOT EXISTS (&#xA;    SELECT 1 FROM dbo.DimCustomer WHERE CustomerKey = 0&#xA;)&#xA;OR NOT EXISTS (&#xA;    SELECT 1 FROM dbo.DimSeller WHERE SellerKey = 0&#xA;)&#xA;OR NOT EXISTS (&#xA;    SELECT 1 FROM dbo.DimProduct WHERE ProductKey = 0&#xA;)&#xA;OR NOT EXISTS (&#xA;    SELECT 1 FROM dbo.DimOrderStatus WHERE StatusKey = 0&#xA;)&#xA;OR NOT EXISTS (&#xA;    SELECT 1 FROM dbo.DimPaymentType WHERE PaymentTypeKey = 0&#xA;)&#xA;OR NOT EXISTS (&#xA;    SELECT 1 FROM dbo.DimDate WHERE DateKey = 0&#xA;)&#xA;    THROW 51007, 'Unknown dimension member is missing.', 1;&#xA;&#xA;-- 8. Validate date dimension&#xA;IF (SELECT COUNT(*) FROM dbo.DimDate) &lt;&gt; 1462&#xA;    THROW 51008, 'Invalid DimDate row count.', 1;&#xA;&#xA;-- 9. Validate date coverage&#xA;IF EXISTS (&#xA;    SELECT 1&#xA;    FROM (&#xA;        SELECT CAST(order_purchase_timestamp AS DATE)&#xA;            AS EventDate&#xA;        FROM Olist_Staging.dbo.StgOrders&#xA;&#xA;        UNION&#xA;        SELECT CAST(order_approved_at AS DATE)&#xA;        FROM Olist_Staging.dbo.StgOrders&#xA;&#xA;        UNION&#xA;        SELECT CAST(order_delivered_carrier_date AS DATE)&#xA;        FROM Olist_Staging.dbo.StgOrders&#xA;&#xA;        UNION&#xA;        SELECT CAST(order_delivered_customer_date AS DATE)&#xA;        FROM Olist_Staging.dbo.StgOrders&#xA;&#xA;        UNION&#xA;        SELECT CAST(order_estimated_delivery_date AS DATE)&#xA;        FROM Olist_Staging.dbo.StgOrders&#xA;&#xA;        UNION&#xA;        SELECT CAST(shipping_limit_date AS DATE)&#xA;        FROM Olist_Staging.dbo.StgOrderItems&#xA;&#xA;        UNION&#xA;        SELECT CAST(review_creation_date AS DATE)&#xA;        FROM Olist_Staging.dbo.StgOrderReviews&#xA;&#xA;        UNION&#xA;        SELECT CAST(review_answer_timestamp AS DATE)&#xA;        FROM Olist_Staging.dbo.StgOrderReviews&#xA;    ) AS dates&#xA;    WHERE dates.EventDate IS NOT NULL&#xA;    AND NOT EXISTS (&#xA;        SELECT 1&#xA;        FROM dbo.DimDate AS d&#xA;        WHERE d.FullDate = dates.EventDate&#xA;    )&#xA;)&#xA;    THROW 51009, 'Business date missing in DimDate.', 1;&#xA;&#xA;-- 10. Validate customer mapping&#xA;IF EXISTS (&#xA;    SELECT 1&#xA;    FROM Olist_Staging.dbo.StgCustomers AS s&#xA;    LEFT JOIN dbo.DimCustomer AS d&#xA;        ON s.customer_id = d.CustomerID&#xA;    WHERE d.CustomerKey IS NULL&#xA;)&#xA;    THROW 51010, 'Missing customer records.', 1;&#xA;&#xA;-- 11. Validate seller mapping&#xA;IF EXISTS (&#xA;    SELECT 1&#xA;    FROM Olist_Staging.dbo.StgSellers AS s&#xA;    LEFT JOIN dbo.DimSeller AS d&#xA;        ON s.seller_id = d.SellerID&#xA;    WHERE d.SellerKey IS NULL&#xA;)&#xA;    THROW 51011, 'Missing seller records.', 1;&#xA;&#xA;-- 12. Validate product mapping&#xA;IF EXISTS (&#xA;    SELECT 1&#xA;    FROM Olist_Staging.dbo.StgProducts AS s&#xA;    LEFT JOIN dbo.DimProduct AS d&#xA;        ON s.product_id = d.ProductID&#xA;    WHERE d.ProductKey IS NULL&#xA;)&#xA;    THROW 51012, 'Missing product records.', 1;&#xA;&#xA;PRINT 'Dimension validation completed successfully.';" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{9ECA9D28-BFE0-47EA-B9E4-053DE97870EA}"
+      DTS:From="Package\SQL_Load_RefGeography"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\SQL_Load_Dimensions" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{0FECB5DE-DE5E-4A37-AA59-1A1340EAFF67}"
+      DTS:From="Package\SQL_Load_Dimensions"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\SQL_ValidateDimensions" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="200,42.6666666666667"
+          Id="Package\SQL_Load_RefGeography"
+          TopLeft="187.999991841614,52.2999977684022" />
+        <NodeLayout
+          Size="186.666666666667,42.6666666666667"
+          Id="Package\SQL_Load_Dimensions"
+          TopLeft="209.24999223277,154.449994328022" />
+        <NodeLayout
+          Size="196,42.6666666666667"
+          Id="Package\SQL_ValidateDimensions"
+          TopLeft="179.874994887039,246.199991383553" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="287.999991841614,94.9666644350689">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="14.5833337244887,59.4833298929533"
+              Start="0,0"
+              End="14.5833337244887,51.9833298929533">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,25.7416649464767" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,25.7416649464767"
+                    Point2="0,29.7416649464767"
+                    Point3="4,29.7416649464767" />
+                  <mssgle:LineSegment
+                    End="10.5833337244887,29.7416649464767" />
+                  <mssgle:CubicBezierSegment
+                    Point1="10.5833337244887,29.7416649464767"
+                    Point2="14.5833337244887,29.7416649464767"
+                    Point3="14.5833337244887,33.7416649464767" />
+                  <mssgle:LineSegment
+                    End="14.5833337244887,51.9833298929533" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="302.583325566103,197.116660994689">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-24.7083306790641,49.083330388864"
+              Start="0,0"
+              End="-24.7083306790641,41.583330388864">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,20.541665194432" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,20.541665194432"
+                    Point2="0,24.541665194432"
+                    Point3="-4,24.541665194432" />
+                  <mssgle:LineSegment
+                    End="-20.7083306790641,24.541665194432" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-20.7083306790641,24.541665194432"
+                    Point2="-24.7083306790641,24.541665194432"
+                    Point3="-24.7083306790641,28.541665194432" />
+                  <mssgle:LineSegment
+                    End="-24.7083306790641,41.583330388864" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

@@ -1,0 +1,314 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/13/2026 6:42:46 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESKTOP-M185412"
+  DTS:CreatorName="DESKTOP-M185412\LENOVO"
+  DTS:DTSID="{BA308FA4-7C89-4354-A098-79EECBCE6F5F}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="1066"
+  DTS:ObjectName="Package1"
+  DTS:PackageType="5"
+  DTS:VersionBuild="6"
+  DTS:VersionGUID="{F5BAF8B0-8552-4793-B16E-4723C3DB8ECD}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[localhost.Olist_DW]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{3D3B88E5-D47B-43F4-BD8F-07A0491AFA39}"
+      DTS:ObjectName="localhost.Olist_DW">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=Olist_DW;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-Package1-{3D3B88E5-D47B-43F4-BD8F-07A0491AFA39}localhost.Olist_DW;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\SQL_Load_FactOrder"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{E7699A9C-BE65-4608-B615-B3D846A91EB6}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL_Load_FactOrder"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{3D3B88E5-D47B-43F4-BD8F-07A0491AFA39}"
+          SQLTask:SqlStatementSource="SET NOCOUNT ON;&#xA;SET XACT_ABORT ON;&#xA;&#xA;BEGIN TRANSACTION;&#xA;&#xA;DELETE FROM dbo.FactOrder;&#xA;&#xA;-- Aggregate order items before joining&#xA;;WITH OrderTotals AS&#xA;(&#xA;    SELECT&#xA;        order_id,&#xA;        SUM(price) AS ProductValue,&#xA;        SUM(freight_value) AS FreightValue&#xA;    FROM Olist_Staging.dbo.StgOrderItems&#xA;    GROUP BY order_id&#xA;),&#xA;OrderSource AS&#xA;(&#xA;    SELECT&#xA;        o.*,&#xA;        COALESCE(t.ProductValue, 0) AS ProductValue,&#xA;        COALESCE(t.FreightValue, 0) AS FreightValue,&#xA;&#xA;        CASE&#xA;            WHEN o.order_status = 'delivered'&#xA;             AND o.order_delivered_customer_date IS NOT NULL&#xA;             AND o.order_delivered_customer_date&#xA;                 &gt;= o.order_purchase_timestamp&#xA;            THEN 1&#xA;            ELSE 0&#xA;        END AS ValidDelivery,&#xA;&#xA;        CASE&#xA;            WHEN o.order_status = 'delivered'&#xA;             AND o.order_delivered_customer_date IS NOT NULL&#xA;             AND o.order_estimated_delivery_date IS NOT NULL&#xA;             AND o.order_delivered_customer_date&#xA;                 &gt;= o.order_purchase_timestamp&#xA;             AND o.order_estimated_delivery_date&#xA;                 &gt;= CAST(o.order_purchase_timestamp AS DATE)&#xA;            THEN 1&#xA;            ELSE 0&#xA;        END AS IsDeliveryEligible&#xA;&#xA;    FROM Olist_Staging.dbo.StgOrders AS o&#xA;    LEFT JOIN OrderTotals AS t&#xA;        ON o.order_id = t.order_id&#xA;)&#xA;&#xA;INSERT INTO dbo.FactOrder&#xA;(&#xA;    OrderID,&#xA;    PurchaseDateKey,&#xA;    CustomerKey,&#xA;    StatusKey,&#xA;    ApprovedDateKey,&#xA;    CarrierDateKey,&#xA;    DeliveredDateKey,&#xA;    EstimatedDateKey,&#xA;    ProductValue,&#xA;    FreightValue,&#xA;    DeliveryDays,&#xA;    DelayDays,&#xA;    IsLate,&#xA;    IsDeliveryEligible,&#xA;    OrderCount&#xA;)&#xA;SELECT&#xA;    o.order_id,&#xA;    COALESCE(dp.DateKey, 0),&#xA;    COALESCE(c.CustomerKey, 0),&#xA;    COALESCE(st.StatusKey, 0),&#xA;    COALESCE(da.DateKey, 0),&#xA;    COALESCE(dc.DateKey, 0),&#xA;    COALESCE(dd.DateKey, 0),&#xA;    COALESCE(de.DateKey, 0),&#xA;&#xA;    o.ProductValue,&#xA;    o.FreightValue,&#xA;&#xA;    -- Actual delivery duration&#xA;    CASE&#xA;        WHEN o.ValidDelivery = 1&#xA;        THEN CAST(&#xA;            DATEDIFF_BIG(&#xA;                SECOND,&#xA;                o.order_purchase_timestamp,&#xA;                o.order_delivered_customer_date&#xA;            ) / 86400.0&#xA;            AS DECIMAL(12,4)&#xA;        )&#xA;        ELSE NULL&#xA;    END,&#xA;&#xA;    -- Number of overdue calendar days&#xA;    CASE&#xA;        WHEN o.IsDeliveryEligible = 0&#xA;            THEN NULL&#xA;&#xA;        WHEN CAST(o.order_delivered_customer_date AS DATE)&#xA;           &gt; CAST(o.order_estimated_delivery_date AS DATE)&#xA;        THEN CAST(&#xA;            DATEDIFF(&#xA;                DAY,&#xA;                CAST(o.order_estimated_delivery_date AS DATE),&#xA;                CAST(o.order_delivered_customer_date AS DATE)&#xA;            ) AS DECIMAL(12,4)&#xA;        )&#xA;&#xA;        ELSE 0&#xA;    END,&#xA;&#xA;    -- Late delivery flag&#xA;    CASE&#xA;        WHEN o.IsDeliveryEligible = 0&#xA;            THEN NULL&#xA;&#xA;        WHEN CAST(o.order_delivered_customer_date AS DATE)&#xA;           &gt; CAST(o.order_estimated_delivery_date AS DATE)&#xA;            THEN 1&#xA;&#xA;        ELSE 0&#xA;    END,&#xA;&#xA;    o.IsDeliveryEligible,&#xA;    1&#xA;&#xA;FROM OrderSource AS o&#xA;&#xA;LEFT JOIN dbo.DimCustomer AS c&#xA;    ON o.customer_id = c.CustomerID&#xA;&#xA;LEFT JOIN dbo.DimOrderStatus AS st&#xA;    ON o.order_status = st.StatusName&#xA;&#xA;LEFT JOIN dbo.DimDate AS dp&#xA;    ON dp.FullDate =&#xA;        CAST(o.order_purchase_timestamp AS DATE)&#xA;&#xA;LEFT JOIN dbo.DimDate AS da&#xA;    ON da.FullDate =&#xA;        CAST(o.order_approved_at AS DATE)&#xA;&#xA;LEFT JOIN dbo.DimDate AS dc&#xA;    ON dc.FullDate =&#xA;        CAST(o.order_delivered_carrier_date AS DATE)&#xA;&#xA;LEFT JOIN dbo.DimDate AS dd&#xA;    ON dd.FullDate =&#xA;        CAST(o.order_delivered_customer_date AS DATE)&#xA;&#xA;LEFT JOIN dbo.DimDate AS de&#xA;    ON de.FullDate =&#xA;        CAST(o.order_estimated_delivery_date AS DATE);&#xA;&#xA;-- Validate row count&#xA;IF (SELECT COUNT(*) FROM dbo.FactOrder) &lt;&gt;&#xA;   (SELECT COUNT(*) FROM Olist_Staging.dbo.StgOrders)&#xA;    THROW 52101, 'Invalid FactOrder row count.', 1;&#xA;&#xA;-- Validate mandatory dimension keys&#xA;IF EXISTS (&#xA;    SELECT 1&#xA;    FROM dbo.FactOrder&#xA;    WHERE CustomerKey = 0&#xA;       OR PurchaseDateKey = 0&#xA;       OR StatusKey = 0&#xA;)&#xA;    THROW 52102, 'Missing FactOrder dimension keys.', 1;&#xA;&#xA;-- Validate delivery metrics&#xA;IF EXISTS (&#xA;    SELECT 1&#xA;    FROM dbo.FactOrder&#xA;    WHERE DeliveryDays &lt; 0&#xA;       OR DelayDays &lt; 0&#xA;       OR (&#xA;           IsDeliveryEligible = 0&#xA;           AND (IsLate IS NOT NULL OR DelayDays IS NOT NULL)&#xA;       )&#xA;       OR (&#xA;           IsDeliveryEligible = 1&#xA;           AND (IsLate IS NULL OR DelayDays IS NULL)&#xA;       )&#xA;)&#xA;    THROW 52103, 'Invalid delivery metrics.', 1;&#xA;&#xA;COMMIT TRANSACTION;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL_Load_FactPayment"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{70E1028D-85D7-434E-9252-AAC9AAD27802}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL_Load_FactPayment"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{3D3B88E5-D47B-43F4-BD8F-07A0491AFA39}"
+          SQLTask:SqlStatementSource="SET NOCOUNT ON;&#xA;SET XACT_ABORT ON;&#xA;&#xA;BEGIN TRANSACTION;&#xA;&#xA;DELETE FROM dbo.FactPayment;&#xA;&#xA;INSERT INTO dbo.FactPayment&#xA;(&#xA;    OrderID,&#xA;    PurchaseDateKey,&#xA;    CustomerKey,&#xA;    PaymentSequential,&#xA;    PaymentTypeKey,&#xA;    PaymentInstallments,&#xA;    PaymentValue,&#xA;    PaymentCount&#xA;)&#xA;SELECT&#xA;    p.order_id,&#xA;    COALESCE(dt.DateKey, 0),&#xA;    COALESCE(c.CustomerKey, 0),&#xA;    p.payment_sequential,&#xA;    COALESCE(pt.PaymentTypeKey, 0),&#xA;    p.payment_installments,&#xA;    p.payment_value,&#xA;    1&#xA;&#xA;FROM Olist_Staging.dbo.StgOrderPayments AS p&#xA;&#xA;INNER JOIN Olist_Staging.dbo.StgOrders AS o&#xA;    ON p.order_id = o.order_id&#xA;&#xA;LEFT JOIN dbo.DimDate AS dt&#xA;    ON dt.FullDate =&#xA;        CAST(o.order_purchase_timestamp AS DATE)&#xA;&#xA;LEFT JOIN dbo.DimCustomer AS c&#xA;    ON o.customer_id = c.CustomerID&#xA;&#xA;LEFT JOIN dbo.DimPaymentType AS pt&#xA;    ON p.payment_type = pt.PaymentType;&#xA;&#xA;-- Validate row count&#xA;IF (SELECT COUNT(*) FROM dbo.FactPayment) &lt;&gt;&#xA;   (SELECT COUNT(*)&#xA;    FROM Olist_Staging.dbo.StgOrderPayments)&#xA;    THROW 52201, 'Invalid FactPayment row count.', 1;&#xA;&#xA;-- Validate dimension keys&#xA;IF EXISTS (&#xA;    SELECT 1&#xA;    FROM dbo.FactPayment&#xA;    WHERE PurchaseDateKey = 0&#xA;       OR CustomerKey = 0&#xA;       OR PaymentTypeKey = 0&#xA;)&#xA;    THROW 52202, 'Missing FactPayment dimension keys.', 1;&#xA;&#xA;-- Validate payment values&#xA;IF EXISTS (&#xA;    SELECT 1&#xA;    FROM dbo.FactPayment&#xA;    WHERE PaymentValue &lt; 0&#xA;       OR PaymentInstallments &lt; 0&#xA;       OR PaymentSequential &lt; 1&#xA;)&#xA;    THROW 52203, 'Invalid payment values.', 1;&#xA;&#xA;COMMIT TRANSACTION;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL_Load_FactReview"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{75A7A812-A8AD-424E-91AD-7360825927AB}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL_Load_FactReview"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{3D3B88E5-D47B-43F4-BD8F-07A0491AFA39}"
+          SQLTask:SqlStatementSource="SET NOCOUNT ON;&#xA;SET XACT_ABORT ON;&#xA;&#xA;BEGIN TRANSACTION;&#xA;&#xA;DELETE FROM dbo.FactReview;&#xA;&#xA;INSERT INTO dbo.FactReview&#xA;(&#xA;    OrderID,&#xA;    PurchaseDateKey,&#xA;    CustomerKey,&#xA;    ReviewID,&#xA;    ReviewDateKey,&#xA;    ReviewScore,&#xA;    ReviewCount,&#xA;    IsPositive,&#xA;    IsNegative&#xA;)&#xA;SELECT&#xA;    r.order_id,&#xA;    COALESCE(dp.DateKey, 0),&#xA;    COALESCE(c.CustomerKey, 0),&#xA;    r.review_id,&#xA;    COALESCE(dr.DateKey, 0),&#xA;    r.review_score,&#xA;    1,&#xA;&#xA;    CASE&#xA;        WHEN r.review_score &gt;= 4 THEN 1&#xA;        ELSE 0&#xA;    END,&#xA;&#xA;    CASE&#xA;        WHEN r.review_score &lt;= 2 THEN 1&#xA;        ELSE 0&#xA;    END&#xA;&#xA;FROM Olist_Staging.dbo.StgOrderReviews AS r&#xA;&#xA;INNER JOIN Olist_Staging.dbo.StgOrders AS o&#xA;    ON r.order_id = o.order_id&#xA;&#xA;LEFT JOIN dbo.DimCustomer AS c&#xA;    ON o.customer_id = c.CustomerID&#xA;&#xA;LEFT JOIN dbo.DimDate AS dp&#xA;    ON dp.FullDate =&#xA;        CAST(o.order_purchase_timestamp AS DATE)&#xA;&#xA;LEFT JOIN dbo.DimDate AS dr&#xA;    ON dr.FullDate =&#xA;        CAST(r.review_creation_date AS DATE);&#xA;&#xA;-- Validate row count&#xA;IF (SELECT COUNT(*) FROM dbo.FactReview) &lt;&gt;&#xA;   (SELECT COUNT(*)&#xA;    FROM Olist_Staging.dbo.StgOrderReviews)&#xA;    THROW 52301, 'Invalid FactReview row count.', 1;&#xA;&#xA;-- Validate dimension keys&#xA;IF EXISTS (&#xA;    SELECT 1&#xA;    FROM dbo.FactReview&#xA;    WHERE PurchaseDateKey = 0&#xA;       OR CustomerKey = 0&#xA;)&#xA;    THROW 52302, 'Missing FactReview dimension keys.', 1;&#xA;&#xA;-- Validate review scores&#xA;IF EXISTS (&#xA;    SELECT 1&#xA;    FROM dbo.FactReview&#xA;    WHERE ReviewScore NOT BETWEEN 1 AND 5&#xA;)&#xA;    THROW 52303, 'Invalid review score.', 1;&#xA;&#xA;-- Validate composite business key&#xA;IF EXISTS (&#xA;    SELECT ReviewID, OrderID&#xA;    FROM dbo.FactReview&#xA;    GROUP BY ReviewID, OrderID&#xA;    HAVING COUNT(*) &gt; 1&#xA;)&#xA;    THROW 52304, 'Duplicate review records.', 1;&#xA;&#xA;COMMIT TRANSACTION;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL_Load_FactSales"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{F21C242D-DB15-40FB-8379-69492B789A46}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL_Load_FactSales"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{3D3B88E5-D47B-43F4-BD8F-07A0491AFA39}"
+          SQLTask:SqlStatementSource="SET NOCOUNT ON;&#xA;SET XACT_ABORT ON;&#xA;&#xA;BEGIN TRANSACTION;&#xA;&#xA;-- Clear existing sales facts&#xA;DELETE FROM dbo.FactSales;&#xA;&#xA;-- Load sales facts&#xA;INSERT INTO dbo.FactSales&#xA;(&#xA;    OrderID,&#xA;    PurchaseDateKey,&#xA;    CustomerKey,&#xA;    OrderItemID,&#xA;    ProductKey,&#xA;    SellerKey,&#xA;    StatusKey,&#xA;    Price,&#xA;    FreightValue,&#xA;    Quantity&#xA;)&#xA;SELECT&#xA;    i.order_id,&#xA;    COALESCE(dt.DateKey, 0),&#xA;    COALESCE(c.CustomerKey, 0),&#xA;    i.order_item_id,&#xA;    COALESCE(p.ProductKey, 0),&#xA;    COALESCE(s.SellerKey, 0),&#xA;    COALESCE(st.StatusKey, 0),&#xA;    i.price,&#xA;    i.freight_value,&#xA;    1&#xA;FROM Olist_Staging.dbo.StgOrderItems AS i&#xA;&#xA;INNER JOIN Olist_Staging.dbo.StgOrders AS o&#xA;    ON i.order_id = o.order_id&#xA;&#xA;LEFT JOIN dbo.DimDate AS dt&#xA;    ON dt.FullDate =&#xA;       CAST(o.order_purchase_timestamp AS DATE)&#xA;&#xA;LEFT JOIN dbo.DimCustomer AS c&#xA;    ON o.customer_id = c.CustomerID&#xA;&#xA;LEFT JOIN dbo.DimProduct AS p&#xA;    ON i.product_id = p.ProductID&#xA;&#xA;LEFT JOIN dbo.DimSeller AS s&#xA;    ON i.seller_id = s.SellerID&#xA;&#xA;LEFT JOIN dbo.DimOrderStatus AS st&#xA;    ON o.order_status = st.StatusName;&#xA;&#xA;-- Validate row count&#xA;IF (SELECT COUNT(*) FROM dbo.FactSales) &lt;&gt;&#xA;   (SELECT COUNT(*)&#xA;    FROM Olist_Staging.dbo.StgOrderItems)&#xA;    THROW 52001, 'Invalid FactSales row count.', 1;&#xA;&#xA;-- Validate dimension keys&#xA;IF EXISTS (&#xA;    SELECT 1&#xA;    FROM dbo.FactSales&#xA;    WHERE PurchaseDateKey = 0&#xA;       OR CustomerKey = 0&#xA;       OR ProductKey = 0&#xA;       OR SellerKey = 0&#xA;       OR StatusKey = 0&#xA;)&#xA;    THROW 52002, 'Missing FactSales dimension keys.', 1;&#xA;&#xA;COMMIT TRANSACTION;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL_ValidateFacts"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{F03FF3A4-4E2A-41E9-A40D-7FC8F4DD177E}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL_ValidateFacts"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{3D3B88E5-D47B-43F4-BD8F-07A0491AFA39}"
+          SQLTask:SqlStatementSource="SET NOCOUNT ON;&#xA;&#xA;-- =============================================&#xA;-- 1. ROW COUNT VALIDATION&#xA;-- =============================================&#xA;&#xA;IF (SELECT COUNT(*) FROM dbo.FactSales) &lt;&gt;&#xA;   (SELECT COUNT(*)&#xA;    FROM Olist_Staging.dbo.StgOrderItems)&#xA;    THROW 52401, 'FactSales row count mismatch.', 1;&#xA;&#xA;IF (SELECT COUNT(*) FROM dbo.FactOrder) &lt;&gt;&#xA;   (SELECT COUNT(*)&#xA;    FROM Olist_Staging.dbo.StgOrders)&#xA;    THROW 52402, 'FactOrder row count mismatch.', 1;&#xA;&#xA;IF (SELECT COUNT(*) FROM dbo.FactPayment) &lt;&gt;&#xA;   (SELECT COUNT(*)&#xA;    FROM Olist_Staging.dbo.StgOrderPayments)&#xA;    THROW 52403, 'FactPayment row count mismatch.', 1;&#xA;&#xA;IF (SELECT COUNT(*) FROM dbo.FactReview) &lt;&gt;&#xA;   (SELECT COUNT(*)&#xA;    FROM Olist_Staging.dbo.StgOrderReviews)&#xA;    THROW 52404, 'FactReview row count mismatch.', 1;&#xA;&#xA;-- =============================================&#xA;-- 2. DUPLICATE VALIDATION&#xA;-- =============================================&#xA;&#xA;IF EXISTS (&#xA;    SELECT OrderID, OrderItemID&#xA;    FROM dbo.FactSales&#xA;    GROUP BY OrderID, OrderItemID&#xA;    HAVING COUNT(*) &gt; 1&#xA;)&#xA;    THROW 52405, 'Duplicate sales records.', 1;&#xA;&#xA;IF EXISTS (&#xA;    SELECT OrderID&#xA;    FROM dbo.FactOrder&#xA;    GROUP BY OrderID&#xA;    HAVING COUNT(*) &gt; 1&#xA;)&#xA;    THROW 52406, 'Duplicate order records.', 1;&#xA;&#xA;IF EXISTS (&#xA;    SELECT OrderID, PaymentSequential&#xA;    FROM dbo.FactPayment&#xA;    GROUP BY OrderID, PaymentSequential&#xA;    HAVING COUNT(*) &gt; 1&#xA;)&#xA;    THROW 52407, 'Duplicate payment records.', 1;&#xA;&#xA;IF EXISTS (&#xA;    SELECT ReviewID, OrderID&#xA;    FROM dbo.FactReview&#xA;    GROUP BY ReviewID, OrderID&#xA;    HAVING COUNT(*) &gt; 1&#xA;)&#xA;    THROW 52408, 'Duplicate review records.', 1;&#xA;&#xA;-- =============================================&#xA;-- 3. FINANCIAL RECONCILIATION&#xA;-- =============================================&#xA;&#xA;IF (SELECT SUM(Price) FROM dbo.FactSales) &lt;&gt;&#xA;   (SELECT SUM(price)&#xA;    FROM Olist_Staging.dbo.StgOrderItems)&#xA;    THROW 52409, 'Sales product value mismatch.', 1;&#xA;&#xA;IF (SELECT SUM(FreightValue) FROM dbo.FactSales) &lt;&gt;&#xA;   (SELECT SUM(freight_value)&#xA;    FROM Olist_Staging.dbo.StgOrderItems)&#xA;    THROW 52410, 'Sales freight value mismatch.', 1;&#xA;&#xA;IF (SELECT SUM(ProductValue) FROM dbo.FactOrder) &lt;&gt;&#xA;   (SELECT SUM(Price) FROM dbo.FactSales)&#xA;    THROW 52411, 'Order product value mismatch.', 1;&#xA;&#xA;IF (SELECT SUM(FreightValue) FROM dbo.FactOrder) &lt;&gt;&#xA;   (SELECT SUM(FreightValue) FROM dbo.FactSales)&#xA;    THROW 52412, 'Order freight value mismatch.', 1;&#xA;&#xA;IF (SELECT SUM(PaymentValue) FROM dbo.FactPayment) &lt;&gt;&#xA;   (SELECT SUM(payment_value)&#xA;    FROM Olist_Staging.dbo.StgOrderPayments)&#xA;    THROW 52413, 'Payment value mismatch.', 1;&#xA;&#xA;-- =============================================&#xA;-- 4. MEASURE VALIDATION&#xA;-- =============================================&#xA;&#xA;IF EXISTS (&#xA;    SELECT 1&#xA;    FROM dbo.FactSales&#xA;    WHERE Quantity &lt;&gt; 1&#xA;       OR Price &lt; 0&#xA;       OR FreightValue &lt; 0&#xA;)&#xA;    THROW 52414, 'Invalid FactSales measures.', 1;&#xA;&#xA;IF EXISTS (&#xA;    SELECT 1&#xA;    FROM dbo.FactOrder&#xA;    WHERE OrderCount &lt;&gt; 1&#xA;       OR ProductValue &lt; 0&#xA;       OR FreightValue &lt; 0&#xA;       OR DeliveryDays &lt; 0&#xA;       OR DelayDays &lt; 0&#xA;)&#xA;    THROW 52415, 'Invalid FactOrder measures.', 1;&#xA;&#xA;IF EXISTS (&#xA;    SELECT 1&#xA;    FROM dbo.FactPayment&#xA;    WHERE PaymentCount &lt;&gt; 1&#xA;       OR PaymentValue &lt; 0&#xA;       OR PaymentInstallments &lt; 0&#xA;       OR PaymentSequential &lt; 1&#xA;)&#xA;    THROW 52416, 'Invalid FactPayment measures.', 1;&#xA;&#xA;IF EXISTS (&#xA;    SELECT 1&#xA;    FROM dbo.FactReview&#xA;    WHERE ReviewCount &lt;&gt; 1&#xA;       OR ReviewScore NOT BETWEEN 1 AND 5&#xA;)&#xA;    THROW 52417, 'Invalid FactReview measures.', 1;&#xA;&#xA;-- =============================================&#xA;-- 5. DELIVERY LOGIC VALIDATION&#xA;-- =============================================&#xA;&#xA;IF EXISTS (&#xA;    SELECT 1&#xA;    FROM dbo.FactOrder&#xA;    WHERE IsDeliveryEligible = 0&#xA;      AND (IsLate IS NOT NULL OR DelayDays IS NOT NULL)&#xA;)&#xA;    THROW 52418, 'Invalid ineligible delivery flag.', 1;&#xA;&#xA;IF EXISTS (&#xA;    SELECT 1&#xA;    FROM dbo.FactOrder&#xA;    WHERE IsDeliveryEligible = 1&#xA;      AND (&#xA;          IsLate IS NULL&#xA;          OR DelayDays IS NULL&#xA;          OR DeliveryDays IS NULL&#xA;          OR DeliveredDateKey = 0&#xA;          OR EstimatedDateKey = 0&#xA;      )&#xA;)&#xA;    THROW 52419, 'Incomplete eligible delivery metrics.', 1;&#xA;&#xA;IF EXISTS (&#xA;    SELECT 1&#xA;    FROM dbo.FactOrder&#xA;    WHERE (IsLate = 1 AND DelayDays &lt;= 0)&#xA;       OR (IsLate = 0 AND DelayDays &lt;&gt; 0)&#xA;)&#xA;    THROW 52420, 'Inconsistent late delivery metrics.', 1;&#xA;&#xA;-- =============================================&#xA;-- 6. REVIEW CLASSIFICATION&#xA;-- =============================================&#xA;&#xA;IF EXISTS (&#xA;    SELECT 1&#xA;    FROM dbo.FactReview&#xA;    WHERE IsPositive &lt;&gt;&#xA;        CASE WHEN ReviewScore &gt;= 4 THEN 1 ELSE 0 END&#xA;       OR IsNegative &lt;&gt;&#xA;        CASE WHEN ReviewScore &lt;= 2 THEN 1 ELSE 0 END&#xA;)&#xA;    THROW 52421, 'Invalid review classification.', 1;&#xA;&#xA;-- =============================================&#xA;-- 7. REQUIRED DIMENSION KEY VALIDATION&#xA;-- =============================================&#xA;&#xA;IF EXISTS (&#xA;    SELECT 1&#xA;    FROM dbo.FactSales&#xA;    WHERE PurchaseDateKey = 0&#xA;       OR CustomerKey = 0&#xA;       OR ProductKey = 0&#xA;       OR SellerKey = 0&#xA;       OR StatusKey = 0&#xA;)&#xA;    THROW 52422, 'Unknown mandatory sales keys.', 1;&#xA;&#xA;IF EXISTS (&#xA;    SELECT 1&#xA;    FROM dbo.FactOrder&#xA;    WHERE PurchaseDateKey = 0&#xA;       OR CustomerKey = 0&#xA;       OR StatusKey = 0&#xA;)&#xA;    THROW 52423, 'Unknown mandatory order keys.', 1;&#xA;&#xA;IF EXISTS (&#xA;    SELECT 1&#xA;    FROM dbo.FactPayment&#xA;    WHERE PurchaseDateKey = 0&#xA;       OR CustomerKey = 0&#xA;       OR PaymentTypeKey = 0&#xA;)&#xA;    THROW 52424, 'Unknown mandatory payment keys.', 1;&#xA;&#xA;IF EXISTS (&#xA;    SELECT 1&#xA;    FROM dbo.FactReview&#xA;    WHERE PurchaseDateKey = 0&#xA;       OR CustomerKey = 0&#xA;)&#xA;    THROW 52425, 'Unknown mandatory review keys.', 1;&#xA;&#xA;-- =============================================&#xA;-- 8. CROSS-FACT ORDER VALIDATION&#xA;-- =============================================&#xA;&#xA;IF EXISTS (&#xA;    SELECT 1&#xA;    FROM dbo.FactSales AS s&#xA;    LEFT JOIN dbo.FactOrder AS o&#xA;        ON s.OrderID = o.OrderID&#xA;    WHERE o.OrderID IS NULL&#xA;)&#xA;    THROW 52426, 'Sales records without orders.', 1;&#xA;&#xA;IF EXISTS (&#xA;    SELECT 1&#xA;    FROM dbo.FactPayment AS p&#xA;    LEFT JOIN dbo.FactOrder AS o&#xA;        ON p.OrderID = o.OrderID&#xA;    WHERE o.OrderID IS NULL&#xA;)&#xA;    THROW 52427, 'Payment records without orders.', 1;&#xA;&#xA;IF EXISTS (&#xA;    SELECT 1&#xA;    FROM dbo.FactReview AS r&#xA;    LEFT JOIN dbo.FactOrder AS o&#xA;        ON r.OrderID = o.OrderID&#xA;    WHERE o.OrderID IS NULL&#xA;)&#xA;    THROW 52428, 'Review records without orders.', 1;&#xA;&#xA;PRINT 'All 28 fact validation checks passed.';" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{B2EA48E2-1E66-494E-B199-36CB45CF87B9}"
+      DTS:From="Package\SQL_Load_FactSales"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\SQL_Load_FactOrder" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{C2ECA0A5-5AAD-4259-A6CE-1318A3D25F93}"
+      DTS:From="Package\SQL_Load_FactOrder"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\SQL_Load_FactPayment" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{EF878ABC-AC99-4646-A26D-ECF94F969853}"
+      DTS:From="Package\SQL_Load_FactPayment"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\SQL_Load_FactReview" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{BCF4F072-2713-40D9-ACDD-1FECEEE9FC6A}"
+      DTS:From="Package\SQL_Load_FactReview"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 3"
+      DTS:To="Package\SQL_ValidateFacts" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="177.333333333334,42.6666666666667"
+          Id="Package\SQL_Load_FactSales"
+          TopLeft="75.4999968707562,0.950000216960898" />
+        <NodeLayout
+          Size="178.666666666667,42.6666666666667"
+          Id="Package\SQL_Load_FactOrder"
+          TopLeft="65.4999986588955,69.9499983572961" />
+        <NodeLayout
+          Size="193.333333333334,42.6666666666667"
+          Id="Package\SQL_Load_FactPayment"
+          TopLeft="67.374999916181,135.049996683598" />
+        <NodeLayout
+          Size="185.333333333334,42.6666666666667"
+          Id="Package\SQL_Load_FactReview"
+          TopLeft="56.1250017601996,195.59999522686" />
+        <NodeLayout
+          Size="166.666666666667,42.6666666666667"
+          Id="Package\SQL_ValidateFacts"
+          TopLeft="60.5000029057264,283.449992468357" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="164.166663537423,43.6166668836276">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-9.33333154519406,26.3333314736685"
+              Start="0,0"
+              End="-9.33333154519406,18.8333314736685">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,9.16666573683427" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,9.16666573683427"
+                    Point2="0,13.1666657368343"
+                    Point3="-4,13.1666657368343" />
+                  <mssgle:LineSegment
+                    End="-5.33333154519406,13.1666657368343" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-5.33333154519406,13.1666657368343"
+                    Point2="-9.33333154519406,13.1666657368343"
+                    Point3="-9.33333154519406,17.1666657368343" />
+                  <mssgle:LineSegment
+                    End="-9.33333154519406,18.8333314736685" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="65.4999986588955,91.2833316906294">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="1.87500125728548,65.0999983263016"
+              Start="0,0"
+              End="-5.62499874271452,65.0999983263016">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-18.5,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-18.5,0"
+                    Point2="-22.5,0"
+                    Point3="-22.5,4" />
+                  <mssgle:LineSegment
+                    End="-22.5,61.0999983263016" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-22.5,61.0999983263016"
+                    Point2="-22.5,65.0999983263016"
+                    Point3="-18.5,65.0999983263016" />
+                  <mssgle:LineSegment
+                    End="-5.62499874271452,65.0999983263016" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+          TopLeft="260.708333249514,156.383330016931">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-19.2499981559814,60.5499985432625"
+              Start="0,0"
+              End="-11.7499981559814,60.5499985432625">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="18.5,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="18.5,0"
+                    Point2="22.5,0"
+                    Point3="22.5,4" />
+                  <mssgle:LineSegment
+                    End="22.5,56.5499985432625" />
+                  <mssgle:CubicBezierSegment
+                    Point1="22.5,56.5499985432625"
+                    Point2="22.5,60.5499985432625"
+                    Point3="18.5,60.5499985432625" />
+                  <mssgle:LineSegment
+                    End="-11.7499981559814,60.5499985432625" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 3]"
+          TopLeft="146.312502332963,238.266661893527">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,45.1833305748306"
+              Start="0,0"
+              End="0,37.6833305748306">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,37.6833305748306" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

@@ -15,3 +15,23 @@ Thumbs.db
 *.tmp
 *.temp
 *.bak
+
+# Visual Studio cache
+.vs/
+**/.vs/
+**/bin/
+**/obj/
+*.vsidx
+*.user
+*.suo
+*.dtproj.user
+
+# SSIS generated files
+*.ispac
+*.log
+
+# SQL Server files
+*.bak
+*.mdf
+*.ldf
+*.trn
