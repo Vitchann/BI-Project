@@ -11,8 +11,8 @@
   DTS:LocaleID="1066"
   DTS:ObjectName="Package"
   DTS:PackageType="5"
-  DTS:VersionBuild="47"
-  DTS:VersionGUID="{D50500D3-2E67-4A6F-8E09-5A72AEDB12BA}">
+  DTS:VersionBuild="48"
+  DTS:VersionGUID="{5942696E-6D1F-4BCD-92DF-0D782062074C}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -7693,37 +7693,25 @@
           PanelSize="462.666666666667,445.333333333334"
           Size="462.666666666667,42.6666666666667"
           Id="Package\SEQ_LoadStaging"
-          TopLeft="112.361111390508,203.819378127952" />
+          TopLeft="14.7048657560823,232.256876771946" />
         <NodeLayout
           Size="181.333333333334,42.6666666666667"
           Id="Package\SQL_TruncateStaging"
-          TopLeft="112.250004377216,108.277775642607" />
+          TopLeft="159.906252246816,99.3402760687802" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint]"
-          TopLeft="202.916671043883,150.944442309274">
+          TopLeft="248.305559001449,142.006942735447">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="140.777773679958,52.8749358186781"
+              EndConnector="0,90.2499340364993"
               Start="0,0"
-              End="140.777773679958,45.3749358186781">
+              End="0,82.7499340364993">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,22.437467909339" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,22.437467909339"
-                    Point2="0,26.437467909339"
-                    Point3="4,26.437467909339" />
-                  <mssgle:LineSegment
-                    End="136.777773679958,26.437467909339" />
-                  <mssgle:CubicBezierSegment
-                    Point1="136.777773679958,26.437467909339"
-                    Point2="140.777773679958,26.437467909339"
-                    Point3="140.777773679958,30.437467909339" />
-                  <mssgle:LineSegment
-                    End="140.777773679958,45.3749358186781" />
+                    End="0,82.7499340364993" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -7735,33 +7723,21 @@
         <NodeLayout
           Size="177.333333333334,42.6666666666667"
           Id="Package\SQL_ValidateStaging"
-          TopLeft="81.9444424576231,271.222220741378" />
+          TopLeft="155.381939174711,421.53471357392" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 1]"
-          TopLeft="343.694444723841,246.486044794618">
+          TopLeft="245.043402465397,274.923543438613">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-173.083335599551,24.7361759467595"
+              EndConnector="0,146.611170135307"
               Start="0,0"
-              End="-173.083335599551,17.2361759467595">
+              End="0,139.111170135307">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,8.36808797337976" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,8.36808797337976"
-                    Point2="0,12.3680879733798"
-                    Point3="-4,12.3680879733798" />
-                  <mssgle:LineSegment
-                    End="-169.083335599551,12.3680879733798" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-169.083335599551,12.3680879733798"
-                    Point2="-173.083335599551,12.3680879733798"
-                    Point3="-173.083335599551,16.3680879733798" />
-                  <mssgle:LineSegment
-                    End="-173.083335599551,17.2361759467595" />
+                    End="0,139.111170135307" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
