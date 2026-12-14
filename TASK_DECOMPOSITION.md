@@ -25,16 +25,16 @@
 | V07 | [ ] | Finalize data dictionary | `docs/warehouse/data_dictionary.md` | Drafted; V06 |
 | V08 | [ ] | Source-to-target mapping | `docs/warehouse/source_to_target_mapping.md` | Drafted; V04, V06 |
 | V09 | [x] | Initialize databases | `01_create_databases.sql` | Executed |
-| V10 | [x] | Create nine staging tables | `02_create_staging_tables.sql` | V08, V09 |
+| V10 | [x] | Create nine staging and four fact-loading tables | `02_create_staging_tables.sql` | DDL aligned with package 03 destinations |
 | V11 | [x] | Create geography reference | `03_create_reference_tables.sql` | V09 |
 | V12 | [x] | Create six dimensions | `04_create_dimension_tables.sql` | J02, V09 |
 | V13 | [x] | Create four facts | `05_create_fact_tables.sql` | V12 |
 | V14 | [x] | Seed date and unknown members | `06_seed_dimensions.sql` | V12 |
-| V15 | [x] | Load staging via SSIS | `01_Load_Staging.dtsx` | V04, V10 |
-| V16 | [x] | Load reference and dimensions | `02_Load_Dimensions.dtsx` | V11, V12, V14, V15 |
-| V17 | [x] | Load facts via SSIS | `03_Load_Facts.dtsx` | V13, V16 |
+| V15 | [x] | Load staging via SSIS | `01_Load_Staging.dtsx` | CSV conversion, nine staging loads and validation; successful current-environment run |
+| V16 | [x] | Load reference and dimensions | `02_Load_Dimensions.dtsx` | Lookup and SCD Type 1 updates; successful current-environment run |
+| V17 | [x] | Load facts via SSIS | `03_Load_Facts.dtsx` | Four intermediate tables, transactional fact publishing and validation; successful current-environment run |
 | V18 | N/A | Master ETL orchestration | Out of scope | Three packages run manually in order |
-| V19 | [x] | Validate warehouse | Embedded SSIS checks and SSMS reconciliation | V15–V17; standalone script status unconfirmed |
+| V19 | [x] | Validate warehouse | Embedded SSIS checks and SSMS reconciliation | Four facts total 127,494; all warehouse tables total 184,494 in current environment |
 | V20 | [x] | Back up warehouse and prepare handover | `Olist_DW.bak`, restore instructions | Backup reported complete; Phong restore unconfirmed |
 | V21 | [x] | Prepare severity dataset and validate class bands | `01_data_preparation.ipynb`; four-class target from DelayDays | Completed; processed cohort reconciled |
 | V22 | [x] | Train multiclass Decision Tree | `02_model_training.ipynb`; dummy, default and tuned trees | Completed; E01/E02/E03 evaluated |
@@ -161,7 +161,8 @@ Use feature branches and focused commits. Share large CSVs and database backups 
 
 - [x] Nine processed CSVs and validation results (team-reported).
 - [ ] Approved ERD, data dictionary and source-to-target mapping.
-- [ ] SQL scripts and SSIS project with configurable paths and connections.
+- [x] SQL scripts synchronized with SSIS intermediate table metadata and project package versions.
+- [ ] Connection Managers configured and packages executed on the receiving machine; current defaults use local paths and `localhost`.
 - [x] `Olist_DW.bak` and restore instructions (SQL Server 2025 or compatible newer version; backup reported complete).
 - [x] Warehouse reconciliation results; remaining limitations documented in README.
 - [ ] Phong confirms successful restore and access.
@@ -175,4 +176,4 @@ Use feature branches and focused commits. Share large CSVs and database backups 
 | Both | 1 | 10 |
 | Total | 22 | 59 |
 
-V18 is excluded because Master ETL was removed from scope. Completion is based on reported execution and observed reconciliation results, not an independent rerun. Documentation tasks V07–V08 remain open until their files are verified. The multiclass Decision Tree notebooks were executed and their results retained; the selected model is not suitable for deployment. Phong's actual progress and restore remain unconfirmed. Update checkboxes only when deliverables are verified.
+V18 is excluded because Master ETL was removed from scope. The three SSIS packages have completed successfully in the current environment, with 10,653 geography rows, 46,347 dimension rows including the unknown members and dates, and 127,494 fact rows (184,494 total). This review checked SQL and DTSX compatibility without executing ETL on a new machine. Documentation tasks V07–V08 remain open while the untracked warehouse drafts are reviewed. The multiclass Decision Tree notebooks were executed and their results retained; the selected model is not suitable for deployment. Phong's actual progress and restore remain unconfirmed. Update checkboxes only when deliverables are verified.

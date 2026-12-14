@@ -133,11 +133,17 @@ Use role-playing date dimensions and cover all relevant event dates. Preserve so
 
 ## 8. ETL and OLAP
 
-Implemented SSIS packages, executed manually in this order: `01_Load_Staging.dtsx` → `02_Load_Dimensions.dtsx` → `03_Load_Facts.dtsx`. Validation is embedded in each package. Master ETL, separate validation/cube-processing packages, scheduling and incremental loading are outside the agreed scope.
+All three SSIS packages completed successfully in the current environment. Run them manually in this order: `01_Load_Staging.dtsx` → `02_Load_Dimensions.dtsx` → `03_Load_Facts.dtsx`. No Master ETL is part of the project.
 
-Load nine staging tables, geographic reference and six dimensions before four facts. Reconcile row counts, keys, order status counts, product values, freight and payment values with processed sources. The full-load design uses staging truncation, dimension upserts and fact replacement; a continuous end-to-end rerun has not been independently confirmed. Each fact load commits separately.
+- **01 — CSV to staging:** truncates the nine `Stg*` tables, reads the nine processed CSVs through Flat File Connection Managers, converts source fields, loads `Olist_Staging`, and checks staging row counts and keys.
+- **02 — reference and dimensions:** loads `RefGeography` and the five source-driven dimensions; `DimDate` is populated by script 06. Lookup transformations resolve existing business keys and geographic coordinates; matched attribute-bearing members receive SCD Type 1 updates and new members are inserted. Package validation checks the resulting dimensions.
+- **03 — facts:** sources staging records, uses Lookup and Derived Column transformations to resolve dimension keys and calculate delivery measures, then writes to `Olist_Staging.dbo.Load_FactSales`, `Load_FactOrder`, `Load_FactPayment`, and `Load_FactReview`. Each fact is checked against staging and published to its `Olist_DW` fact table inside its own SQL transaction. A final validation task checks row counts, duplicate keys, measures, and relationships. The four publishing transactions are separate; the package does not promise one atomic transaction across all facts.
 
-Reported warehouse row counts:
+On a new SQL Server instance, execute `sql/01_create_databases.sql` through `sql/06_seed_dimensions.sql` **in numeric order**, then configure and run the three packages above. Script 02 creates both the nine source staging tables and the four intermediate `Load_Fact*` tables required by package 03. Run `sql/07_validate_data_warehouse.sql` only after all packages succeed and staging still contains the loaded source data. The scripts create missing objects and do not drop databases. They have not been executed on a different machine as part of this review.
+
+Before running elsewhere, open `ssis/Olist_ETL/Olist_ETL.slnx` in Visual Studio with the SSIS extension. In package 01, point all `FF_Stg*` Flat File Connection Managers to the local `data/processed/` CSVs; both `FF_StgProducts` and `FF_StgProducts_Source` reference the products file. In all three packages, update the OLE DB Connection Managers named `localhost.Olist_Staging` and `localhost.Olist_DW` to the destination SQL Server and confirm access to both databases. Check the selected provider, authentication, file encodings and column metadata in the designer before execution; the committed project contains local default paths and `localhost` settings, not a tested portable configuration. Do not commit machine credentials.
+
+Reported row counts from the successful current-environment run:
 
 | Table | Rows |
 |---|---:|
@@ -152,9 +158,10 @@ Reported warehouse row counts:
 | FactOrder | 30,490 |
 | FactPayment | 32,001 |
 | FactReview | 30,448 |
+| **All four facts** | **127,494** |
 | **Total** | **184,494** |
 
-The `Olist_DW.bak` backup is shared outside Git. Restore requires SQL Server 2025 or a compatible newer version; successful restore on Phong’s machine remains unconfirmed.
+For the SSAS handoff, share the verified `Olist_DW.bak` through the agreed channel outside Git, plus the SQL scripts, this schema description, expected row counts, and known limitations. The receiving member should restore on SQL Server 2025 or a compatible newer version, confirm access, compare the table counts above, then connect SSAS to `Olist_DW`. Script 07 also reads `Olist_Staging`, so it can run on the receiving machine only if that staging database has been populated. Successful restore and cube processing on Phong's machine remain unconfirmed.
 
 Build `OlistCube` with Sales, Order, Payment and Review measure groups. Configure date and geography hierarchies, distinct counts and calculated measures. Ratios and averages must be derived from additive numerators and appropriate denominators, not averages of averages. Validate all ten MDX queries against independent SQL results.
 
@@ -228,7 +235,7 @@ This is the intended repository layout; create missing reporting directories onl
 2.  Install Python dependencies: `python -m pip install pandas numpy matplotlib jupyter ipykernel scikit-learn`.
 3.  Open the repository in VS Code, select a Python kernel and run notebooks 01–04 in order.
 4.  Review validation reports and resolve blocking failures before loading SQL Server.
-5.  On a fresh environment, execute SQL creation scripts 01–06, configure SSIS connections and run the three packages manually in dependency order. Validate the warehouse after loading. Alternatively, restore the verified warehouse backup to avoid rerunning ETL.
+5.  On a fresh environment, execute SQL creation scripts 01–06 in order, configure every SSIS connection as described in Section 8, and run the three packages manually in dependency order. Execute script 07 after loading. Alternatively, restore the warehouse backup and verify table counts; script 07 also requires populated staging tables.
 6.  Deploy and process the SSAS cube, then connect reporting clients and execute MDX queries.
 
 Run the Decision Tree notebooks in numeric order to reproduce the measured multiclass results. Run K-means notebooks once implemented. SQL and SSIS completion is team-reported; SSAS deployment remains to be confirmed. Keep credentials, local connection settings and large generated datasets out of Git; share data through an agreed accessible location.
