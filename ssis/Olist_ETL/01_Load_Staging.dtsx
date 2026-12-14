@@ -11,8 +11,8 @@
   DTS:LocaleID="1066"
   DTS:ObjectName="Package"
   DTS:PackageType="5"
-  DTS:VersionBuild="48"
-  DTS:VersionGUID="{5942696E-6D1F-4BCD-92DF-0D782062074C}">
+  DTS:VersionBuild="50"
+  DTS:VersionGUID="{A950C45D-A457-44C1-8663-D19847A59BD3}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -7652,66 +7652,82 @@
       <GraphLayout
         Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="197.333333333334,42.6666666666667"
-          Id="Package\SEQ_LoadStaging\DFT_Load_StgCustomers"
-          TopLeft="5.5,12.4722197598882" />
-        <NodeLayout
-          Size="178.666666666667,42.6666666666667"
-          Id="Package\SEQ_LoadStaging\DFT_Load_StgSellers"
-          TopLeft="219.7158903654,15.1444418546889" />
-        <NodeLayout
-          Size="196,42.6666666666667"
-          Id="Package\SEQ_LoadStaging\DFT_Load_StgProductsư"
-          TopLeft="0.580279614793639,66.6060555624241" />
-        <NodeLayout
           Size="242.666666666667,42.6666666666667"
           Id="Package\SEQ_LoadStaging\DFT_Load_StgCategoryTranslation"
           TopLeft="205.499991059304,67.9191868129405" />
         <NodeLayout
-          Size="180,42.6666666666667"
-          Id="Package\SEQ_LoadStaging\DFT_Load_StgOrders"
-          TopLeft="7.08332411324025,129.833325274786" />
+          Size="197.333333333334,42.6666666666667"
+          Id="Package\SEQ_LoadStaging\DFT_Load_StgCustomers"
+          TopLeft="5.5,12.4722197598882" />
         <NodeLayout
           Size="204,42.6666666666667"
           Id="Package\SEQ_LoadStaging\DFT_Load_StgGeolocation"
           TopLeft="211.214108620496,126.94443652365" />
         <NodeLayout
-          Size="221.333333333334,42.6666666666667"
-          Id="Package\SEQ_LoadStaging\DFT_Load_StgOrderPayments"
-          TopLeft="15.6944375216135,212.222213096089" />
-        <NodeLayout
           Size="201.333333333334,42.6666666666667"
           Id="Package\SEQ_LoadStaging\DFT_Load_StgOrderItems"
           TopLeft="256.527758747754,203.888878729609" />
         <NodeLayout
+          Size="221.333333333334,42.6666666666667"
+          Id="Package\SEQ_LoadStaging\DFT_Load_StgOrderPayments"
+          TopLeft="15.6944375216135,212.222213096089" />
+        <NodeLayout
           Size="213.333333333334,42.6666666666667"
           Id="Package\SEQ_LoadStaging\DFT_Load_StgOrderReviews"
           TopLeft="116.990730961854,273.999989358584" />
+        <NodeLayout
+          Size="180,42.6666666666667"
+          Id="Package\SEQ_LoadStaging\DFT_Load_StgOrders"
+          TopLeft="7.08332411324025,129.833325274786" />
+        <NodeLayout
+          Size="196,42.6666666666667"
+          Id="Package\SEQ_LoadStaging\DFT_Load_StgProductsư"
+          TopLeft="0.580279614793639,66.6060555624241" />
+        <NodeLayout
+          Size="178.666666666667,42.6666666666667"
+          Id="Package\SEQ_LoadStaging\DFT_Load_StgSellers"
+          TopLeft="219.7158903654,15.1444418546889" />
         <ContainerLayout
           HeaderHeight="43"
           IsExpanded="False"
           PanelSize="462.666666666667,445.333333333334"
-          Size="462.666666666667,42.6666666666667"
+          Size="184.666666666667,42.6666666666667"
           Id="Package\SEQ_LoadStaging"
           TopLeft="14.7048657560823,232.256876771946" />
         <NodeLayout
           Size="181.333333333334,42.6666666666667"
           Id="Package\SQL_TruncateStaging"
           TopLeft="159.906252246816,99.3402760687802" />
+        <NodeLayout
+          Size="177.333333333334,42.6666666666667"
+          Id="Package\SQL_ValidateStaging"
+          TopLeft="155.381939174711,421.53471357392" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint]"
-          TopLeft="248.305559001449,142.006942735447">
+          TopLeft="250.572918913483,142.006942735447">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,90.2499340364993"
+              EndConnector="-143.534719824067,90.2499340364991"
               Start="0,0"
-              End="0,82.7499340364993">
+              End="-143.534719824067,82.7499340364991">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,82.7499340364993" />
+                    End="0,41.1249670182495" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,41.1249670182495"
+                    Point2="0,45.1249670182495"
+                    Point3="-4,45.1249670182495" />
+                  <mssgle:LineSegment
+                    End="-139.534719824067,45.1249670182495" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-139.534719824067,45.1249670182495"
+                    Point2="-143.534719824067,45.1249670182495"
+                    Point3="-143.534719824067,49.1249670182495" />
+                  <mssgle:LineSegment
+                    End="-143.534719824067,82.7499340364991" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -7720,24 +7736,32 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="177.333333333334,42.6666666666667"
-          Id="Package\SQL_ValidateStaging"
-          TopLeft="155.381939174711,421.53471357392" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 1]"
-          TopLeft="245.043402465397,274.923543438613">
+          TopLeft="107.038199089416,274.923543438613">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,146.611170135307"
+              EndConnector="137.010406751962,146.611170135307"
               Start="0,0"
-              End="0,139.111170135307">
+              End="137.010406751962,139.111170135307">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,139.111170135307" />
+                    End="0,69.3055850676537" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,69.3055850676537"
+                    Point2="0,73.3055850676537"
+                    Point3="4,73.3055850676537" />
+                  <mssgle:LineSegment
+                    End="133.010406751962,73.3055850676537" />
+                  <mssgle:CubicBezierSegment
+                    Point1="133.010406751962,73.3055850676537"
+                    Point2="137.010406751962,73.3055850676537"
+                    Point3="137.010406751962,77.3055850676537" />
+                  <mssgle:LineSegment
+                    End="137.010406751962,139.111170135307" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -7750,10 +7774,115 @@
     </LayoutInfo>
   </Package>
   <TaskHost
+    design-time-name="Package\SEQ_LoadStaging\DFT_Load_StgCategoryTranslation">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="220,42.6666666666667"
+          Id="Package\SEQ_LoadStaging\DFT_Load_StgCategoryTranslation\DEST_StgCategoryTranslation"
+          TopLeft="266.333325559894,337.999990090728" />
+        <NodeLayout
+          Size="206.666666666667,42.6666666666667"
+          Id="Package\SEQ_LoadStaging\DFT_Load_StgCategoryTranslation\FF_StgCategoryTranslation"
+          TopLeft="272.49999204278,136.499996095896" />
+        <NodeLayout
+          Size="149.333333333334,42.6666666666667"
+          Id="Package\SEQ_LoadStaging\DFT_Load_StgCategoryTranslation\DC_ToUnicode"
+          TopLeft="277.499992787838,236.499994009733" />
+        <EdgeLayout
+          Id="Package\SEQ_LoadStaging\DFT_Load_StgCategoryTranslation.Paths[Flat File Source Output]"
+          TopLeft="375.833325376113,179.166662762563">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-23.6666659216086,57.3333312471709"
+              Start="0,0"
+              End="-23.6666659216086,49.8333312471709">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,24.6666656235854" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,24.6666656235854"
+                    Point2="0,28.6666656235854"
+                    Point3="-4,28.6666656235854" />
+                  <mssgle:LineSegment
+                    End="-19.6666659216086,28.6666656235854" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-19.6666659216086,28.6666656235854"
+                    Point2="-23.6666659216086,28.6666656235854"
+                    Point3="-23.6666659216086,32.6666656235854" />
+                  <mssgle:LineSegment
+                    End="-23.6666659216086,49.8333312471709" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\SEQ_LoadStaging\DFT_Load_StgCategoryTranslation.Paths[Data Conversion Output]"
+          TopLeft="352.166659454505,279.1666606764">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="24.1666661053895,58.833329414328"
+              Start="0,0"
+              End="24.1666661053895,51.333329414328">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,25.416664707164" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,25.416664707164"
+                    Point2="0,29.416664707164"
+                    Point3="4,29.416664707164" />
+                  <mssgle:LineSegment
+                    End="20.1666661053895,29.416664707164" />
+                  <mssgle:CubicBezierSegment
+                    Point1="20.1666661053895,29.416664707164"
+                    Point2="24.1666661053895,29.416664707164"
+                    Point3="24.1666661053895,33.416664707164" />
+                  <mssgle:LineSegment
+                    End="24.1666661053895,51.333329414328" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\SEQ_LoadStaging\DFT_Load_StgCategoryTranslation\DEST_StgCategoryTranslation">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
     design-time-name="Package\SEQ_LoadStaging\DFT_Load_StgCustomers">
     <LayoutInfo>
       <GraphLayout
-        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
           Size="149.333333333334,42.6666666666667"
           Id="Package\SEQ_LoadStaging\DFT_Load_StgCustomers\DC_ToUnicode"
@@ -7801,7 +7930,9 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -7835,7 +7966,9 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -7869,7 +8002,9 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
@@ -7889,317 +8024,10 @@
     </Properties>
   </PipelineComponentMetadata>
   <TaskHost
-    design-time-name="Package\SEQ_LoadStaging\DFT_Load_StgSellers">
-    <LayoutInfo>
-      <GraphLayout
-        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
-        <NodeLayout
-          Size="149.333333333334,42.6666666666667"
-          Id="Package\SEQ_LoadStaging\DFT_Load_StgSellers\DC_ToUnicode"
-          TopLeft="177.999992288649,127.049994204045" />
-        <NodeLayout
-          Size="172,42.6666666666667"
-          Id="Package\SEQ_LoadStaging\DFT_Load_StgSellers\OLE DB Destination"
-          TopLeft="170.499995306134,295.599989027977" />
-        <NodeLayout
-          Size="157.333333333334,42.6666666666667"
-          Id="Package\SEQ_LoadStaging\DFT_Load_StgSellers\Data Conversion"
-          TopLeft="169.249994020909,203.199992003441" />
-        <NodeLayout
-          Size="142.666666666667,42"
-          Id="Package\SEQ_LoadStaging\DFT_Load_StgSellers\FF_StgSellers"
-          TopLeft="174.874992428348,40.5999983263016" />
-        <EdgeLayout
-          Id="Package\SEQ_LoadStaging\DFT_Load_StgSellers.Paths[Flat File Source Output]"
-          TopLeft="NaN,NaN">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="{assembly:Null}"
-              Start="0,0"
-              End="0,0">
-              <mssgle:Curve.Segments>
-                <assembly:Null />
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\SEQ_LoadStaging\DFT_Load_StgSellers.Paths[Data Conversion Output1]"
-          TopLeft="NaN,NaN">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="{assembly:Null}"
-              Start="0,0"
-              End="0,0">
-              <mssgle:Curve.Segments>
-                <assembly:Null />
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\SEQ_LoadStaging\DFT_Load_StgSellers.Paths[Data Conversion Output]"
-          TopLeft="NaN,NaN">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="{assembly:Null}"
-              Start="0,0"
-              End="0,0">
-              <mssgle:Curve.Segments>
-                <assembly:Null />
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-      </GraphLayout>
-    </LayoutInfo>
-  </TaskHost>
-  <PipelineComponentMetadata
-    design-time-name="Package\SEQ_LoadStaging\DFT_Load_StgSellers\OLE DB Destination">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <TaskHost
-    design-time-name="Package\SEQ_LoadStaging\DFT_Load_StgCategoryTranslation">
-    <LayoutInfo>
-      <GraphLayout
-        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
-        <NodeLayout
-          Size="206.666666666667,42.6666666666667"
-          Id="Package\SEQ_LoadStaging\DFT_Load_StgCategoryTranslation\FF_StgCategoryTranslation"
-          TopLeft="272.49999204278,136.499996095896" />
-        <NodeLayout
-          Size="149.333333333334,42.6666666666667"
-          Id="Package\SEQ_LoadStaging\DFT_Load_StgCategoryTranslation\DC_ToUnicode"
-          TopLeft="277.499992787838,236.499994009733" />
-        <EdgeLayout
-          Id="Package\SEQ_LoadStaging\DFT_Load_StgCategoryTranslation.Paths[Flat File Source Output]"
-          TopLeft="375.833325376113,179.166662762563">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="-23.6666659216086,57.3333312471709"
-              Start="0,0"
-              End="-23.6666659216086,49.8333312471709">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,24.6666656235854" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,24.6666656235854"
-                    Point2="0,28.6666656235854"
-                    Point3="-4,28.6666656235854" />
-                  <mssgle:LineSegment
-                    End="-19.6666659216086,28.6666656235854" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-19.6666659216086,28.6666656235854"
-                    Point2="-23.6666659216086,28.6666656235854"
-                    Point3="-23.6666659216086,32.6666656235854" />
-                  <mssgle:LineSegment
-                    End="-23.6666659216086,49.8333312471709" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="220,42.6666666666667"
-          Id="Package\SEQ_LoadStaging\DFT_Load_StgCategoryTranslation\DEST_StgCategoryTranslation"
-          TopLeft="266.333325559894,337.999990090728" />
-        <EdgeLayout
-          Id="Package\SEQ_LoadStaging\DFT_Load_StgCategoryTranslation.Paths[Data Conversion Output]"
-          TopLeft="352.166659454505,279.1666606764">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="24.1666661053895,58.833329414328"
-              Start="0,0"
-              End="24.1666661053895,51.333329414328">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,25.416664707164" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,25.416664707164"
-                    Point2="0,29.416664707164"
-                    Point3="4,29.416664707164" />
-                  <mssgle:LineSegment
-                    End="20.1666661053895,29.416664707164" />
-                  <mssgle:CubicBezierSegment
-                    Point1="20.1666661053895,29.416664707164"
-                    Point2="24.1666661053895,29.416664707164"
-                    Point3="24.1666661053895,33.416664707164" />
-                  <mssgle:LineSegment
-                    End="24.1666661053895,51.333329414328" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-      </GraphLayout>
-    </LayoutInfo>
-  </TaskHost>
-  <PipelineComponentMetadata
-    design-time-name="Package\SEQ_LoadStaging\DFT_Load_StgCategoryTranslation\DEST_StgCategoryTranslation">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <TaskHost
-    design-time-name="Package\SEQ_LoadStaging\DFT_Load_StgProductsư">
-    <LayoutInfo>
-      <GraphLayout
-        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
-        <NodeLayout
-          Size="152,42"
-          Id="Package\SEQ_LoadStaging\DFT_Load_StgProductsư\Flat File Source"
-          TopLeft="301.499992966652,131.499998033047" />
-        <NodeLayout
-          Size="149.333333333334,42.6666666666667"
-          Id="Package\SEQ_LoadStaging\DFT_Load_StgProductsư\DC_ToUnicode"
-          TopLeft="310.499993592501,253.499995291233" />
-        <EdgeLayout
-          Id="Package\SEQ_LoadStaging\DFT_Load_StgProductsư.Paths[Flat File Source Output]"
-          TopLeft="381.33332661291,173.499998033047">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,79.9999972581864"
-              Start="0,0"
-              End="0,72.4999972581864">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,72.4999972581864" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="157.333333333334,42.6666666666667"
-          Id="Package\SEQ_LoadStaging\DFT_Load_StgProductsư\DC_ToSQLTypes"
-          TopLeft="329.499993920326,369.499992728234" />
-        <EdgeLayout
-          Id="Package\SEQ_LoadStaging\DFT_Load_StgProductsư.Paths[Data Conversion Output]"
-          TopLeft="385.166660259168,296.1666619579">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="23.0000003278255,73.3333307703337"
-              Start="0,0"
-              End="23.0000003278255,65.8333307703337">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,32.6666653851669" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,32.6666653851669"
-                    Point2="0,36.6666653851669"
-                    Point3="4,36.6666653851669" />
-                  <mssgle:LineSegment
-                    End="19.0000003278255,36.6666653851669" />
-                  <mssgle:CubicBezierSegment
-                    Point1="19.0000003278255,36.6666653851669"
-                    Point2="23.0000003278255,36.6666653851669"
-                    Point3="23.0000003278255,40.6666653851669" />
-                  <mssgle:LineSegment
-                    End="23.0000003278255,65.8333307703337" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="172,42.6666666666667"
-          Id="Package\SEQ_LoadStaging\DFT_Load_StgProductsư\OLE DB Destination"
-          TopLeft="315.499995231628,461.49999088049" />
-        <EdgeLayout
-          Id="Package\SEQ_LoadStaging\DFT_Load_StgProductsư.Paths[Data Conversion Output1]"
-          TopLeft="404.833327909311,412.1666593949">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,49.3333314855894"
-              Start="0,0"
-              End="0,41.8333314855894">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,41.8333314855894" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-      </GraphLayout>
-    </LayoutInfo>
-  </TaskHost>
-  <PipelineComponentMetadata
-    design-time-name="Package\SEQ_LoadStaging\DFT_Load_StgProductsư\OLE DB Destination">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <TaskHost
     design-time-name="Package\SEQ_LoadStaging\DFT_Load_StgGeolocation">
     <LayoutInfo>
       <GraphLayout
-        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
           Size="152,42.6666666666667"
           Id="Package\SEQ_LoadStaging\DFT_Load_StgGeolocation\Flat File Source"
@@ -8208,6 +8036,14 @@
           Size="149.333333333334,42.6666666666667"
           Id="Package\SEQ_LoadStaging\DFT_Load_StgGeolocation\DC_ToUnicode"
           TopLeft="238.499993950129,231.499994158745" />
+        <NodeLayout
+          Size="157.333333333334,42.6666666666667"
+          Id="Package\SEQ_LoadStaging\DFT_Load_StgGeolocation\DC_ToSQLTypes"
+          TopLeft="232.499995023012,307.499992787838" />
+        <NodeLayout
+          Size="181.333333333334,42.6666666666667"
+          Id="Package\SEQ_LoadStaging\DFT_Load_StgGeolocation\DEST_StgGeolocation"
+          TopLeft="232.499996811152,380.166659096877" />
         <EdgeLayout
           Id="Package\SEQ_LoadStaging\DFT_Load_StgGeolocation.Paths[Flat File Source Output]"
           TopLeft="313.833326836427,174.166662911574">
@@ -8227,39 +8063,11 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="157.333333333334,42.6666666666667"
-          Id="Package\SEQ_LoadStaging\DFT_Load_StgGeolocation\DC_ToSQLTypes"
-          TopLeft="232.499995023012,307.499992787838" />
-        <EdgeLayout
-          Id="Package\SEQ_LoadStaging\DFT_Load_StgGeolocation.Paths[Data Conversion Output]"
-          TopLeft="312.166661153237,274.166660825412">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,33.3333319624265"
-              Start="0,0"
-              End="0,25.8333319624265">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,25.8333319624265" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="181.333333333334,42.6666666666667"
-          Id="Package\SEQ_LoadStaging\DFT_Load_StgGeolocation\DEST_StgGeolocation"
-          TopLeft="232.499996811152,380.166659096877" />
         <EdgeLayout
           Id="Package\SEQ_LoadStaging\DFT_Load_StgGeolocation.Paths[Data Conversion Output1]"
           TopLeft="311.166661689679,350.166659454505">
@@ -8291,7 +8099,33 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\SEQ_LoadStaging\DFT_Load_StgGeolocation.Paths[Data Conversion Output]"
+          TopLeft="312.166661153237,274.166660825412">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,33.3333319624265"
+              Start="0,0"
+              End="0,25.8333319624265">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,25.8333319624265" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
@@ -8311,145 +8145,26 @@
     </Properties>
   </PipelineComponentMetadata>
   <TaskHost
-    design-time-name="Package\SEQ_LoadStaging\DFT_Load_StgOrders">
-    <LayoutInfo>
-      <GraphLayout
-        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
-        <NodeLayout
-          Size="232.666666666667,65.3333333333334"
-          Id="Package\SEQ_LoadStaging\DFT_Load_StgOrders\Flat File Source"
-          TopLeft="275.499991953373,106.499996989966" />
-        <NodeLayout
-          Size="149.333333333334,42.6666666666667"
-          Id="Package\SEQ_LoadStaging\DFT_Load_StgOrders\DC_ToUnicode"
-          TopLeft="291.499992370606,219.499994516373" />
-        <EdgeLayout
-          Id="Package\SEQ_LoadStaging\DFT_Load_StgOrders.Paths[Flat File Source Output]"
-          TopLeft="391.833325286706,171.833330323299">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="-25.6666662494341,47.666664193074"
-              Start="0,0"
-              End="-25.6666662494341,40.166664193074">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,19.833332096537" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,19.833332096537"
-                    Point2="0,23.833332096537"
-                    Point3="-4,23.833332096537" />
-                  <mssgle:LineSegment
-                    End="-21.6666662494341,23.833332096537" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-21.6666662494341,23.833332096537"
-                    Point2="-25.6666662494341,23.833332096537"
-                    Point3="-25.6666662494341,27.833332096537" />
-                  <mssgle:LineSegment
-                    End="-25.6666662494341,40.166664193074" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="157.333333333334,42.6666666666667"
-          Id="Package\SEQ_LoadStaging\DFT_Load_StgOrders\DC_ToSQLTypes"
-          TopLeft="309.499992728234,305.499992847443" />
-        <EdgeLayout
-          Id="Package\SEQ_LoadStaging\DFT_Load_StgOrders.Paths[Data Conversion Output]"
-          TopLeft="366.166659037272,262.166661183039">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="22.0000003576279,43.3333316644033"
-              Start="0,0"
-              End="22.0000003576279,35.8333316644033">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,17.6666658322017" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,17.6666658322017"
-                    Point2="0,21.6666658322017"
-                    Point3="4,21.6666658322017" />
-                  <mssgle:LineSegment
-                    End="18.0000003576279,21.6666658322017" />
-                  <mssgle:CubicBezierSegment
-                    Point1="18.0000003576279,21.6666658322017"
-                    Point2="22.0000003576279,21.6666658322017"
-                    Point3="22.0000003576279,25.6666658322017" />
-                  <mssgle:LineSegment
-                    End="22.0000003576279,35.8333316644033" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="172,42.6666666666667"
-          Id="Package\SEQ_LoadStaging\DFT_Load_StgOrders\OLE DB Destination"
-          TopLeft="302.49999114871,387.499988615513" />
-        <EdgeLayout
-          Id="Package\SEQ_LoadStaging\DFT_Load_StgOrders.Paths[Data Conversion Output1]"
-          TopLeft="388.333325271805,348.166659514109">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,39.3333291014036"
-              Start="0,0"
-              End="0,31.8333291014036">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,31.8333291014036" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-      </GraphLayout>
-    </LayoutInfo>
-  </TaskHost>
-  <PipelineComponentMetadata
-    design-time-name="Package\SEQ_LoadStaging\DFT_Load_StgOrders\OLE DB Destination">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <TaskHost
     design-time-name="Package\SEQ_LoadStaging\DFT_Load_StgOrderItems">
     <LayoutInfo>
       <GraphLayout
-        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
           Size="152,42.6666666666667"
           Id="Package\SEQ_LoadStaging\DFT_Load_StgOrderItems\Flat File Source"
           TopLeft="347.499989807606,136.499996095896" />
         <NodeLayout
+          Size="157.333333333334,42.6666666666667"
+          Id="Package\SEQ_LoadStaging\DFT_Load_StgOrderItems\DC_ToSQLTypes"
+          TopLeft="315.49999254942,313.499992609024" />
+        <NodeLayout
           Size="149.333333333334,42.6666666666667"
           Id="Package\SEQ_LoadStaging\DFT_Load_StgOrderItems\DC_ToUnicode"
           TopLeft="333.499991118908,214.499994665384" />
+        <NodeLayout
+          Size="172,42.6666666666667"
+          Id="Package\SEQ_LoadStaging\DFT_Load_StgOrderItems\OLE DB Destination"
+          TopLeft="302.49999114871,379.499988853932" />
         <EdgeLayout
           Id="Package\SEQ_LoadStaging\DFT_Load_StgOrderItems.Paths[Flat File Source Output]"
           TopLeft="423.499989807606,179.166662762563">
@@ -8481,13 +8196,35 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="157.333333333334,42.6666666666667"
-          Id="Package\SEQ_LoadStaging\DFT_Load_StgOrderItems\DC_ToSQLTypes"
-          TopLeft="315.49999254942,313.499992609024" />
+        <EdgeLayout
+          Id="Package\SEQ_LoadStaging\DFT_Load_StgOrderItems.Paths[Data Conversion Output1]"
+          TopLeft="391.333325182398,356.166659275691">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,23.3333295782408"
+              Start="0,0"
+              End="0,15.8333295782408">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,15.8333295782408" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
         <EdgeLayout
           Id="Package\SEQ_LoadStaging\DFT_Load_StgOrderItems.Paths[Data Conversion Output]"
           TopLeft="408.166657785575,257.166661332051">
@@ -8519,33 +8256,9 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="172,42.6666666666667"
-          Id="Package\SEQ_LoadStaging\DFT_Load_StgOrderItems\OLE DB Destination"
-          TopLeft="302.49999114871,379.499988853932" />
-        <EdgeLayout
-          Id="Package\SEQ_LoadStaging\DFT_Load_StgOrderItems.Paths[Data Conversion Output1]"
-          TopLeft="391.333325182398,356.166659275691">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,23.3333295782408"
-              Start="0,0"
-              End="0,15.8333295782408">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,15.8333295782408" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
@@ -8568,7 +8281,15 @@
     design-time-name="Package\SEQ_LoadStaging\DFT_Load_StgOrderPayments">
     <LayoutInfo>
       <GraphLayout
-        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="172,42.6666666666667"
+          Id="Package\SEQ_LoadStaging\DFT_Load_StgOrderPayments\OLE DB Destination"
+          TopLeft="311.499993562699,456.499989241362" />
+        <NodeLayout
+          Size="157.333333333334,42.6666666666667"
+          Id="Package\SEQ_LoadStaging\DFT_Load_StgOrderPayments\DC_ToSQLTypes"
+          TopLeft="293.499993205071,331.499992072582" />
         <NodeLayout
           Size="152,42.6666666666667"
           Id="Package\SEQ_LoadStaging\DFT_Load_StgOrderPayments\Flat File Source"
@@ -8596,51 +8317,11 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="157.333333333334,42.6666666666667"
-          Id="Package\SEQ_LoadStaging\DFT_Load_StgOrderPayments\DC_ToSQLTypes"
-          TopLeft="293.499993205071,331.499992072582" />
-        <EdgeLayout
-          Id="Package\SEQ_LoadStaging\DFT_Load_StgOrderPayments.Paths[Data Conversion Output]"
-          TopLeft="364.166659096877,252.166661481063">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="8.00000077486038,79.3333305915198"
-              Start="0,0"
-              End="8.00000077486038,71.8333305915198">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,35.6666652957599" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,35.6666652957599"
-                    Point2="0,39.6666652957599"
-                    Point3="4,39.6666652957599" />
-                  <mssgle:LineSegment
-                    End="4.00000077486038,39.6666652957599" />
-                  <mssgle:CubicBezierSegment
-                    Point1="4.00000077486038,39.6666652957599"
-                    Point2="8.00000077486038,39.6666652957599"
-                    Point3="8.00000077486038,43.6666652957599" />
-                  <mssgle:LineSegment
-                    End="8.00000077486038,71.8333305915198" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="172,42.6666666666667"
-          Id="Package\SEQ_LoadStaging\DFT_Load_StgOrderPayments\OLE DB Destination"
-          TopLeft="311.499993562699,456.499989241362" />
         <EdgeLayout
           Id="Package\SEQ_LoadStaging\DFT_Load_StgOrderPayments.Paths[Data Conversion Output1]"
           TopLeft="372.166659871737,374.166658739249">
@@ -8672,7 +8353,45 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\SEQ_LoadStaging\DFT_Load_StgOrderPayments.Paths[Data Conversion Output]"
+          TopLeft="364.166659096877,252.166661481063">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="8.00000077486038,79.3333305915198"
+              Start="0,0"
+              End="8.00000077486038,71.8333305915198">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,35.6666652957599" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,35.6666652957599"
+                    Point2="0,39.6666652957599"
+                    Point3="4,39.6666652957599" />
+                  <mssgle:LineSegment
+                    End="4.00000077486038,39.6666652957599" />
+                  <mssgle:CubicBezierSegment
+                    Point1="4.00000077486038,39.6666652957599"
+                    Point2="8.00000077486038,39.6666652957599"
+                    Point3="8.00000077486038,43.6666652957599" />
+                  <mssgle:LineSegment
+                    End="8.00000077486038,71.8333305915198" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
@@ -8695,7 +8414,15 @@
     design-time-name="Package\SEQ_LoadStaging\DFT_Load_StgOrderReviews">
     <LayoutInfo>
       <GraphLayout
-        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="172,42.6666666666667"
+          Id="Package\SEQ_LoadStaging\DFT_Load_StgOrderReviews\OLE DB Destination"
+          TopLeft="334.499992877245,382.499991446734" />
+        <NodeLayout
+          Size="157.333333333334,42.6666666666667"
+          Id="Package\SEQ_LoadStaging\DFT_Load_StgOrderReviews\DC_ToSQLTypes"
+          TopLeft="342.499991744757,299.499993026257" />
         <NodeLayout
           Size="177.333333333334,42.6666666666667"
           Id="Package\SEQ_LoadStaging\DFT_Load_StgOrderReviews\FF_StgOrderReviews"
@@ -8704,44 +8431,6 @@
           Size="149.333333333334,42.6666666666667"
           Id="Package\SEQ_LoadStaging\DFT_Load_StgOrderReviews\DC_ToUnicode"
           TopLeft="369.499990046025,186.499995499849" />
-        <EdgeLayout
-          Id="Package\SEQ_LoadStaging\DFT_Load_StgOrderReviews.Paths[Flat File Source Output]"
-          TopLeft="405.166657398145,136.166664044062">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="38.9999993145466,50.3333314557871"
-              Start="0,0"
-              End="38.9999993145466,42.8333314557871">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,21.1666657278935" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,21.1666657278935"
-                    Point2="0,25.1666657278935"
-                    Point3="4,25.1666657278935" />
-                  <mssgle:LineSegment
-                    End="34.9999993145466,25.1666657278935" />
-                  <mssgle:CubicBezierSegment
-                    Point1="34.9999993145466,25.1666657278935"
-                    Point2="38.9999993145466,25.1666657278935"
-                    Point3="38.9999993145466,29.1666657278935" />
-                  <mssgle:LineSegment
-                    End="38.9999993145466,42.8333314557871" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="157.333333333334,42.6666666666667"
-          Id="Package\SEQ_LoadStaging\DFT_Load_StgOrderReviews\DC_ToSQLTypes"
-          TopLeft="342.499991744757,299.499993026257" />
         <EdgeLayout
           Id="Package\SEQ_LoadStaging\DFT_Load_StgOrderReviews.Paths[Data Conversion Output]"
           TopLeft="444.166656712691,229.166662166516">
@@ -8773,13 +8462,47 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="172,42.6666666666667"
-          Id="Package\SEQ_LoadStaging\DFT_Load_StgOrderReviews\OLE DB Destination"
-          TopLeft="334.499992877245,382.499991446734" />
+        <EdgeLayout
+          Id="Package\SEQ_LoadStaging\DFT_Load_StgOrderReviews.Paths[Flat File Source Output]"
+          TopLeft="405.166657398145,136.166664044062">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="38.9999993145466,50.3333314557871"
+              Start="0,0"
+              End="38.9999993145466,42.8333314557871">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,21.1666657278935" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,21.1666657278935"
+                    Point2="0,25.1666657278935"
+                    Point3="4,25.1666657278935" />
+                  <mssgle:LineSegment
+                    End="34.9999993145466,25.1666657278935" />
+                  <mssgle:CubicBezierSegment
+                    Point1="34.9999993145466,25.1666657278935"
+                    Point2="38.9999993145466,25.1666657278935"
+                    Point3="38.9999993145466,29.1666657278935" />
+                  <mssgle:LineSegment
+                    End="38.9999993145466,42.8333314557871" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
         <EdgeLayout
           Id="Package\SEQ_LoadStaging\DFT_Load_StgOrderReviews.Paths[Data Conversion Output1]"
           TopLeft="420.833325644334,342.166659692923">
@@ -8799,7 +8522,9 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
@@ -8807,6 +8532,357 @@
   </TaskHost>
   <PipelineComponentMetadata
     design-time-name="Package\SEQ_LoadStaging\DFT_Load_StgOrderReviews\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\SEQ_LoadStaging\DFT_Load_StgOrders">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="172,42.6666666666667"
+          Id="Package\SEQ_LoadStaging\DFT_Load_StgOrders\OLE DB Destination"
+          TopLeft="302.49999114871,387.499988615513" />
+        <NodeLayout
+          Size="149.333333333334,42.6666666666667"
+          Id="Package\SEQ_LoadStaging\DFT_Load_StgOrders\DC_ToUnicode"
+          TopLeft="291.499992370606,219.499994516373" />
+        <NodeLayout
+          Size="157.333333333334,42.6666666666667"
+          Id="Package\SEQ_LoadStaging\DFT_Load_StgOrders\DC_ToSQLTypes"
+          TopLeft="309.499992728234,305.499992847443" />
+        <NodeLayout
+          Size="232.666666666667,65.3333333333334"
+          Id="Package\SEQ_LoadStaging\DFT_Load_StgOrders\Flat File Source"
+          TopLeft="275.499991953373,106.499996989966" />
+        <EdgeLayout
+          Id="Package\SEQ_LoadStaging\DFT_Load_StgOrders.Paths[Data Conversion Output]"
+          TopLeft="366.166659037272,262.166661183039">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="22.0000003576279,43.3333316644033"
+              Start="0,0"
+              End="22.0000003576279,35.8333316644033">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,17.6666658322017" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,17.6666658322017"
+                    Point2="0,21.6666658322017"
+                    Point3="4,21.6666658322017" />
+                  <mssgle:LineSegment
+                    End="18.0000003576279,21.6666658322017" />
+                  <mssgle:CubicBezierSegment
+                    Point1="18.0000003576279,21.6666658322017"
+                    Point2="22.0000003576279,21.6666658322017"
+                    Point3="22.0000003576279,25.6666658322017" />
+                  <mssgle:LineSegment
+                    End="22.0000003576279,35.8333316644033" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\SEQ_LoadStaging\DFT_Load_StgOrders.Paths[Flat File Source Output]"
+          TopLeft="391.833325286706,171.833330323299">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-25.6666662494341,47.666664193074"
+              Start="0,0"
+              End="-25.6666662494341,40.166664193074">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,19.833332096537" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,19.833332096537"
+                    Point2="0,23.833332096537"
+                    Point3="-4,23.833332096537" />
+                  <mssgle:LineSegment
+                    End="-21.6666662494341,23.833332096537" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-21.6666662494341,23.833332096537"
+                    Point2="-25.6666662494341,23.833332096537"
+                    Point3="-25.6666662494341,27.833332096537" />
+                  <mssgle:LineSegment
+                    End="-25.6666662494341,40.166664193074" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\SEQ_LoadStaging\DFT_Load_StgOrders.Paths[Data Conversion Output1]"
+          TopLeft="388.333325271805,348.166659514109">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,39.3333291014036"
+              Start="0,0"
+              End="0,31.8333291014036">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,31.8333291014036" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\SEQ_LoadStaging\DFT_Load_StgOrders\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\SEQ_LoadStaging\DFT_Load_StgProductsư">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="152,42"
+          Id="Package\SEQ_LoadStaging\DFT_Load_StgProductsư\Flat File Source"
+          TopLeft="301.499992966652,131.499998033047" />
+        <NodeLayout
+          Size="149.333333333334,42.6666666666667"
+          Id="Package\SEQ_LoadStaging\DFT_Load_StgProductsư\DC_ToUnicode"
+          TopLeft="310.499993592501,253.499995291233" />
+        <NodeLayout
+          Size="157.333333333334,42.6666666666667"
+          Id="Package\SEQ_LoadStaging\DFT_Load_StgProductsư\DC_ToSQLTypes"
+          TopLeft="329.499993920326,369.499992728234" />
+        <NodeLayout
+          Size="172,42.6666666666667"
+          Id="Package\SEQ_LoadStaging\DFT_Load_StgProductsư\OLE DB Destination"
+          TopLeft="315.499995231628,461.49999088049" />
+        <EdgeLayout
+          Id="Package\SEQ_LoadStaging\DFT_Load_StgProductsư.Paths[Flat File Source Output]"
+          TopLeft="381.33332661291,173.499998033047">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,79.9999972581864"
+              Start="0,0"
+              End="0,72.4999972581864">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,72.4999972581864" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\SEQ_LoadStaging\DFT_Load_StgProductsư.Paths[Data Conversion Output1]"
+          TopLeft="404.833327909311,412.1666593949">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,49.3333314855894"
+              Start="0,0"
+              End="0,41.8333314855894">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,41.8333314855894" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\SEQ_LoadStaging\DFT_Load_StgProductsư.Paths[Data Conversion Output]"
+          TopLeft="385.166660259168,296.1666619579">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="23.0000003278255,73.3333307703337"
+              Start="0,0"
+              End="23.0000003278255,65.8333307703337">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,32.6666653851669" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,32.6666653851669"
+                    Point2="0,36.6666653851669"
+                    Point3="4,36.6666653851669" />
+                  <mssgle:LineSegment
+                    End="19.0000003278255,36.6666653851669" />
+                  <mssgle:CubicBezierSegment
+                    Point1="19.0000003278255,36.6666653851669"
+                    Point2="23.0000003278255,36.6666653851669"
+                    Point3="23.0000003278255,40.6666653851669" />
+                  <mssgle:LineSegment
+                    End="23.0000003278255,65.8333307703337" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\SEQ_LoadStaging\DFT_Load_StgProductsư\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\SEQ_LoadStaging\DFT_Load_StgSellers">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="149.333333333334,42.6666666666667"
+          Id="Package\SEQ_LoadStaging\DFT_Load_StgSellers\DC_ToUnicode"
+          TopLeft="177.999992288649,127.049994204045" />
+        <NodeLayout
+          Size="172,42.6666666666667"
+          Id="Package\SEQ_LoadStaging\DFT_Load_StgSellers\OLE DB Destination"
+          TopLeft="170.499995306134,295.599989027977" />
+        <NodeLayout
+          Size="157.333333333334,42.6666666666667"
+          Id="Package\SEQ_LoadStaging\DFT_Load_StgSellers\Data Conversion"
+          TopLeft="169.249994020909,203.199992003441" />
+        <NodeLayout
+          Size="142.666666666667,42"
+          Id="Package\SEQ_LoadStaging\DFT_Load_StgSellers\FF_StgSellers"
+          TopLeft="174.874992428348,40.5999983263016" />
+        <EdgeLayout
+          Id="Package\SEQ_LoadStaging\DFT_Load_StgSellers.Paths[Flat File Source Output]"
+          TopLeft="NaN,NaN">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="{assembly:Null}"
+              Start="0,0"
+              End="0,0">
+              <mssgle:Curve.Segments>
+                <assembly:Null />
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\SEQ_LoadStaging\DFT_Load_StgSellers.Paths[Data Conversion Output1]"
+          TopLeft="NaN,NaN">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="{assembly:Null}"
+              Start="0,0"
+              End="0,0">
+              <mssgle:Curve.Segments>
+                <assembly:Null />
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\SEQ_LoadStaging\DFT_Load_StgSellers.Paths[Data Conversion Output]"
+          TopLeft="NaN,NaN">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="{assembly:Null}"
+              Start="0,0"
+              End="0,0">
+              <mssgle:Curve.Segments>
+                <assembly:Null />
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\SEQ_LoadStaging\DFT_Load_StgSellers\OLE DB Destination">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
