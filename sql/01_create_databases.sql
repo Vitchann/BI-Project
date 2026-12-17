@@ -1,6 +1,0 @@
-USE master;
-GO
-IF DB_ID(N'Olist_Staging') IS NULL CREATE DATABASE Olist_Staging;
-GO
-IF DB_ID(N'Olist_DW') IS NULL CREATE DATABASE Olist_DW;
-GO
