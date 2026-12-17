@@ -6,9 +6,27 @@
 
 | Họ và tên | Trách nhiệm chính |
 |---|---|
-| Đinh Hoàng Việt | Data Engineering, Excel Data Preparation, Data Warehouse, SSIS, Decision Tree |
-| Đặng Như Phong | SSAS, OLAP, MDX, Power BI, Excel Pivot Table, K-means |
+| Đinh Hoàng Việt | Data Engineering, Data Preparation, Data Warehouse, SSIS, Power BI, Decision Tree |
+| Đặng Như Phong | SSAS, OLAP, MDX, Excel Pivot Table, K-means |
 | Cả hai | Chốt yêu cầu, kiểm tra KPI, đối chiếu kết quả, báo cáo và thuyết trình |
+
+### Hiện trạng triển khai
+
+Việt đã hoàn thành Data Preparation, Star Schema trên SQL Server, `01_Load_Dimensions.dtsx`, `02_Load_Facts.dtsx`, Data Warehouse Validation và tạo backup `backup/Olist_DW_Course.bak`. Nguồn SSIS là `data/processed/olist_prepared.csv`; chạy Dimensions trước FactSales. Phần SSAS, MDX, Excel Pivot Table, Power BI, Data Mining và báo cáo cuối kỳ chưa được đánh dấu hoàn thành.
+
+| Kết quả Data Warehouse Validation | Giá trị |
+|---|---:|
+| Dimension vật lý | 5 |
+| Fact Table | 1 (`FactSales`) |
+| Dòng mặt hàng trong FactSales | 112.650 |
+| Đơn hàng duy nhất | 98.666 |
+| Tổng giá trị hàng hóa, mọi trạng thái | 13.591.643,70 BRL |
+| Tổng phí vận chuyển, mọi trạng thái | 2.251.909,54 BRL |
+| Trùng khóa `(order_id, order_item_id)` | 0 |
+| Orphan Foreign Key | 0 |
+| Sai công thức `delay_days` | 0 |
+
+Các số đếm, tổng tiền, khóa ghép và công thức `delay_days` được đối chiếu lại trực tiếp trên CSV đã chuẩn hóa. Kết quả kiểm tra trong SQL Server và file backup do nhóm thực hiện; phiên review tài liệu này không truy vấn lại được SQL Server cục bộ. Truy vấn kiểm chứng nằm trong `sql/04_validate_data_warehouse.sql`.
 
 ## 2. Mục tiêu
 
@@ -56,7 +74,7 @@ Không join Payments, Reviews hoặc Geolocation vào nguồn BI vì không cầ
 | Đơn giao trễ | 6.534 |
 | Tỷ lệ giao trễ | 6,77% |
 
-Đây là kết quả kiểm tra nguồn tổng hợp bằng notebook, không phải kết quả từ Data Warehouse hoặc Cube mới.
+Các chỉ số trên cũng là mốc đối chiếu cho FactSales đã nạp vào Data Warehouse; đây chưa phải kết quả từ Cube.
 
 **Giới hạn:** 775 đơn không có Order Item không nằm trong FactSales. Tất cả 96.478 đơn giao thành công vẫn có mặt trong nguồn tổng hợp. Có 1.603 dòng thiếu danh mục gốc, 1.627 dòng thiếu bản dịch và 2.454 dòng thiếu ngày giao thực tế. Các giá trị thiếu được giữ lại để nhóm xử lý và ghi nhận trên Excel.
 
@@ -102,20 +120,20 @@ flowchart TD
 - Cần xác nhận cô cho phép ghép các CSV gốc bằng Python trước khi đưa nguồn duy nhất vào đồ án. Nếu không, phải điều chỉnh lựa chọn nguồn.
 - Final Report tối đa 100 trang.
 
-## 6. Thiết kế Star Schema dự kiến
+## 6. Star Schema đã triển khai
 
 **Grain:** một mặt hàng trong một đơn hàng (Order Item). Primary Key của FactSales là (order_id, order_item_id).
 
 | Bảng | Natural Key / Primary Key | Nội dung |
 |---|---|---|
-| FactSales | order_id + order_item_id | Khóa liên kết Dimension, price, freight_value, ngày giao thực tế và dự kiến; chỉ báo giao trễ nếu được duyệt |
+| FactSales | order_id + order_item_id | 5 Foreign Key, price, freight_value, ngày giao thực tế và dự kiến, delay_days, delivery_outcome |
 | DimCustomer | customer_id | customer_unique_id, customer_city, customer_state |
 | DimProduct | product_id | product_category_name, product_category_name_english |
 | DimSeller | seller_id | seller_city, seller_state |
 | DimDate | order_date | year, month, year_month |
 | DimOrderStatus | order_status | Trạng thái đơn |
 
-`order_date` là ngày lịch lấy từ order_purchase_timestamp, chuẩn bị trên Excel nếu được cô chấp nhận; không phải ID tự sinh. Các cột trợ giúp giao trễ được tạo trước SSIS bằng Excel nếu được phép. Khi nạp phải bảo đảm Dimension tồn tại trước khi kiểm tra Foreign Key của Fact. Đây là schema đề xuất, chưa phải schema đã triển khai.
+`order_date` là ngày lịch lấy từ `order_purchase_timestamp`, không phải ID tự sinh. `delay_days` và `delivery_outcome` được chuẩn bị trước SSIS. `sql/01_create_database.sql` đến `sql/03_create_fact.sql` tạo database, 5 Dimension và FactSales; `sql/04_validate_data_warehouse.sql` kiểm tra dữ liệu sau khi chạy hai package.
 
 ## 7. Mười Business Questions
 
@@ -153,45 +171,37 @@ Phân nhóm khách hàng theo RFM (Recency, Frequency, Monetary). Sử dụng cu
 ## 9. Cấu trúc thư mục
 
 ```text
-Olist_BI_DSS/
+Olist_DecisionSupport/
 ├── data/
-│   ├── raw/                  # 9 CSV Olist gốc (không đóng gói trùng)
+│   ├── raw/                  # 9 CSV Olist gốc
 │   └── processed/
+│       ├── olist.xlsx        # workbook Data Preparation
 │       ├── olist_consolidated.csv
 │       ├── olist_consolidated.xlsx
-│       └── olist_prepared.csv          # sẽ xuất sau Excel
-├── notebooks/
+│       └── olist_prepared.csv          # nguồn SSIS đã validation
+├── notebook/
 │   ├── 01_dataset_review.ipynb
 │   ├── 02_data_integration.ipynb
 │   ├── 03_data_validation.ipynb
-│   └── 04_export_excel.ipynb
-├── excel/                    # workbook đã xử lý, Pivot Table
-├── sql/                      # SQL scripts mới
-├── ssis/                     # SSIS packages
-├── ssas/                     # SSAS project
-├── mdx/                      # 10 truy vấn MDX
-├── powerbi/                  # Power BI report
-├── data_mining/
-│   ├── decision_tree/
-│   └── kmeans/
-├── docs/                     # ERD, KPI, mapping, data dictionary
-├── report/                   # final report và slides
-├── requirements.txt
+│   ├── 04_business_question_checks.ipynb
+│   ├── 05_export_excel.ipynb
+│   └── 06_chuan_hoa.ipynb
+├── sql/                      # schema, validation, 10 Business Questions
+├── ssis/Olist_ETL/           # hai package và project SSIS
+├── backup/                   # backup SQL Server, không đưa lên Git
 ├── README.md
 └── TASK_DECOMPOSITION.md
 ```
 
-Các thư mục ngoài bộ Data Integration là cấu trúc dự kiến, chưa hàm ý đã có sản phẩm.
+Các thư mục `ssas/`, `powerbi/`, `data_mining/`, `docs/` và `reports/` hiện chưa có deliverable hoàn thành. Cấu trúc trên chỉ liệt kê các file liên quan trực tiếp đến pipeline đã triển khai.
 
-## 10. Hướng dẫn bắt đầu
+## 10. Tái tạo và kiểm tra Data Warehouse
 
-1. Giải nén bộ Data Integration đầy đủ và đặt 9 CSV gốc vào `data/raw/`.
-2. Mở project bằng VS Code, tạo hoặc kích hoạt Python environment, chạy `python -m pip install -r requirements.txt` nếu thiếu thư viện.
-3. Chạy notebook 01–04 theo thứ tự nếu cần tái tạo CSV/XLSX. Các file nguồn tổng hợp đã được tạo và kiểm thử trước đó.
-4. Sao chép workbook nguồn thành `olist_prepared.xlsx`, giữ SourceData, tạo PreparedData và tách sheet theo schema được duyệt. Không chạy notebook 04 ghi đè workbook đã xử lý.
-5. Xuất một CSV sạch, chạy SQL scripts và SSIS mới; validate số dòng, khóa và tổng giá trị.
-6. Backup warehouse mới và bàn giao cho Phong để xây dựng SSAS, MDX, Power BI và Pivot Table.
-7. Thực hiện hai bài toán Data Mining và hoàn thiện báo cáo.
+1. Dùng `data/processed/olist_prepared.csv` làm nguồn duy nhất cho SSIS. File dùng dấu `;`, UTF-8 BOM và 24 cột. Không chạy lại notebook chuẩn hóa trên dữ liệu đã validation nếu chưa cần tái tạo từ nguồn.
+2. Chạy lần lượt `sql/01_create_database.sql`, `sql/02_create_dimensions.sql` và `sql/03_create_fact.sql` trên SQL Server. Các script tạo database `Olist_DW_Course` và dùng Natural Key.
+3. Mở `ssis/Olist_ETL/Olist_ETL.slnx`, cấu hình lại đường dẫn CSV và kết nối SQL Server theo máy chạy, rồi chạy `01_Load_Dimensions.dtsx` trước `02_Load_Facts.dtsx`. Package đang lưu đường dẫn CSV tuyệt đối theo máy của Việt.
+4. Chạy `sql/04_validate_data_warehouse.sql` để kiểm tra row count, tổng tiền, khóa trùng, Orphan Foreign Key, ngày và `delay_days`. Chỉ dùng `sql/05_business_questions.sql` cho phân tích sau khi validation đạt.
+5. Backup hiện có ở `backup/Olist_DW_Course.bak` và được loại khỏi Git. Việc restore và xác nhận độc lập của Phong vẫn là nhiệm vụ chưa hoàn thành.
 
 ## 11. Tiến độ và quản lý phiên bản
 
@@ -199,10 +209,12 @@ Các thư mục ngoài bộ Data Integration là cấu trúc dự kiến, chưa 
 - [x] Viết và kiểm thử 4 notebook tổng hợp dữ liệu.
 - [x] Tạo CSV/XLSX 112.650 dòng, 18 cột và đối chiếu kết quả.
 - [ ] Chốt chính thức 10 Business Questions, KPI và Grain với nhóm/giảng viên.
-- [ ] Excel Preprocessing và tách sheet.
-- [ ] Data Warehouse và SSIS mới.
+- [x] Data Preparation, tách workbook và xuất CSV nguồn SSIS.
+- [x] Star Schema trên SQL Server: 5 Dimension, 1 FactSales.
+- [x] Chạy `01_Load_Dimensions.dtsx` và `02_Load_Facts.dtsx`.
+- [x] Data Warehouse Validation và tạo backup.
 - [ ] SSAS, MDX, Power BI, Pivot Table.
 - [ ] Data Mining trên toàn bộ lịch sử.
 - [ ] Báo cáo và thuyết trình.
 
-Không xóa hay ghi đè project/backup cũ. Tạo nhánh mới hoặc thư mục phiên bản mới; giữ các commit cũ. Không đưa file log, build, cache, mật khẩu, backup lớn lên Git. Chia sẻ dataset và database backup riêng nếu cần. Xem TASK_DECOMPOSITION.md để biết mã nhiệm vụ, người phụ trách và tiêu chí nghiệm thu.
+Không ghi đè dữ liệu đã validation khi chỉ làm tài liệu. Không đưa file log, build, cache, mật khẩu hoặc backup lên Git. Xem `TASK_DECOMPOSITION.md` để biết mã nhiệm vụ, người phụ trách và tiêu chí nghiệm thu.

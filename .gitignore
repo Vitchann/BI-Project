@@ -1,6 +1,8 @@
 .venv/
 venv/
+backup/
 __pycache__/
+**/__pycache__/
 *.py[cod]
 .ipynb_checkpoints/
 .env
@@ -14,11 +16,15 @@ Thumbs.db
 *.log
 *.tmp
 *.temp
+*.swp
+~$*
 *.bak
 
-# Visual Studio cache
+# Visual Studio cache và output build
 .vs/
 **/.vs/
+bin/
+obj/
 **/bin/
 **/obj/
 *.vsidx
@@ -28,11 +34,9 @@ Thumbs.db
 
 # SSIS generated files
 *.ispac
-*.log
 BuildLog.xml
 
 # SQL Server files
-*.bak
 *.mdf
 *.ldf
 *.trn

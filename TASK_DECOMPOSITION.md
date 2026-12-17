@@ -2,8 +2,9 @@
 
 **Thành viên:** Đinh Hoàng Việt và Đặng Như Phong  
 **Phạm vi:** Toàn bộ dữ liệu Olist, ngày đặt hàng 04/09/2016–17/10/2018.  
-**Cập nhật:** 17/12/2026 — kế hoạch gấp rút, thay thế phân công cũ.  
-**Nguồn làm việc:** `olist.xlsx` (file đã tải về, đổi tên từ olist_prepared.xlsx).
+**Cập nhật:** 17/12/2026 — đối chiếu tiến độ sau Data Warehouse và SSIS.
+
+**Nguồn làm việc:** `data/processed/olist.xlsx`; CSV duy nhất cho SSIS là `data/processed/olist_prepared.csv`.
 
 ## 1. Quy tắc chung
 
@@ -30,6 +31,8 @@
 | FactSales | 112.650 | order_id + order_item_id |
 
 Công thức đã có: order_date, delay_days, delivery_outcome trong PreparedData và FactSales; year, month, year_month trong DimDate. Ngày giao thiếu để trống; category thiếu được ghi Unknown trên bản xử lý. Workbook giữ toàn bộ 112.650 dòng mặt hàng và không có khóa ghép trùng. Có 775 đơn trong bảng orders gốc không có item, không xuất hiện trong nguồn grain Order Item. Không coi 112.650 dòng là 112.650 đơn.
+
+**Data Warehouse đã triển khai:** `Olist_DW_Course` có 5 Dimension vật lý (`DimCustomer`, `DimProduct`, `DimSeller`, `DimDate`, `DimOrderStatus`) và 1 `FactSales`. Việt đã chạy `01_Load_Dimensions.dtsx`, rồi `02_Load_Facts.dtsx`, thực hiện Data Warehouse Validation và tạo `backup/Olist_DW_Course.bak`. Kết quả validation: 112.650 dòng mặt hàng, 98.666 đơn hàng duy nhất, tổng giá trị hàng hóa 13.591.643,70 BRL, tổng phí vận chuyển 2.251.909,54 BRL; 0 khóa `(order_id, order_item_id)` trùng, 0 Orphan Foreign Key và 0 dòng sai công thức `delay_days`. Các số đếm, tổng tiền, khóa và công thức đã được đối chiếu độc lập trên CSV; phiên cập nhật tài liệu này chưa truy vấn lại được SQL Server cục bộ.
 
 ### Mốc chuẩn để kiểm tra chéo
 
@@ -71,23 +74,24 @@ Công thức đã có: order_date, delay_days, delivery_outcome trong PreparedDa
 | V02 | [x] | — | Hợp nhất, validate nguồn | 4 notebooks, 112.650 dòng, 18 cột, không trùng khóa ghép |
 | V03 | [x] | — | Chuyển CSV sang Excel | SourceData |
 | V04 | [x] | — | Chuẩn bị workbook, tách 1 Fact và 5 Dim, bổ sung công thức | olist.xlsx; 8 sheet, tiêu đề in đậm, không nền màu |
-| V05 | [ ] | P0 | Kiểm tra và xuất CSV dành cho SSIS | Chụp minh chứng kiểm tra Excel; bổ sung year/month/year_month vào bản xuất; xác nhận 112.650 dòng, đúng header, kiểu ngày và số |
-| V06 | [ ] | P0 | Chốt Star Schema và mapping | ERD, Natural PK/FK, grain, loại dữ liệu; gửi Phong sớm để thiết kế Cube |
-| V07 | [ ] | P0 | Tạo database và bảng SQL | SQL scripts chạy được; không IDENTITY key; bảo toàn DW và backup cũ nếu còn |
-| V08 | [ ] | P0 | SSIS nạp Dimension | Một CSV duy nhất; Flat File Source → Multicast → Sort theo Natural Key và Destination; đúng số dòng từng bảng |
-| V09 | [ ] | P0 | SSIS nạp FactSales | Chạy sau Dimensions, đầy đủ FK và measures; giữ khóa ghép và toàn bộ dòng |
-| V10 | [ ] | P0 | Chạy thử, validate và bàn giao DW | SQL kiểm tra số dòng, duplicate/orphan, tổng tiền, null; ảnh chạy; backup mới và hướng dẫn restore |
+| V05 | [x] | — | Data Preparation và xuất CSV dành cho SSIS | `olist_prepared.csv`, 24 cột, 112.650 dòng; tổng tiền và công thức đã đối chiếu |
+| V06 | [x] | — | Chốt Star Schema và mapping trong SQL | 5 Natural PK của Dimension, khóa ghép FactSales, 5 Foreign Key, grain Order Item |
+| V07 | [x] | — | Tạo database và bảng SQL Server | `Olist_DW_Course`; `sql/01_create_database.sql` đến `03_create_fact.sql` |
+| V08 | [x] | — | SSIS nạp Dimension | `01_Load_Dimensions.dtsx`: một CSV, Flat File Source → Multicast → Sort → 5 Destination |
+| V09 | [x] | — | SSIS nạp FactSales | `02_Load_Facts.dtsx`: chạy sau Dimensions, nạp 112.650 dòng theo khóa ghép |
+| V10 | [x] | — | Data Warehouse Validation và tạo backup | `sql/04_validate_data_warehouse.sql`; số dòng/tổng tiền khớp, 0 duplicate, 0 orphan, 0 sai `delay_days`; `backup/Olist_DW_Course.bak` |
 | V11 | [ ] | P1 | Decision Tree đa lớp | Notebook một dòng/đơn delivered đủ ngày; 4 mức trễ, temporal split, baseline/cây tuned, confusion matrix và macro F1 |
 | V12 | [ ] | P0 | Power BI: BQ01–10 | PBIX, 2–3 trang báo cáo; KPI, slicers, biểu đồ, distinct count; đối chiếu Excel/SQL/MDX |
 | V13 | [ ] | P0 | Báo cáo và slide phần mình | Excel preparation, Star Schema, SSIS, validation, Power BI, Decision Tree; hình thật và kết luận |
+| V14 | [ ] | P0 | Hoàn tất minh chứng và bàn giao DW cho Phong | ERD riêng, ảnh thao tác/chạy, hướng dẫn restore và xác nhận Phong đã nhận backup |
 
-**Việt làm V05 → V10 trước.** Ưu tiên bàn giao DW sớm để Phong không bị chờ SSAS. Sau đó chạy Decision Tree và hoàn thiện Power BI, không đợi Phong làm xong MDX mới viết báo cáo.
+**V05–V10 đã hoàn thành.** Việt tiếp tục V14 để Phong có thể restore và kiểm tra độc lập; sau đó thực hiện Decision Tree, Power BI và phần báo cáo được phân công.
 
 ### Lưu ý triển khai SSIS
 
-- PreparedData có 21 cột nhưng chưa có year, month, year_month; ba cột này hiện chỉ có trong DimDate. Trong Excel, tạo bản làm việc để xuất CSV (không sửa SourceData), thêm 3 cột tính từ order_date tại S2: `=YEAR(S2)`, `=MONTH(S2)`, `=TEXT(S2,"yyyy-mm")`. Xuất giá trị UTF-8 với định dạng ngày nhất quán; kiểm tra delimiter thực tế và ngày thiếu được giữ trống, không biến thành 0.
+- CSV chính thức đã có 24 cột, gồm `year`, `month`, `year_month`; dùng delimiter `;` và UTF-8 BOM. Giữ SourceData và bản CSV đã validation khi làm việc tiếp.
 - Sort loại trùng đúng Natural Key của từng Dim, sau khi kiểm tra cùng key không có thông tin xung đột. Không loại trùng Fact theo riêng order_id.
-- Thiết kế hai Data Flow chạy tuần tự (nạp Dim rồi nạp Fact) trong một package hoặc hai package nếu cô chấp nhận; cả hai cùng đọc một CSV. Multicast các nhánh Dimension và map cột cần dùng; không Derived Column.
+- Hai package cùng đọc một CSV: `01_Load_Dimensions.dtsx` dùng Multicast và 5 nhánh Dimension; `02_Load_Facts.dtsx` nạp FactSales. Chạy theo thứ tự này; không có Derived Column trong Data Flow.
 - Chạy lại có kiểm soát: xóa/nạp lại Fact trước khi xóa Dimension nếu cần full reload; không tự xóa database cũ. Lưu kết quả kiểm tra lần chạy cuối.
 - Với BQ09–10, cần lọc theo delivery_outcome trong Cube. Giữ 5 bảng Dim vật lý của workbook; đề xuất Phong tạo Dimension outcome qua DSV named query SELECT DISTINCT delivery_outcome FROM dbo.FactSales, liên kết Natural Key delivery_outcome. Đây là một Dimension logic bổ sung, không thêm Fact hoặc khóa tự sinh. Nếu cô không cho phép named query, hai người chốt cách biểu diễn outcome (ví dụ Dimension vật lý nhỏ dùng lại các giá trị trong CSV) trước khi hoàn tất Cube.
 
@@ -107,7 +111,7 @@ Công thức đã có: order_date, delay_days, delivery_outcome trong PreparedDa
 | P10 | [ ] | P0 | Bàn giao Cube và hỗ trợ Power BI | Server/database/cube, connection instructions, project SSAS; Việt kiểm tra truy cập hoặc dùng bản restore cục bộ |
 | P11 | [ ] | P0 | Báo cáo và slide phần mình | Excel PivotTable, Cube, Manual Analysis, MDX, K-means; ảnh thao tác và kết quả thật |
 
-**Phong làm P01–P03 ngay bằng olist.xlsx, không cần chờ SSIS.** Nếu DW chưa sẵn sàng, làm P04. Khi Việt bàn giao DW, ưu tiên P05–P10, sau đó hoàn thiện K-means và báo cáo.
+**Phong tiếp tục P01–P03 bằng `olist.xlsx`.** Khi Việt hoàn tất V14 và bàn giao backup, Phong ưu tiên P05–P10; P04 và báo cáo vẫn cần thực hiện theo bảng nhiệm vụ.
 
 ## 6. 10 Business Questions và quy tắc KPI
 
@@ -142,26 +146,22 @@ Phân tích doanh số và số lượng dùng phạm vi delivered. Tiền tệ 
 - RFM: customer_unique_id (không dùng customer_id làm ID khách hàng lặp); Recency từ ngày mua cuối đến mốc sau ngày mua cuối toàn bộ tập delivered; Frequency = distinct order_id; Monetary = SUM(price).
 - Chuẩn hóa, phân tích Elbow/Silhouette, lựa chọn K, profile cụm, biểu đồ và khuyến nghị. Ghi hạn chế dữ liệu quan sát. Không lấy kết quả thực nghiệm cũ làm kết quả mới.
 
-## 8. Kế hoạch gấp rút (mốc tương đối từ lúc bắt đầu)
+## 8. Việc tiếp theo sau Data Warehouse
 
-Đề xuất dồn phần phụ thuộc vào ngày đầu, dành 48–72 giờ nếu môi trường và Cube hoạt động ổn định. Đây là mục tiêu làm việc, chưa phải deadline chính thức.
-
-| Mốc | Việt | Phong | Đầu ra bắt buộc |
+| Thứ tự | Việt | Phong | Điều kiện xác nhận |
 |---|---|---|---|
-| 0–1 giờ | V05 xuất CSV, V06 schema sơ bộ | P01–P02 nhận data, cài/kiểm môi trường, review | Chốt tên bảng/cột, nguồn duy nhất, 10 BQ |
-| 1–6 giờ | V07–V09 SQL và SSIS | P03 PivotTable 10 BQ; nếu xong thì P04 RFM | CSV, scripts, package, Pivot |
-| 6–12 giờ | V10 validate, backup và gửi ngay | P05–P07 restore, tạo Cube và measures; nếu chưa nhận DW tiếp tục K-means | DW validated, Cube deploy/process |
-| 12–24 giờ | V12 bố cục và Measures Power BI; V11 Decision Tree | P08–P10 Manual Analysis, MDX, bàn giao Cube | Kết quả phân tích, notebooks và ảnh |
-| 24–48 giờ | Hoàn tất Power BI và Decision Tree, viết V13 | Hoàn tất 10 BQ và K-means, viết P11 | 4 phương pháp BI, 2 Mining, draft report |
-| 48–72 giờ (dự phòng) | Sửa lỗi, review phần Phong | Sửa lỗi, review phần Việt | Báo cáo, slide, demo, source cuối |
+| 1 | V14: bổ sung ERD, ảnh chạy và hướng dẫn restore; bàn giao backup | P01–P02: nhận dữ liệu và kiểm tra môi trường | Có bằng chứng bàn giao, không coi file backup đã tạo là Phong đã restore |
+| 2 | V11: Decision Tree; V12: Power BI cho 10 BQ | P03: Excel PivotTable; P05–P07: restore, tạo Cube và Measures | Kết quả chạy và đối chiếu KPI theo cùng grain/filter |
+| 3 | V13: báo cáo và slide phần Việt | P04, P08–P11: K-means, Manual Analysis, MDX, bàn giao Cube và báo cáo | Có sản phẩm, ảnh minh chứng và kết quả thực tế |
 
-Nếu thiếu thời gian, ưu tiên chức năng chạy được và đầy đủ 10 BQ, 2 thuật toán; hạn chế trang trí dashboard, thử nghiệm siêu tham số quá lớn, nhiều biến thể SSIS, hoặc mở rộng scope. Không bỏ phần bắt buộc của cô. Mốc 6–12 giờ là mục tiêu bàn giao chứ không cam kết; báo cho nhau ngay khi gặp blocker.
+Các nhiệm vụ trên vẫn chưa được đánh dấu hoàn thành. Chỉ cập nhật checkbox sau khi có deliverable và kiểm tra độc lập tương ứng.
 
 ## 9. Bàn giao và nghiệm thu chung
 
 - [x] Có dữ liệu tổng hợp và workbook 8 sheet, có công thức.
 - [ ] Xác nhận cô chấp nhận pipeline và chốt 10 BQ/KPI/Natural Key; chụp ảnh Excel thực tế.
-- [ ] Việt gửi CSV chính thức, ERD/mapping, scripts SQL, SSIS, validation, backup mới và hướng dẫn restore.
+- [x] Việt đã tạo CSV chính thức, SQL scripts, hai package SSIS, chạy validation và tạo backup.
+- [ ] Việt hoàn tất ERD riêng, ảnh thao tác/chạy, hướng dẫn restore và xác nhận bàn giao cho Phong.
 - [ ] Phong xác nhận restore, Cube chạy đúng; gửi project, MDX, Excel PivotTable và cách kết nối Cube cho Việt.
 - [ ] Cả hai so sánh 10 BQ giữa SQL, Excel, SSAS, MDX và Power BI; giải thích sai lệch nếu có (filter, grain, denominator).
 - [ ] Hai notebook Mining chạy hết; có kết luận và giới hạn.
@@ -173,7 +173,7 @@ Nếu thiếu thời gian, ưu tiên chức năng chạy được và đầy đ�
 - `data/raw/`: CSV gốc.
 - `data/processed/olist.xlsx`: workbook chung; không sửa SourceData.
 - `data/processed/olist_prepared.csv`: CSV duy nhất nạp SSIS.
-- `notebooks/`: 01–04 đã làm.
+- `notebook/`: notebook Data Integration và chuẩn hóa CSV đã làm.
 - `sql/`, `ssis/`, `ssas/`, `mdx/`, `powerbi/`, `excel/`: sản phẩm triển khai.
 - `data_mining/decision_tree/`, `data_mining/kmeans/`: notebook, kết quả và README riêng.
 - `docs/`, `reports/`: ERD, KPI Dictionary, mapping, validation, ảnh, báo cáo và slide.
