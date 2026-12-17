@@ -1,0 +1,1131 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/17/2026 9:42:53 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESKTOP-M185412"
+  DTS:CreatorName="DESKTOP-M185412\LENOVO"
+  DTS:DTSID="{0165386E-7307-416C-AD0D-14173EA8F049}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="1066"
+  DTS:ObjectName="Package1"
+  DTS:PackageType="5"
+  DTS:VersionBuild="8"
+  DTS:VersionGUID="{3F51961E-9AB2-4569-B3DE-7E29376258A0}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[CM_Olist_CSV]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{25BE7DF2-F931-4DFB-9B33-DC753CAAB4F3}"
+      DTS:ObjectName="CM_Olist_CSV">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1033"
+          DTS:HeaderRowDelimiter="_x0022_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="65001"
+          DTS:ConnectionString="C:\Users\LENOVO\OneDrive\Desktop\Olist_DecisionSupport\data\processed\olist_prepared.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="32"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="order_id"
+              DTS:DTSID="{C67823E2-E2D3-44EB-BCB6-9A1C4B10E39A}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="order_item_id"
+              DTS:DTSID="{4330DBA2-B956-4B52-A9F1-264BC9CA25BB}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="20"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="order_status"
+              DTS:DTSID="{3A583C2E-622D-48AB-B77F-81CC5D283AFE}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:DataType="135"
+              DTS:TextQualified="True"
+              DTS:ObjectName="order_purchase_timestamp"
+              DTS:DTSID="{5623B37B-94DF-4613-AE73-C533F0FB717D}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:DataType="135"
+              DTS:TextQualified="True"
+              DTS:ObjectName="order_delivered_customer_date"
+              DTS:DTSID="{95E28E55-1778-41DD-B12A-873E78587837}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:DataType="135"
+              DTS:TextQualified="True"
+              DTS:ObjectName="order_estimated_delivery_date"
+              DTS:DTSID="{0F4E16CF-D409-4DEB-B426-96D6363308BA}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="32"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="customer_id"
+              DTS:DTSID="{F04E0D0A-C7CF-4870-96F5-B4905F88C958}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="customer_unique_id"
+              DTS:DTSID="{6DC68C88-E370-40C8-9B6B-42B73DB7B8EC}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="customer_city"
+              DTS:DTSID="{007B9D8D-DE3C-4D78-8ED8-6A855E0FF6D8}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="customer_state"
+              DTS:DTSID="{F47C6D56-510D-44C3-9D70-7896924C20CD}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="32"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="product_id"
+              DTS:DTSID="{0035C1CD-7A7E-4468-903B-ED777A6DF352}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="product_category_name"
+              DTS:DTSID="{653A11EE-E51A-4F30-9EAF-563CB369FDDE}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="product_category_name_english"
+              DTS:DTSID="{B4E665CB-0324-4D5D-BC37-D49C9D2D5D3C}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="32"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="seller_id"
+              DTS:DTSID="{E7A33D71-AFD9-4A03-BD1B-963D13B7E128}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="seller_city"
+              DTS:DTSID="{525F53AF-A474-41C2-8CAB-39535DDA3BB0}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="seller_state"
+              DTS:DTSID="{9D1DE47F-B862-4173-A103-16E67627BC03}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:DataType="131"
+              DTS:DataPrecision="12"
+              DTS:DataScale="2"
+              DTS:TextQualified="True"
+              DTS:ObjectName="price"
+              DTS:DTSID="{251E1330-976B-46B0-AA88-3AABD168BDE4}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:DataType="131"
+              DTS:DataPrecision="12"
+              DTS:DataScale="2"
+              DTS:TextQualified="True"
+              DTS:ObjectName="freight_value"
+              DTS:DTSID="{43CACDD6-9981-43D5-BBDF-D9AA8C7C34D8}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:DataType="133"
+              DTS:TextQualified="True"
+              DTS:ObjectName="order_date"
+              DTS:DTSID="{2D010332-5DA3-43B2-A765-359215488728}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="delay_days"
+              DTS:DTSID="{E854FBCB-1358-45B2-8CA6-1040AA263CEC}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="20"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="delivery_outcome"
+              DTS:DTSID="{7F1ACB47-EDA4-4565-806B-A9D1560E644A}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="year"
+              DTS:DTSID="{D1B136DF-5AD4-49B5-B739-FBB13F0CADFB}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="month"
+              DTS:DTSID="{3DD870B6-7532-47FD-88B8-8E226C46C909}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="year_month"
+              DTS:DTSID="{D215F51C-8EE2-451E-9B42-33470261CBE6}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[CM_Olist_DW]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{E68ABEA3-4320-4380-8094-6CF6A0D0B8DB}"
+      DTS:ObjectName="CM_Olist_DW">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=Olist_DW_Course;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-Package1-{E68ABEA3-4320-4380-8094-6CF6A0D0B8DB}localhost.Olist_DW_Course;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DFT_Load_FactSales"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{6D6C5E86-A3E9-4B56-9D7C-71C104B6D120}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT_Load_FactSales"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT_Load_FactSales\FF_Olist_Source"
+              componentClassID="Microsoft.FlatFileSource"
+              contactInfo="Flat File Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Flat File Source"
+              localeId="1033"
+              name="FF_Olist_Source"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether zero-length columns are treated as null."
+                  name="RetainNulls">true</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of an output column containing the file name. If no name is specified, no output column containing the file name will be generated."
+                  name="FileNameColumnName"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Load_FactSales\FF_Olist_Source.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[CM_Olist_CSV]"
+                  connectionManagerRefId="Package.ConnectionManagers[CM_Olist_CSV]"
+                  name="FlatFileConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output]"
+                  name="Flat File Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].Columns[order_id]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].ExternalColumns[order_id]"
+                      length="32"
+                      lineageId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].Columns[order_id]"
+                      name="order_id"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].Columns[order_item_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].ExternalColumns[order_item_id]"
+                      lineageId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].Columns[order_item_id]"
+                      name="order_item_id"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].Columns[order_purchase_timestamp]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].ExternalColumns[order_purchase_timestamp]"
+                      lineageId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].Columns[order_purchase_timestamp]"
+                      name="order_purchase_timestamp"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].Columns[order_status]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].ExternalColumns[order_status]"
+                      length="20"
+                      lineageId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].Columns[order_status]"
+                      name="order_status"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].Columns[order_delivered_customer_date]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].ExternalColumns[order_delivered_customer_date]"
+                      lineageId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].Columns[order_delivered_customer_date]"
+                      name="order_delivered_customer_date"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].Columns[order_estimated_delivery_date]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].ExternalColumns[order_estimated_delivery_date]"
+                      lineageId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].Columns[order_estimated_delivery_date]"
+                      name="order_estimated_delivery_date"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].Columns[customer_id]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].ExternalColumns[customer_id]"
+                      length="32"
+                      lineageId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].Columns[customer_id]"
+                      name="customer_id"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].Columns[product_id]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].ExternalColumns[product_id]"
+                      length="32"
+                      lineageId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].Columns[product_id]"
+                      name="product_id"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].Columns[seller_id]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].ExternalColumns[seller_id]"
+                      length="32"
+                      lineageId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].Columns[seller_id]"
+                      name="seller_id"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].Columns[price]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].ExternalColumns[price]"
+                      lineageId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].Columns[price]"
+                      name="price"
+                      precision="12"
+                      scale="2"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].Columns[freight_value]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].ExternalColumns[freight_value]"
+                      lineageId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].Columns[freight_value]"
+                      name="freight_value"
+                      precision="12"
+                      scale="2"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].Columns[order_date]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].ExternalColumns[order_date]"
+                      lineageId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].Columns[order_date]"
+                      name="order_date"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].Columns[delay_days]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].ExternalColumns[delay_days]"
+                      lineageId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].Columns[delay_days]"
+                      name="delay_days"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].Columns[delivery_outcome]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].ExternalColumns[delivery_outcome]"
+                      length="20"
+                      lineageId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].Columns[delivery_outcome]"
+                      name="delivery_outcome"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].ExternalColumns[order_id]"
+                      codePage="65001"
+                      dataType="str"
+                      length="32"
+                      name="order_id" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].ExternalColumns[order_item_id]"
+                      dataType="i4"
+                      name="order_item_id" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].ExternalColumns[order_status]"
+                      codePage="65001"
+                      dataType="str"
+                      length="20"
+                      name="order_status" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].ExternalColumns[order_purchase_timestamp]"
+                      dataType="dbTimeStamp"
+                      name="order_purchase_timestamp" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].ExternalColumns[order_delivered_customer_date]"
+                      dataType="dbTimeStamp"
+                      name="order_delivered_customer_date" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].ExternalColumns[order_estimated_delivery_date]"
+                      dataType="dbTimeStamp"
+                      name="order_estimated_delivery_date" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].ExternalColumns[customer_id]"
+                      codePage="65001"
+                      dataType="str"
+                      length="32"
+                      name="customer_id" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].ExternalColumns[customer_unique_id]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="customer_unique_id" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].ExternalColumns[customer_city]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="customer_city" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].ExternalColumns[customer_state]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="customer_state" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].ExternalColumns[product_id]"
+                      codePage="65001"
+                      dataType="str"
+                      length="32"
+                      name="product_id" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].ExternalColumns[product_category_name]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="product_category_name" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].ExternalColumns[product_category_name_english]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="product_category_name_english" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].ExternalColumns[seller_id]"
+                      codePage="65001"
+                      dataType="str"
+                      length="32"
+                      name="seller_id" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].ExternalColumns[seller_city]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="seller_city" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].ExternalColumns[seller_state]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="seller_state" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].ExternalColumns[price]"
+                      dataType="numeric"
+                      name="price"
+                      precision="12"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].ExternalColumns[freight_value]"
+                      dataType="numeric"
+                      name="freight_value"
+                      precision="12"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].ExternalColumns[order_date]"
+                      dataType="dbDate"
+                      name="order_date" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].ExternalColumns[delay_days]"
+                      dataType="i4"
+                      name="delay_days" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].ExternalColumns[delivery_outcome]"
+                      codePage="65001"
+                      dataType="str"
+                      length="20"
+                      name="delivery_outcome" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].ExternalColumns[year]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="year" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].ExternalColumns[month]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="month" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].ExternalColumns[year_month]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="year_month" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Error Output]"
+                  isErrorOut="true"
+                  name="Flat File Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      codePage="65001"
+                      dataType="text"
+                      description="Flat File Source Error Output Column"
+                      lineageId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      name="Flat File Source Error Output Column" />
+                    <outputColumn
+                      refId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Load_FactSales\OLE_FactSales"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE_FactSales"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[FactSales]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">65001</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">true</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">true</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Load_FactSales\OLE_FactSales.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[CM_Olist_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[CM_Olist_DW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT_Load_FactSales\OLE_FactSales.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Load_FactSales\OLE_FactSales.Inputs[OLE DB Destination Input].Columns[order_id]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="32"
+                      cachedName="order_id"
+                      externalMetadataColumnId="Package\DFT_Load_FactSales\OLE_FactSales.Inputs[OLE DB Destination Input].ExternalColumns[order_id]"
+                      lineageId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].Columns[order_id]" />
+                    <inputColumn
+                      refId="Package\DFT_Load_FactSales\OLE_FactSales.Inputs[OLE DB Destination Input].Columns[order_item_id]"
+                      cachedDataType="i4"
+                      cachedName="order_item_id"
+                      externalMetadataColumnId="Package\DFT_Load_FactSales\OLE_FactSales.Inputs[OLE DB Destination Input].ExternalColumns[order_item_id]"
+                      lineageId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].Columns[order_item_id]" />
+                    <inputColumn
+                      refId="Package\DFT_Load_FactSales\OLE_FactSales.Inputs[OLE DB Destination Input].Columns[order_purchase_timestamp]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="order_purchase_timestamp"
+                      externalMetadataColumnId="Package\DFT_Load_FactSales\OLE_FactSales.Inputs[OLE DB Destination Input].ExternalColumns[order_purchase_timestamp]"
+                      lineageId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].Columns[order_purchase_timestamp]" />
+                    <inputColumn
+                      refId="Package\DFT_Load_FactSales\OLE_FactSales.Inputs[OLE DB Destination Input].Columns[order_status]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="order_status"
+                      externalMetadataColumnId="Package\DFT_Load_FactSales\OLE_FactSales.Inputs[OLE DB Destination Input].ExternalColumns[order_status]"
+                      lineageId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].Columns[order_status]" />
+                    <inputColumn
+                      refId="Package\DFT_Load_FactSales\OLE_FactSales.Inputs[OLE DB Destination Input].Columns[order_delivered_customer_date]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="order_delivered_customer_date"
+                      externalMetadataColumnId="Package\DFT_Load_FactSales\OLE_FactSales.Inputs[OLE DB Destination Input].ExternalColumns[order_delivered_customer_date]"
+                      lineageId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].Columns[order_delivered_customer_date]" />
+                    <inputColumn
+                      refId="Package\DFT_Load_FactSales\OLE_FactSales.Inputs[OLE DB Destination Input].Columns[order_estimated_delivery_date]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="order_estimated_delivery_date"
+                      externalMetadataColumnId="Package\DFT_Load_FactSales\OLE_FactSales.Inputs[OLE DB Destination Input].ExternalColumns[order_estimated_delivery_date]"
+                      lineageId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].Columns[order_estimated_delivery_date]" />
+                    <inputColumn
+                      refId="Package\DFT_Load_FactSales\OLE_FactSales.Inputs[OLE DB Destination Input].Columns[customer_id]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="32"
+                      cachedName="customer_id"
+                      externalMetadataColumnId="Package\DFT_Load_FactSales\OLE_FactSales.Inputs[OLE DB Destination Input].ExternalColumns[customer_id]"
+                      lineageId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].Columns[customer_id]" />
+                    <inputColumn
+                      refId="Package\DFT_Load_FactSales\OLE_FactSales.Inputs[OLE DB Destination Input].Columns[product_id]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="32"
+                      cachedName="product_id"
+                      externalMetadataColumnId="Package\DFT_Load_FactSales\OLE_FactSales.Inputs[OLE DB Destination Input].ExternalColumns[product_id]"
+                      lineageId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].Columns[product_id]" />
+                    <inputColumn
+                      refId="Package\DFT_Load_FactSales\OLE_FactSales.Inputs[OLE DB Destination Input].Columns[seller_id]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="32"
+                      cachedName="seller_id"
+                      externalMetadataColumnId="Package\DFT_Load_FactSales\OLE_FactSales.Inputs[OLE DB Destination Input].ExternalColumns[seller_id]"
+                      lineageId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].Columns[seller_id]" />
+                    <inputColumn
+                      refId="Package\DFT_Load_FactSales\OLE_FactSales.Inputs[OLE DB Destination Input].Columns[price]"
+                      cachedDataType="numeric"
+                      cachedName="price"
+                      cachedPrecision="12"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\DFT_Load_FactSales\OLE_FactSales.Inputs[OLE DB Destination Input].ExternalColumns[price]"
+                      lineageId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].Columns[price]" />
+                    <inputColumn
+                      refId="Package\DFT_Load_FactSales\OLE_FactSales.Inputs[OLE DB Destination Input].Columns[freight_value]"
+                      cachedDataType="numeric"
+                      cachedName="freight_value"
+                      cachedPrecision="12"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\DFT_Load_FactSales\OLE_FactSales.Inputs[OLE DB Destination Input].ExternalColumns[freight_value]"
+                      lineageId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].Columns[freight_value]" />
+                    <inputColumn
+                      refId="Package\DFT_Load_FactSales\OLE_FactSales.Inputs[OLE DB Destination Input].Columns[order_date]"
+                      cachedDataType="dbDate"
+                      cachedName="order_date"
+                      externalMetadataColumnId="Package\DFT_Load_FactSales\OLE_FactSales.Inputs[OLE DB Destination Input].ExternalColumns[order_date]"
+                      lineageId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].Columns[order_date]" />
+                    <inputColumn
+                      refId="Package\DFT_Load_FactSales\OLE_FactSales.Inputs[OLE DB Destination Input].Columns[delay_days]"
+                      cachedDataType="i4"
+                      cachedName="delay_days"
+                      externalMetadataColumnId="Package\DFT_Load_FactSales\OLE_FactSales.Inputs[OLE DB Destination Input].ExternalColumns[delay_days]"
+                      lineageId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].Columns[delay_days]" />
+                    <inputColumn
+                      refId="Package\DFT_Load_FactSales\OLE_FactSales.Inputs[OLE DB Destination Input].Columns[delivery_outcome]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="delivery_outcome"
+                      externalMetadataColumnId="Package\DFT_Load_FactSales\OLE_FactSales.Inputs[OLE DB Destination Input].ExternalColumns[delivery_outcome]"
+                      lineageId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output].Columns[delivery_outcome]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactSales\OLE_FactSales.Inputs[OLE DB Destination Input].ExternalColumns[order_id]"
+                      codePage="65001"
+                      dataType="str"
+                      length="32"
+                      name="order_id" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactSales\OLE_FactSales.Inputs[OLE DB Destination Input].ExternalColumns[order_item_id]"
+                      dataType="i4"
+                      name="order_item_id" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactSales\OLE_FactSales.Inputs[OLE DB Destination Input].ExternalColumns[customer_id]"
+                      codePage="65001"
+                      dataType="str"
+                      length="32"
+                      name="customer_id" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactSales\OLE_FactSales.Inputs[OLE DB Destination Input].ExternalColumns[product_id]"
+                      codePage="65001"
+                      dataType="str"
+                      length="32"
+                      name="product_id" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactSales\OLE_FactSales.Inputs[OLE DB Destination Input].ExternalColumns[seller_id]"
+                      codePage="65001"
+                      dataType="str"
+                      length="32"
+                      name="seller_id" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactSales\OLE_FactSales.Inputs[OLE DB Destination Input].ExternalColumns[order_date]"
+                      dataType="dbDate"
+                      name="order_date" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactSales\OLE_FactSales.Inputs[OLE DB Destination Input].ExternalColumns[order_status]"
+                      codePage="65001"
+                      dataType="str"
+                      length="20"
+                      name="order_status" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactSales\OLE_FactSales.Inputs[OLE DB Destination Input].ExternalColumns[order_purchase_timestamp]"
+                      dataType="dbTimeStamp2"
+                      name="order_purchase_timestamp" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactSales\OLE_FactSales.Inputs[OLE DB Destination Input].ExternalColumns[order_delivered_customer_date]"
+                      dataType="dbTimeStamp2"
+                      name="order_delivered_customer_date" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactSales\OLE_FactSales.Inputs[OLE DB Destination Input].ExternalColumns[order_estimated_delivery_date]"
+                      dataType="dbTimeStamp2"
+                      name="order_estimated_delivery_date" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactSales\OLE_FactSales.Inputs[OLE DB Destination Input].ExternalColumns[price]"
+                      dataType="numeric"
+                      name="price"
+                      precision="12"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactSales\OLE_FactSales.Inputs[OLE DB Destination Input].ExternalColumns[freight_value]"
+                      dataType="numeric"
+                      name="freight_value"
+                      precision="12"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactSales\OLE_FactSales.Inputs[OLE DB Destination Input].ExternalColumns[delay_days]"
+                      dataType="i4"
+                      name="delay_days" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactSales\OLE_FactSales.Inputs[OLE DB Destination Input].ExternalColumns[delivery_outcome]"
+                      codePage="65001"
+                      dataType="str"
+                      length="20"
+                      name="delivery_outcome" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Load_FactSales\OLE_FactSales.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\DFT_Load_FactSales\OLE_FactSales.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Load_FactSales\OLE_FactSales.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Load_FactSales\OLE_FactSales.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Load_FactSales\OLE_FactSales.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Load_FactSales\OLE_FactSales.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT_Load_FactSales.Paths[Flat File Source Output]"
+              endId="Package\DFT_Load_FactSales\OLE_FactSales.Inputs[OLE DB Destination Input]"
+              name="Flat File Source Output"
+              startId="Package\DFT_Load_FactSales\FF_Olist_Source.Outputs[Flat File Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="177.333333333334,65.3333333333334"
+          Id="Package\DFT_Load_FactSales"
+          TopLeft="80.4999966472388,79.5999964666368" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\DFT_Load_FactSales">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="154.666666666667,42.6666666666667"
+          Id="Package\DFT_Load_FactSales\FF_Olist_Source"
+          TopLeft="44.2499982677401,128.999994111061" />
+        <NodeLayout
+          Size="148,42.6666666666667"
+          Id="Package\DFT_Load_FactSales\OLE_FactSales"
+          TopLeft="312.999987594784,123.89999578476" />
+        <EdgeLayout
+          Id="Package\DFT_Load_FactSales.Paths[Flat File Source Output]"
+          TopLeft="198.916664934407,147.783328281244">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="114.083322660377,0"
+              Start="0,0"
+              End="106.583322660377,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="106.583322660377,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Load_FactSales\OLE_FactSales">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
