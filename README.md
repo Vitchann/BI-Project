@@ -55,7 +55,7 @@ Các tỷ lệ trong Cube Browser có thể hiện dưới dạng số thập ph
 
 Việt đã tạo 10 truy vấn MDX trên **toàn bộ dữ liệu**, không cố định giai đoạn 07–12/2017. Các truy vấn đã được lưu riêng theo chủ đề trong `mdx_queries/`. Một số truy vấn đã chạy và trả kết quả trong SSMS, gồm doanh số/đơn theo tháng, doanh số theo danh mục và theo bang người bán. Chưa có bảng đối chiếu chứng minh toàn bộ 10 truy vấn tương ứng một-một với BQ01–BQ10 ở mục 6.
 
-Việt cũng đã kết nối Excel tới Analysis Services, tạo PivotTable/PivotChart đọc cube và kiểm tra các measure. Biểu đồ mẫu từng lọc 07–12/2017; cần xác nhận đã bỏ bộ lọc đó và lưu workbook cuối nếu dùng để trình bày toàn bộ lịch sử. **PivotTable nối Cube này là sản phẩm thử nghiệm riêng**; chưa thay thế đầu ra `olist_pivot.xlsx` lập trực tiếp từ `olist.xlsx` do Phong chủ trì.
+Việt đã thử kết nối Excel tới Analysis Services, dựng PivotTable/PivotChart để xem các measure trong cube. **Workbook thử nghiệm này chưa được lưu**, nên không có file Excel OLAP để bàn giao hoặc tái mở. Biểu đồ trong ảnh còn lọc 07–12/2017, chỉ minh chứng thao tác thử. Đầu ra `olist_pivot.xlsx` lập trực tiếp từ `olist.xlsx` vẫn do Phong chủ trì và chưa được xác nhận hoàn thành.
 
 ### 1.4. Decision Tree — Việt
 
@@ -86,10 +86,10 @@ V03 bốn lớp chỉ nhận đúng 2/160 đơn trễ nặng, nên chưa chọn 
 | Thành viên | Chủ trì | Tiến độ cần xác nhận |
 |---|---|---|
 | Đinh Hoàng Việt | Data Preparation, Data Warehouse, SSIS, Power BI, Decision Tree | Hoàn thiện Power BI, minh chứng và báo cáo phần mình |
-| Đặng Như Phong | Excel PivotTable trực tiếp từ dữ liệu, SSAS/OLAP, MDX, K-means | Rà soát và nghiệm thu phần SSAS/MDX đã cùng triển khai; hoàn thiện Pivot Excel, K-means và báo cáo phần mình |
+| Đặng Như Phong | Excel PivotTable trực tiếp từ dữ liệu, SSAS/OLAP, MDX, K-means | Rà soát phần SSAS/MDX đã cùng triển khai; hoàn thiện Pivot Excel, K-means và báo cáo phần mình |
 | Cả hai | Chốt 10 BQ, định nghĩa KPI, đối chiếu kết quả, báo cáo và demo | Thống nhất đầu ra cuối cùng |
 
-Việt đã trực tiếp thực hiện một số thao tác SSAS, MDX và Excel nối Cube. Việc đó được ghi nhận là tiến độ chung, **không tự chuyển nhiệm vụ chủ trì của Phong** hoặc đánh dấu phần của Phong hoàn thành khi chưa có xác nhận. Xem `TASK_DECOMPOSITION.md` để biết mã nhiệm vụ và điều kiện nghiệm thu.
+Việt đã trực tiếp thực hiện một số thao tác SSAS, MDX và thử Excel nối Cube (không lưu workbook). Việc đó được ghi nhận là tiến độ chung, **không tự chuyển nhiệm vụ chủ trì của Phong** hoặc đánh dấu phần của Phong hoàn thành khi chưa có xác nhận. Xem `TASK_DECOMPOSITION.md` để biết mã nhiệm vụ và điều kiện nghiệm thu.
 
 ## 3. Dataset và phạm vi
 
@@ -118,7 +118,7 @@ flowchart TD
     C --> D[SSIS nạp Star Schema]
     D --> E[SSAS Cube]
     E --> F[Browser và MDX]
-    E --> G[Excel nối Cube]
+    E --> G[Excel nối Cube: đã thử, chưa lưu]
     C --> H[Excel Pivot từ XLSX]
     C --> I[Decision Tree và K-means]
     D --> J[Power BI]

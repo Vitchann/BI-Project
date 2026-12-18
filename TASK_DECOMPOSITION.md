@@ -64,7 +64,7 @@ Công thức đã có: order_date, delay_days, delivery_outcome trong PreparedDa
 | K-means | Review | Chủ trì |
 | Report, slides, demo | Phần mình phụ trách | Phần mình phụ trách |
 
-**Điều chỉnh phân công:** Việt chủ trì Power BI; Phong tiếp tục chủ trì Excel PivotTable, SSAS, MDX và K-means như trong bảng. Trong quá trình triển khai, Việt đã trực tiếp dựng và kiểm tra Cube, viết bản truy vấn MDX và thử PivotTable kết nối Cube để đẩy nhanh tiến độ. Đây là phần triển khai và đối chiếu chung, không chuyển quyền phụ trách các nhiệm vụ P03, P06–P10 từ Phong sang Việt. Phong tiếp tục rà soát, bổ sung minh chứng, hoàn thiện sản phẩm được giao và xác nhận kết quả trước khi đưa vào báo cáo.
+**Điều chỉnh phân công:** Việt chủ trì Power BI; Phong tiếp tục chủ trì Excel PivotTable, SSAS, MDX và K-means như trong bảng. Trong quá trình triển khai, Việt đã trực tiếp dựng và kiểm tra Cube, viết bản truy vấn MDX và thử PivotTable kết nối Cube để kiểm tra measure; workbook thử nghiệm không được lưu. Đây là phần triển khai và đối chiếu chung, không chuyển quyền phụ trách các nhiệm vụ P03, P06–P10 từ Phong sang Việt. Phong tiếp tục rà soát, bổ sung minh chứng, hoàn thiện sản phẩm được giao và xác nhận kết quả trước khi đưa vào báo cáo.
 
 ## 4. Đinh Hoàng Việt
 
@@ -111,7 +111,7 @@ Công thức đã có: order_date, delay_days, delivery_outcome trong PreparedDa
 | P10 | [ ] | P0 | Bàn giao Cube và hỗ trợ Power BI | Server/database/cube, connection instructions, project SSAS; Việt kiểm tra truy cập hoặc dùng bản restore cục bộ |
 | P11 | [ ] | P0 | Báo cáo và slide phần mình | Excel PivotTable, Cube, Manual Analysis, MDX, K-means; ảnh thao tác và kết quả thật |
 
-**Phân công P01–P11 của Phong được giữ nguyên.** Các checkbox chỉ được cập nhật sau khi Phong xác nhận deliverable tương ứng. Bản Cube, MDX và PivotTable kết nối Cube do Việt thực hiện có thể dùng để Phong rà soát, đối chiếu và hoàn thiện phần việc được phân công. Riêng P03 yêu cầu PivotTable trực tiếp từ `olist.xlsx`, lưu thành `olist_pivot.xlsx`; workbook kết nối Cube chưa thay thế đầu ra này. P04 K-means vẫn do Phong chủ trì.
+**Phân công P01–P11 của Phong được giữ nguyên.** Các checkbox chỉ được cập nhật sau khi Phong xác nhận deliverable tương ứng. Bản Cube và MDX do Việt triển khai có thể dùng để Phong rà soát, đối chiếu. PivotTable kết nối Cube chỉ được thử trong Excel và không lưu workbook, nên không có file này để bàn giao. Riêng P03 yêu cầu PivotTable trực tiếp từ `olist.xlsx`, lưu thành `olist_pivot.xlsx`; workbook kết nối Cube chưa thay thế đầu ra này. P04 K-means vẫn do Phong chủ trì.
 
 ## 6. 10 Business Questions và quy tắc KPI
 
