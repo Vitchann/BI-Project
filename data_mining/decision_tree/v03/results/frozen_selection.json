@@ -1,0 +1,51 @@
+{
+  "binary": {
+    "config": {
+      "name": "T49",
+      "feature_set": "relative_workload",
+      "features": "relative_workload",
+      "scheme": "expanding",
+      "min_samples_split": 200,
+      "min_samples_leaf": 25,
+      "max_features": 0.8,
+      "max_depth": 4,
+      "criterion": "entropy",
+      "class_weight": "sqrt",
+      "ccp_alpha": 0.0001
+    },
+    "rule": "quota",
+    "validation": {
+      "macro_f1": 0.5726804496563701,
+      "macro_f1_std": 0.04085253044908243,
+      "macro_f1_worst": 0.5260693871440922,
+      "balanced_accuracy": 0.604680508437845,
+      "average_precision": 0.17659329178867844,
+      "late_precision": 0.2314915985491639,
+      "late_recall": 0.3303862441669257,
+      "selection_score": 0.5522541844318289
+    },
+    "threshold_value": 0.06
+  },
+  "multi": {
+    "config": {
+      "name": "10 SMOTENC",
+      "features": "no_platform",
+      "max_depth": 6,
+      "min_samples_leaf": 100,
+      "sampling": "smotenc",
+      "scheme": "rolling"
+    },
+    "rule": "argmax",
+    "validation": {
+      "macro_f1": 0.270637,
+      "macro_f1_std": 0.015068,
+      "macro_f1_worst": 0.246085,
+      "balanced_accuracy": 0.302912,
+      "average_precision": 0.164879,
+      "late_precision": 0.19996,
+      "late_recall": 0.348476,
+      "selection_score": 0.26310300000000003,
+      "severe_recall": 0.286552
+    }
+  }
+}

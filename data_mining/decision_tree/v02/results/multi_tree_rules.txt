@@ -1,0 +1,91 @@
+|--- num__customer_state_avg_delivery_days <= 12.14
+|   |--- num__global_known_count <= 30540.50
+|   |   |--- num__estimated_delivery_days <= 18.50
+|   |   |   |--- num__seller_avg_delivery_days <= 15.37
+|   |   |   |   |--- num__route_avg_delivery_days <= 12.29
+|   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |--- num__route_avg_delivery_days >  12.29
+|   |   |   |   |   |--- class: 0
+|   |   |   |--- num__seller_avg_delivery_days >  15.37
+|   |   |   |   |--- class: 0
+|   |   |--- num__estimated_delivery_days >  18.50
+|   |   |   |--- num__global_late_rate <= 0.02
+|   |   |   |   |--- num__global_late_rate <= 0.02
+|   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |--- num__global_late_rate >  0.02
+|   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |--- num__global_late_rate >  0.02
+|   |   |   |   |--- cat__customer_state_RJ <= 0.50
+|   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |--- cat__customer_state_RJ >  0.50
+|   |   |   |   |   |--- truncated branch of depth 2
+|   |--- num__global_known_count >  30540.50
+|   |   |--- num__global_late_rate_30d <= 0.07
+|   |   |   |--- num__global_known_count <= 52127.00
+|   |   |   |   |--- num__purchase_month <= 11.50
+|   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |--- num__purchase_month >  11.50
+|   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |--- num__global_known_count >  52127.00
+|   |   |   |   |--- num__freight_per_item <= 11.39
+|   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |--- num__freight_per_item >  11.39
+|   |   |   |   |   |--- truncated branch of depth 2
+|   |   |--- num__global_late_rate_30d >  0.07
+|   |   |   |--- num__global_late_rate <= 0.06
+|   |   |   |   |--- num__route_late_rate <= 0.04
+|   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |--- num__route_late_rate >  0.04
+|   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |--- num__global_late_rate >  0.06
+|   |   |   |   |--- num__seller_orders_last_90_days <= 32.50
+|   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |--- num__seller_orders_last_90_days >  32.50
+|   |   |   |   |   |--- truncated branch of depth 2
+|--- num__customer_state_avg_delivery_days >  12.14
+|   |--- num__global_known_count <= 30978.50
+|   |   |--- num__customer_state_avg_delivery_days <= 16.93
+|   |   |   |--- num__seller_avg_delivery_days <= 12.94
+|   |   |   |   |--- num__estimated_delivery_days <= 21.50
+|   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |--- num__estimated_delivery_days >  21.50
+|   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |--- num__seller_avg_delivery_days >  12.94
+|   |   |   |   |--- num__estimated_delivery_days <= 21.50
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- num__estimated_delivery_days >  21.50
+|   |   |   |   |   |--- truncated branch of depth 2
+|   |   |--- num__customer_state_avg_delivery_days >  16.93
+|   |   |   |--- num__global_avg_delivery_days <= 11.91
+|   |   |   |   |--- num__global_late_rate <= 0.03
+|   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |--- num__global_late_rate >  0.03
+|   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |--- num__global_avg_delivery_days >  11.91
+|   |   |   |   |--- num__estimated_delivery_days <= 34.50
+|   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |--- num__estimated_delivery_days >  34.50
+|   |   |   |   |   |--- truncated branch of depth 2
+|   |--- num__global_known_count >  30978.50
+|   |   |--- num__global_late_rate_30d <= 0.09
+|   |   |   |--- num__route_known_count <= 2885.00
+|   |   |   |   |--- num__global_known_count <= 51745.50
+|   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |--- num__global_known_count >  51745.50
+|   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |--- num__route_known_count >  2885.00
+|   |   |   |   |--- num__customer_state_known_count <= 6968.50
+|   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |--- num__customer_state_known_count >  6968.50
+|   |   |   |   |   |--- truncated branch of depth 2
+|   |   |--- num__global_late_rate_30d >  0.09
+|   |   |   |--- num__global_avg_delivery_days <= 13.22
+|   |   |   |   |--- num__customer_state_late_rate <= 0.07
+|   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |--- num__customer_state_late_rate >  0.07
+|   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |--- num__global_avg_delivery_days >  13.22
+|   |   |   |   |--- num__route_avg_delivery_days <= 19.28
+|   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |--- num__route_avg_delivery_days >  19.28
+|   |   |   |   |   |--- truncated branch of depth 2

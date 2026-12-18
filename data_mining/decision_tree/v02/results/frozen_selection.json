@@ -1,0 +1,25 @@
+{
+  "binary": {
+    "config": {
+      "name": "tuned_07",
+      "features": "enhanced",
+      "max_depth": 4,
+      "min_samples_leaf": 80,
+      "class_weight": "balanced",
+      "criterion": "entropy"
+    },
+    "threshold": 0.8,
+    "validation_monthly_macro_f1": 0.5876872509723992
+  },
+  "multi": {
+    "config": {
+      "name": "enhanced_under",
+      "features": "enhanced",
+      "sample": "under",
+      "max_depth": 6,
+      "min_samples_leaf": 30
+    },
+    "threshold": 0.5,
+    "validation_monthly_macro_f1": 0.2585812047660107
+  }
+}

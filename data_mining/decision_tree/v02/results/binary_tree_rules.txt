@@ -1,0 +1,46 @@
+|--- num__customer_state_avg_delivery_days <= 12.13
+|   |--- num__global_known_count <= 28279.50
+|   |   |--- num__global_late_rate <= 0.03
+|   |   |   |--- num__customer_state_late_rate <= 0.02
+|   |   |   |   |--- class: 0
+|   |   |   |--- num__customer_state_late_rate >  0.02
+|   |   |   |   |--- class: 0
+|   |   |--- num__global_late_rate >  0.03
+|   |   |   |--- num__estimated_delivery_days <= 17.50
+|   |   |   |   |--- class: 0
+|   |   |   |--- num__estimated_delivery_days >  17.50
+|   |   |   |   |--- class: 0
+|   |--- num__global_known_count >  28279.50
+|   |   |--- num__global_late_rate_30d <= 0.09
+|   |   |   |--- num__global_known_count <= 51072.00
+|   |   |   |   |--- class: 0
+|   |   |   |--- num__global_known_count >  51072.00
+|   |   |   |   |--- class: 1
+|   |   |--- num__global_late_rate_30d >  0.09
+|   |   |   |--- num__customer_state_late_rate <= 0.04
+|   |   |   |   |--- class: 0
+|   |   |   |--- num__customer_state_late_rate >  0.04
+|   |   |   |   |--- class: 0
+|--- num__customer_state_avg_delivery_days >  12.13
+|   |--- num__global_known_count <= 30978.50
+|   |   |--- num__customer_state_avg_delivery_days <= 16.95
+|   |   |   |--- num__seller_avg_delivery_days <= 12.94
+|   |   |   |   |--- class: 0
+|   |   |   |--- num__seller_avg_delivery_days >  12.94
+|   |   |   |   |--- class: 0
+|   |   |--- num__customer_state_avg_delivery_days >  16.95
+|   |   |   |--- num__estimated_delivery_days <= 31.50
+|   |   |   |   |--- class: 1
+|   |   |   |--- num__estimated_delivery_days >  31.50
+|   |   |   |   |--- class: 0
+|   |--- num__global_known_count >  30978.50
+|   |   |--- num__global_late_rate_30d <= 0.09
+|   |   |   |--- num__route_known_count <= 2877.50
+|   |   |   |   |--- class: 1
+|   |   |   |--- num__route_known_count >  2877.50
+|   |   |   |   |--- class: 1
+|   |   |--- num__global_late_rate_30d >  0.09
+|   |   |   |--- num__global_known_count <= 62860.50
+|   |   |   |   |--- class: 1
+|   |   |   |--- num__global_known_count >  62860.50
+|   |   |   |   |--- class: 0

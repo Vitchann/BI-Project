@@ -1,0 +1,322 @@
+{
+  "binary": [
+    {
+      "name": "01 Dummy",
+      "features": "order_only",
+      "dummy": true,
+      "scheme": "expanding"
+    },
+    {
+      "name": "01 Dummy",
+      "features": "order_only",
+      "dummy": true,
+      "scheme": "rolling"
+    },
+    {
+      "name": "02 Cây mặc định, chỉ feature đơn hàng",
+      "features": "order_only",
+      "scheme": "expanding"
+    },
+    {
+      "name": "02 Cây mặc định, chỉ feature đơn hàng",
+      "features": "order_only",
+      "scheme": "rolling"
+    },
+    {
+      "name": "03 Cây mặc định, đủ 65 feature",
+      "features": "all_candidates",
+      "scheme": "expanding"
+    },
+    {
+      "name": "03 Cây mặc định, đủ 65 feature",
+      "features": "all_candidates",
+      "scheme": "rolling"
+    },
+    {
+      "name": "04 Cây mặc định + feature selection",
+      "features": "all_candidates",
+      "selector": "permutation",
+      "scheme": "expanding"
+    },
+    {
+      "name": "04 Cây mặc định + feature selection",
+      "features": "all_candidates",
+      "selector": "permutation",
+      "scheme": "rolling"
+    },
+    {
+      "name": "05 Giới hạn độ sâu, không cân bằng",
+      "features": "all_candidates",
+      "selector": "permutation",
+      "max_depth": 6,
+      "min_samples_leaf": 100,
+      "scheme": "expanding"
+    },
+    {
+      "name": "05 Giới hạn độ sâu, không cân bằng",
+      "features": "all_candidates",
+      "selector": "permutation",
+      "max_depth": 6,
+      "min_samples_leaf": 100,
+      "scheme": "rolling"
+    },
+    {
+      "name": "06 Class weight balanced",
+      "features": "all_candidates",
+      "selector": "permutation",
+      "max_depth": 6,
+      "min_samples_leaf": 100,
+      "class_weight": "balanced",
+      "scheme": "expanding"
+    },
+    {
+      "name": "06 Class weight balanced",
+      "features": "all_candidates",
+      "selector": "permutation",
+      "max_depth": 6,
+      "min_samples_leaf": 100,
+      "class_weight": "balanced",
+      "scheme": "rolling"
+    },
+    {
+      "name": "07 Class weight sqrt",
+      "features": "all_candidates",
+      "selector": "permutation",
+      "max_depth": 6,
+      "min_samples_leaf": 100,
+      "class_weight": "sqrt",
+      "scheme": "expanding"
+    },
+    {
+      "name": "07 Class weight sqrt",
+      "features": "all_candidates",
+      "selector": "permutation",
+      "max_depth": 6,
+      "min_samples_leaf": 100,
+      "class_weight": "sqrt",
+      "scheme": "rolling"
+    },
+    {
+      "name": "08 Random undersampling",
+      "features": "all_candidates",
+      "selector": "permutation",
+      "max_depth": 6,
+      "min_samples_leaf": 100,
+      "sampling": "under",
+      "scheme": "expanding"
+    },
+    {
+      "name": "08 Random undersampling",
+      "features": "all_candidates",
+      "selector": "permutation",
+      "max_depth": 6,
+      "min_samples_leaf": 100,
+      "sampling": "under",
+      "scheme": "rolling"
+    },
+    {
+      "name": "09 Random oversampling",
+      "features": "all_candidates",
+      "selector": "permutation",
+      "max_depth": 6,
+      "min_samples_leaf": 100,
+      "sampling": "over",
+      "scheme": "expanding"
+    },
+    {
+      "name": "09 Random oversampling",
+      "features": "all_candidates",
+      "selector": "permutation",
+      "max_depth": 6,
+      "min_samples_leaf": 100,
+      "sampling": "over",
+      "scheme": "rolling"
+    },
+    {
+      "name": "10 SMOTENC",
+      "features": "all_candidates",
+      "selector": "permutation",
+      "max_depth": 6,
+      "min_samples_leaf": 100,
+      "sampling": "smotenc",
+      "scheme": "expanding"
+    },
+    {
+      "name": "10 SMOTENC",
+      "features": "all_candidates",
+      "selector": "permutation",
+      "max_depth": 6,
+      "min_samples_leaf": 100,
+      "sampling": "smotenc",
+      "scheme": "rolling"
+    },
+    {
+      "name": "11 Cost complexity pruning",
+      "features": "all_candidates",
+      "selector": "permutation",
+      "class_weight": "balanced",
+      "ccp_alpha": 0.0005,
+      "scheme": "expanding"
+    },
+    {
+      "name": "11 Cost complexity pruning",
+      "features": "all_candidates",
+      "selector": "permutation",
+      "class_weight": "balanced",
+      "ccp_alpha": 0.0005,
+      "scheme": "rolling"
+    }
+  ],
+  "multi": [
+    {
+      "name": "01 Dummy",
+      "features": "order_only",
+      "dummy": true,
+      "scheme": "expanding"
+    },
+    {
+      "name": "01 Dummy",
+      "features": "order_only",
+      "dummy": true,
+      "scheme": "rolling"
+    },
+    {
+      "name": "02 Cây mặc định, chỉ feature đơn hàng",
+      "features": "order_only",
+      "scheme": "expanding"
+    },
+    {
+      "name": "02 Cây mặc định, chỉ feature đơn hàng",
+      "features": "order_only",
+      "scheme": "rolling"
+    },
+    {
+      "name": "03 Cây mặc định, đủ 65 feature",
+      "features": "all_candidates",
+      "scheme": "expanding"
+    },
+    {
+      "name": "03 Cây mặc định, đủ 65 feature",
+      "features": "all_candidates",
+      "scheme": "rolling"
+    },
+    {
+      "name": "04 Cây mặc định + feature selection",
+      "features": "no_platform",
+      "scheme": "expanding"
+    },
+    {
+      "name": "04 Cây mặc định + feature selection",
+      "features": "no_platform",
+      "scheme": "rolling"
+    },
+    {
+      "name": "05 Giới hạn độ sâu, không cân bằng",
+      "features": "no_platform",
+      "max_depth": 6,
+      "min_samples_leaf": 100,
+      "scheme": "expanding"
+    },
+    {
+      "name": "05 Giới hạn độ sâu, không cân bằng",
+      "features": "no_platform",
+      "max_depth": 6,
+      "min_samples_leaf": 100,
+      "scheme": "rolling"
+    },
+    {
+      "name": "06 Class weight balanced",
+      "features": "no_platform",
+      "max_depth": 6,
+      "min_samples_leaf": 100,
+      "class_weight": "balanced",
+      "scheme": "expanding"
+    },
+    {
+      "name": "06 Class weight balanced",
+      "features": "no_platform",
+      "max_depth": 6,
+      "min_samples_leaf": 100,
+      "class_weight": "balanced",
+      "scheme": "rolling"
+    },
+    {
+      "name": "07 Class weight sqrt",
+      "features": "no_platform",
+      "max_depth": 6,
+      "min_samples_leaf": 100,
+      "class_weight": "sqrt",
+      "scheme": "expanding"
+    },
+    {
+      "name": "07 Class weight sqrt",
+      "features": "no_platform",
+      "max_depth": 6,
+      "min_samples_leaf": 100,
+      "class_weight": "sqrt",
+      "scheme": "rolling"
+    },
+    {
+      "name": "08 Random undersampling",
+      "features": "no_platform",
+      "max_depth": 6,
+      "min_samples_leaf": 100,
+      "sampling": "under",
+      "scheme": "expanding"
+    },
+    {
+      "name": "08 Random undersampling",
+      "features": "no_platform",
+      "max_depth": 6,
+      "min_samples_leaf": 100,
+      "sampling": "under",
+      "scheme": "rolling"
+    },
+    {
+      "name": "09 Random oversampling",
+      "features": "no_platform",
+      "max_depth": 6,
+      "min_samples_leaf": 100,
+      "sampling": "over",
+      "scheme": "expanding"
+    },
+    {
+      "name": "09 Random oversampling",
+      "features": "no_platform",
+      "max_depth": 6,
+      "min_samples_leaf": 100,
+      "sampling": "over",
+      "scheme": "rolling"
+    },
+    {
+      "name": "10 SMOTENC",
+      "features": "no_platform",
+      "max_depth": 6,
+      "min_samples_leaf": 100,
+      "sampling": "smotenc",
+      "scheme": "expanding"
+    },
+    {
+      "name": "10 SMOTENC",
+      "features": "no_platform",
+      "max_depth": 6,
+      "min_samples_leaf": 100,
+      "sampling": "smotenc",
+      "scheme": "rolling"
+    },
+    {
+      "name": "11 Cost complexity pruning",
+      "features": "no_platform",
+      "class_weight": "sqrt",
+      "ccp_alpha": 0.0005,
+      "scheme": "expanding"
+    },
+    {
+      "name": "11 Cost complexity pruning",
+      "features": "no_platform",
+      "class_weight": "sqrt",
+      "ccp_alpha": 0.0005,
+      "scheme": "rolling"
+    }
+  ]
+}

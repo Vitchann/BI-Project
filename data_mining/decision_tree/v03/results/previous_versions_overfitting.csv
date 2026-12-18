@@ -1,0 +1,9 @@
+﻿version,task,stage,macro_f1_train,macro_f1_eval,gap
+V01 cây mặc định,multi,train → validation,0.999165,0.248785,0.750379
+V01,multi,train → validation,0.391710,0.257974,0.133736
+V02,binary,train → validation,0.574725,0.602849,-0.028124
+V02,multi,train → validation,0.295873,0.274280,0.021594
+V01 cây mặc định,multi,final_fit → test,0.999114,0.265182,0.733932
+V01,multi,final_fit → test,0.394241,0.249639,0.144601
+V02,binary,final_fit → test,0.595195,0.468628,0.126567
+V02,multi,final_fit → test,0.321242,0.204088,0.117154

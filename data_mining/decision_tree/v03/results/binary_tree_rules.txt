@@ -1,0 +1,46 @@
+|--- route_late_lift_90d <= 0.01
+|   |--- route_slack_ratio <= 1.80
+|   |   |--- freight_per_item <= 14.09
+|   |   |   |--- seller_orders_30d <= 103.50
+|   |   |   |   |--- class: 0
+|   |   |   |--- seller_orders_30d >  103.50
+|   |   |   |   |--- class: 0
+|   |   |--- freight_per_item >  14.09
+|   |   |   |--- customer_state_late_lift_90d <= -0.05
+|   |   |   |   |--- class: 0
+|   |   |   |--- customer_state_late_lift_90d >  -0.05
+|   |   |   |   |--- class: 0
+|   |--- route_slack_ratio >  1.80
+|   |   |--- freight_per_item <= 20.26
+|   |   |   |--- seller_slack_days <= 5.49
+|   |   |   |   |--- class: 0
+|   |   |   |--- seller_slack_days >  5.49
+|   |   |   |   |--- class: 0
+|   |   |--- freight_per_item >  20.26
+|   |   |   |--- customer_state_late_lift_90d <= -0.02
+|   |   |   |   |--- class: 0
+|   |   |   |--- customer_state_late_lift_90d >  -0.02
+|   |   |   |   |--- class: 0
+|--- route_late_lift_90d >  0.01
+|   |--- route_slack_days <= 8.08
+|   |   |--- route_slack_days <= 3.04
+|   |   |   |--- customer_state_late_lift_90d <= 0.13
+|   |   |   |   |--- class: 1
+|   |   |   |--- customer_state_late_lift_90d >  0.13
+|   |   |   |   |--- class: 1
+|   |   |--- route_slack_days >  3.04
+|   |   |   |--- customer_state_late_lift_90d <= 0.01
+|   |   |   |   |--- class: 0
+|   |   |   |--- customer_state_late_lift_90d >  0.01
+|   |   |   |   |--- class: 1
+|   |--- route_slack_days >  8.08
+|   |   |--- customer_state_late_lift_90d <= 0.01
+|   |   |   |--- route_slack_ratio <= 1.63
+|   |   |   |   |--- class: 0
+|   |   |   |--- route_slack_ratio >  1.63
+|   |   |   |   |--- class: 0
+|   |   |--- customer_state_late_lift_90d >  0.01
+|   |   |   |--- route_slack_days <= 19.34
+|   |   |   |   |--- class: 0
+|   |   |   |--- route_slack_days >  19.34
+|   |   |   |   |--- class: 0

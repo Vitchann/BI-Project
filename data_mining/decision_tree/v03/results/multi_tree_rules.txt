@@ -1,0 +1,157 @@
+|--- route_slow_rate_14d <= 0.73
+|   |--- customer_state_slow_rate_14d <= 0.43
+|   |   |--- customer_state_avg_delivery_days_90d <= 10.33
+|   |   |   |--- customer_state_late_rate_60d <= 0.09
+|   |   |   |   |--- customer_state_avg_delivery_days_90d <= 9.94
+|   |   |   |   |   |--- customer_state_late_lift_90d <= -0.04
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |--- customer_state_late_lift_90d >  -0.04
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |--- customer_state_avg_delivery_days_90d >  9.94
+|   |   |   |   |   |--- customer_state_avg_delivery_days_60d <= 10.21
+|   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |--- customer_state_avg_delivery_days_60d >  10.21
+|   |   |   |   |   |   |--- class: 1
+|   |   |   |--- customer_state_late_rate_60d >  0.09
+|   |   |   |   |--- freight_ratio <= 0.74
+|   |   |   |   |   |--- customer_state_late_lift_90d <= -0.05
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |--- customer_state_late_lift_90d >  -0.05
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |--- freight_ratio >  0.74
+|   |   |   |   |   |--- class: 0
+|   |   |--- customer_state_avg_delivery_days_90d >  10.33
+|   |   |   |--- class: 1
+|   |--- customer_state_slow_rate_14d >  0.43
+|   |   |--- seller_avg_delivery_days_90d <= 12.27
+|   |   |   |--- same_state <= 0.50
+|   |   |   |   |--- route_slow_rate_14d <= 0.52
+|   |   |   |   |   |--- class: 1
+|   |   |   |   |--- route_slow_rate_14d >  0.52
+|   |   |   |   |   |--- estimated_delivery_days <= 21.97
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |--- estimated_delivery_days >  21.97
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |--- same_state >  0.50
+|   |   |   |   |--- route_slack_ratio <= 2.35
+|   |   |   |   |   |--- customer_state_late_rate_60d <= 0.07
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |--- customer_state_late_rate_60d >  0.07
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |--- route_slack_ratio >  2.35
+|   |   |   |   |   |--- purchase_hour <= 20.41
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |--- purchase_hour >  20.41
+|   |   |   |   |   |   |--- class: 0
+|   |   |--- seller_avg_delivery_days_90d >  12.27
+|   |   |   |--- customer_state_avg_delivery_days_60d <= 13.64
+|   |   |   |   |--- customer_state_avg_delivery_days_90d <= 10.43
+|   |   |   |   |   |--- same_state <= 0.50
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |--- same_state >  0.50
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |--- customer_state_avg_delivery_days_90d >  10.43
+|   |   |   |   |   |--- customer_state_slow_rate_14d <= 0.69
+|   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |--- customer_state_slow_rate_14d >  0.69
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |--- customer_state_avg_delivery_days_60d >  13.64
+|   |   |   |   |--- route_late_lift_90d <= -0.03
+|   |   |   |   |   |--- seller_late_rate_30d <= 0.15
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |--- seller_late_rate_30d >  0.15
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |--- route_late_lift_90d >  -0.03
+|   |   |   |   |   |--- estimated_delivery_days <= 28.00
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |--- estimated_delivery_days >  28.00
+|   |   |   |   |   |   |--- class: 0
+|--- route_slow_rate_14d >  0.73
+|   |--- estimated_delivery_days <= 29.00
+|   |   |--- customer_state_late_lift_90d <= 0.04
+|   |   |   |--- route_late_lift_90d <= -0.02
+|   |   |   |   |--- customer_state_avg_delivery_days_90d <= 10.87
+|   |   |   |   |   |--- seller_open_orders <= 7.01
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |--- seller_open_orders >  7.01
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |--- customer_state_avg_delivery_days_90d >  10.87
+|   |   |   |   |   |--- purchase_day <= 20.00
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |--- purchase_day >  20.00
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |--- route_late_lift_90d >  -0.02
+|   |   |   |   |--- route_late_rate_30d <= 0.21
+|   |   |   |   |   |--- freight_per_item <= 15.61
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |--- freight_per_item >  15.61
+|   |   |   |   |   |   |--- class: 2
+|   |   |   |   |--- route_late_rate_30d >  0.21
+|   |   |   |   |   |--- route_late_lift_90d <= -0.00
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |--- route_late_lift_90d >  -0.00
+|   |   |   |   |   |   |--- class: 0
+|   |   |--- customer_state_late_lift_90d >  0.04
+|   |   |   |--- customer_state_late_rate_60d <= 0.26
+|   |   |   |   |--- customer_state_late_lift_90d <= 0.13
+|   |   |   |   |   |--- seller_open_orders <= 8.90
+|   |   |   |   |   |   |--- class: 3
+|   |   |   |   |   |--- seller_open_orders >  8.90
+|   |   |   |   |   |   |--- class: 2
+|   |   |   |   |--- customer_state_late_lift_90d >  0.13
+|   |   |   |   |   |--- customer_state_late_rate_90d <= 0.23
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |--- customer_state_late_rate_90d >  0.23
+|   |   |   |   |   |   |--- class: 3
+|   |   |   |--- customer_state_late_rate_60d >  0.26
+|   |   |   |   |--- customer_state_avg_delivery_days_90d <= 20.88
+|   |   |   |   |   |--- customer_state_avg_delivery_days_30d <= 20.77
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |--- customer_state_avg_delivery_days_30d >  20.77
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |--- customer_state_avg_delivery_days_90d >  20.88
+|   |   |   |   |   |--- customer_state_late_lift_90d <= 0.14
+|   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |--- customer_state_late_lift_90d >  0.14
+|   |   |   |   |   |   |--- class: 3
+|   |--- estimated_delivery_days >  29.00
+|   |   |--- customer_state_late_lift_90d <= 0.01
+|   |   |   |--- customer_state_avg_delivery_days_90d <= 20.99
+|   |   |   |   |--- estimated_delivery_days <= 33.00
+|   |   |   |   |   |--- customer_state_late_lift_90d <= -0.02
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |--- customer_state_late_lift_90d >  -0.02
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |--- estimated_delivery_days >  33.00
+|   |   |   |   |   |--- total_price <= 321.40
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |--- total_price >  321.40
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |--- customer_state_avg_delivery_days_90d >  20.99
+|   |   |   |   |--- seller_slack_days <= 21.25
+|   |   |   |   |   |--- class: 3
+|   |   |   |   |--- seller_slack_days >  21.25
+|   |   |   |   |   |--- class: 0
+|   |   |--- customer_state_late_lift_90d >  0.01
+|   |   |   |--- route_late_rate_60d <= 0.28
+|   |   |   |   |--- seller_slack_days <= 21.53
+|   |   |   |   |   |--- estimated_delivery_days <= 29.00
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |--- estimated_delivery_days >  29.00
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |--- seller_slack_days >  21.53
+|   |   |   |   |   |--- customer_state_slow_rate_14d <= 0.88
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |--- customer_state_slow_rate_14d >  0.88
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |--- route_late_rate_60d >  0.28
+|   |   |   |   |--- route_late_rate_60d <= 0.32
+|   |   |   |   |   |--- customer_state_avg_delivery_days_90d <= 15.60
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |--- customer_state_avg_delivery_days_90d >  15.60
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |--- route_late_rate_60d >  0.32
+|   |   |   |   |   |--- seller_avg_delivery_days_90d <= 16.12
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |--- seller_avg_delivery_days_90d >  16.12
+|   |   |   |   |   |   |--- class: 0

@@ -1,0 +1,66 @@
+﻿feature,group,description,missing
+purchase_day_of_week,order,thứ trong tuần (0 = thứ Hai),0
+purchase_hour,order,giờ mua,0
+purchase_day,order,ngày trong tháng,0
+total_price,order,tổng giá trị hàng (BRL),0
+total_freight,order,tổng phí vận chuyển (BRL),0
+freight_ratio,order,phí vận chuyển / giá trị hàng,0
+freight_per_item,order,phí vận chuyển mỗi mặt hàng (BRL),0
+item_count,order,số mặt hàng,0
+seller_count,order,số seller,0
+product_count,order,số sản phẩm khác nhau,0
+category_count,order,số nhóm hàng,0
+estimated_delivery_days,order,số ngày giao cam kết,0
+same_state,order,khách và seller cùng bang,0
+same_city,order,khách và seller cùng thành phố,0
+seller_late_rate_30d,group_rolling,tỷ lệ trễ 30 ngày của seller,62
+seller_late_rate_60d,group_rolling,tỷ lệ trễ 60 ngày của seller,62
+seller_late_rate_90d,group_rolling,tỷ lệ trễ 90 ngày của seller,62
+seller_avg_delivery_days_30d,group_rolling,số ngày giao trung bình 30 ngày của seller,266
+seller_avg_delivery_days_60d,group_rolling,số ngày giao trung bình 60 ngày của seller,266
+seller_avg_delivery_days_90d,group_rolling,số ngày giao trung bình 90 ngày của seller,266
+category_late_rate_30d,group_rolling,tỷ lệ trễ 30 ngày của nhóm hàng,62
+category_late_rate_60d,group_rolling,tỷ lệ trễ 60 ngày của nhóm hàng,62
+category_late_rate_90d,group_rolling,tỷ lệ trễ 90 ngày của nhóm hàng,62
+category_avg_delivery_days_30d,group_rolling,số ngày giao trung bình 30 ngày của nhóm hàng,266
+category_avg_delivery_days_60d,group_rolling,số ngày giao trung bình 60 ngày của nhóm hàng,266
+category_avg_delivery_days_90d,group_rolling,số ngày giao trung bình 90 ngày của nhóm hàng,266
+route_late_rate_30d,group_rolling,tỷ lệ trễ 30 ngày của tuyến (bang bán → bang mua),62
+route_late_rate_60d,group_rolling,tỷ lệ trễ 60 ngày của tuyến (bang bán → bang mua),62
+route_late_rate_90d,group_rolling,tỷ lệ trễ 90 ngày của tuyến (bang bán → bang mua),62
+route_avg_delivery_days_30d,group_rolling,số ngày giao trung bình 30 ngày của tuyến (bang bán → bang mua),266
+route_avg_delivery_days_60d,group_rolling,số ngày giao trung bình 60 ngày của tuyến (bang bán → bang mua),266
+route_avg_delivery_days_90d,group_rolling,số ngày giao trung bình 90 ngày của tuyến (bang bán → bang mua),266
+customer_state_late_rate_30d,group_rolling,tỷ lệ trễ 30 ngày của bang khách hàng,62
+customer_state_late_rate_60d,group_rolling,tỷ lệ trễ 60 ngày của bang khách hàng,62
+customer_state_late_rate_90d,group_rolling,tỷ lệ trễ 90 ngày của bang khách hàng,62
+customer_state_avg_delivery_days_30d,group_rolling,số ngày giao trung bình 30 ngày của bang khách hàng,266
+customer_state_avg_delivery_days_60d,group_rolling,số ngày giao trung bình 60 ngày của bang khách hàng,266
+customer_state_avg_delivery_days_90d,group_rolling,số ngày giao trung bình 90 ngày của bang khách hàng,266
+seller_slow_rate_14d,group_rolling,tỷ lệ đơn quá 10 ngày chưa giao (14 ngày gần nhất) của seller,52
+category_slow_rate_14d,group_rolling,tỷ lệ đơn quá 10 ngày chưa giao (14 ngày gần nhất) của nhóm hàng,52
+route_slow_rate_14d,group_rolling,tỷ lệ đơn quá 10 ngày chưa giao (14 ngày gần nhất) của tuyến (bang bán → bang mua),52
+customer_state_slow_rate_14d,group_rolling,tỷ lệ đơn quá 10 ngày chưa giao (14 ngày gần nhất) của bang khách hàng,52
+global_late_rate_30d,platform,tỷ lệ trễ 30 ngày của toàn sàn,62
+global_late_rate_60d,platform,tỷ lệ trễ 60 ngày của toàn sàn,62
+global_late_rate_90d,platform,tỷ lệ trễ 90 ngày của toàn sàn,62
+global_avg_delivery_days_30d,platform,số ngày giao trung bình 30 ngày của toàn sàn,266
+global_avg_delivery_days_60d,platform,số ngày giao trung bình 60 ngày của toàn sàn,266
+global_avg_delivery_days_90d,platform,số ngày giao trung bình 90 ngày của toàn sàn,266
+global_slow_rate_14d,platform,tỷ lệ đơn quá 10 ngày chưa giao (14 ngày gần nhất) của toàn sàn,52
+global_overdue_share,platform,tỷ lệ đơn quá hạn trong các đơn đang mở toàn sàn,0
+platform_load_ratio,platform,nhịp đơn 7 ngày so với 90 ngày của toàn sàn,0
+seller_late_lift_90d,relative,chênh lệch tỷ lệ trễ 90 ngày của seller so với toàn sàn,62
+category_late_lift_90d,relative,chênh lệch tỷ lệ trễ 90 ngày của nhóm hàng so với toàn sàn,62
+route_late_lift_90d,relative,chênh lệch tỷ lệ trễ 90 ngày của tuyến (bang bán → bang mua) so với toàn sàn,62
+customer_state_late_lift_90d,relative,chênh lệch tỷ lệ trễ 90 ngày của bang khách hàng so với toàn sàn,62
+route_slack_days,relative,số ngày dư so với thời gian giao trung bình 60 ngày của tuyến,266
+seller_slack_days,relative,số ngày dư so với thời gian giao trung bình 60 ngày của seller,266
+route_slack_ratio,relative,số ngày cam kết / thời gian giao trung bình của tuyến,266
+estimated_days_vs_platform,relative,số ngày cam kết so với mức cam kết trung bình 30 ngày toàn sàn,1
+seller_orders_7d,workload,số đơn của seller trong 7 ngày,0
+seller_orders_30d,workload,số đơn của seller trong 30 ngày,0
+seller_orders_90d,workload,số đơn của seller trong 90 ngày,0
+seller_open_orders,workload,số đơn seller đang xử lý,0
+seller_overdue_orders,workload,số đơn seller đang quá hạn,0
+seller_load_ratio,workload,nhịp đơn 7 ngày so với 90 ngày của seller,0

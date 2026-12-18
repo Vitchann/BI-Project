@@ -1,0 +1,12 @@
+# Kết quả V2 (hồi cứu, không phải kiểm thử độc lập)
+- Binary: accuracy 0.8290, macro F1 0.4686, AP 0.0341, late recall 0.0759, precision 0.0195.
+- Cảnh báo đúng 51, cảnh báo sai 2561, bỏ sót 621 đơn trễ trên holdout.
+- Multiclass V2: macro F1 0.2041, balanced accuracy 0.2743, severe recall 0.4188.
+- Multiclass V1 được chọn: macro F1 0.2496, balanced accuracy 0.2535, severe recall 0.03125. Chênh lệch macro F1 -0.0456.
+- Binary Dummy macro F1 0.4908 và AP 0.0361; cây được chọn thấp hơn cả hai.
+- Tỷ lệ trễ validation 9.72%, holdout 3.61%; khác biệt phân bố là dấu hiệu drift, không chứng minh nguyên nhân.
+- Multiclass nhận đúng 67/160 đơn trễ nặng nhưng dự đoán sai rất nhiều; macro F1 giảm.
+- Không so trực tiếp macro F1 binary với multiclass vì khác số lớp.
+- Chưa nên triển khai cảnh báo tự động; chỉ nghiên cứu quy trình kiểm tra seller, năng lực xử lý, thời gian cam kết và tuyến vận chuyển. Không tự phạt người bán theo dự đoán.
+- Đo chi phí cảnh báo sai và bỏ sót; hiệu chuẩn và đánh giá trên dữ liệu thực sự mới trước triển khai.
+- Các thống kê cập nhật theo thời gian chỉ khi kết quả giao đã biết; mô phỏng batch chưa phải hệ thống online. Feature importance không chứng minh nguyên nhân.

@@ -1,0 +1,43 @@
+{
+  "selected": "E06_d12_l10_w34",
+  "best_tuned": "E06_d12_l10_w34",
+  "configs": {
+    "E01_dummy": {
+      "kind": "dummy"
+    },
+    "E02_default": {
+      "kind": "tree"
+    },
+    "E03_balanced": {
+      "kind": "tree",
+      "class_weight": "balanced",
+      "max_depth": 6,
+      "min_samples_leaf": 30
+    },
+    "E04_under": {
+      "kind": "tree",
+      "sampling": "under",
+      "max_depth": 6,
+      "min_samples_leaf": 30
+    },
+    "E05_over": {
+      "kind": "tree",
+      "sampling": "over",
+      "max_depth": 6,
+      "min_samples_leaf": 30
+    },
+    "E06_d12_l10_w34": {
+      "kind": "tree",
+      "max_depth": 12,
+      "min_samples_leaf": 10,
+      "class_weight": {
+        "0": 1,
+        "1": 4,
+        "2": 6,
+        "3": 8
+      }
+    }
+  },
+  "criterion": "validation macro_f1 then balanced_accuracy then experiment name",
+  "sklearn_version": "1.8.0"
+}

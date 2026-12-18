@@ -1,0 +1,9 @@
+﻿task,fold,picked,macro_f1,late_precision,late_recall
+binary,2018-01,T10 / expanding / fixed,0.551242,0.135518,0.379653
+binary,2018-02,T10 / expanding / fixed,0.549563,0.221264,0.249460
+binary,2018-03,T35 / expanding / fixed,0.615102,0.351228,0.463102
+binary,2018-04,T35 / expanding / fixed,0.458628,0.071462,0.555147
+multi,2018-01,T21 / rolling / argmax,0.184660,0.078478,0.732010
+multi,2018-02,T17 / expanding / argmax,0.268654,0.339744,0.343413
+multi,2018-03,T17 / expanding / argmax,0.311210,0.414683,0.314759
+multi,2018-04,T17 / expanding / argmax,0.236869,0.072243,0.488971

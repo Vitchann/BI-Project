@@ -1,0 +1,12 @@
+{
+  "binary": [
+    "auto_permutation",
+    "relative_workload",
+    "order_relative"
+  ],
+  "multi": [
+    "no_platform",
+    "relative_workload",
+    "compact"
+  ]
+}
