@@ -1,0 +1,14 @@
+SELECT
+  {
+    [Measures].[Merchandise Value],
+    [Measures].[Order Count]
+  } ON COLUMNS,
+  TOPCOUNT(
+    NONEMPTY(
+      [Dim Seller].[Seller City].[Seller City].MEMBERS,
+      [Measures].[Merchandise Value]
+    ),
+    10,
+    [Measures].[Merchandise Value]
+  ) ON ROWS
+FROM [Olist Sales];

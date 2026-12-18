@@ -1,0 +1,9 @@
+SELECT
+  {
+    [Measures].[On Time Orders],
+    [Measures].[Late Orders],
+    [Measures].[On Time Delivery Rate],
+    [Measures].[Late Delivery Rate]
+  } ON COLUMNS,
+  NON EMPTY [Dim Date].[Year Month].[Year Month].MEMBERS ON ROWS
+FROM [Olist Sales];

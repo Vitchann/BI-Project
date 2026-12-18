@@ -1,0 +1,9 @@
+SELECT
+  {
+    [Measures].[Merchandise Value],
+    [Measures].[Item Count],
+    [Measures].[Order Count]
+  } ON COLUMNS,
+  NON EMPTY [Dim Product].[Product Category Name English].
+    [Product Category Name English].MEMBERS ON ROWS
+FROM [Olist Sales];

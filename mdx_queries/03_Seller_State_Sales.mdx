@@ -1,0 +1,8 @@
+SELECT
+  {
+    [Measures].[Merchandise Value],
+    [Measures].[Order Count],
+    [Measures].[Average Order Value]
+  } ON COLUMNS,
+  NON EMPTY [Dim Seller].[Seller State].[Seller State].MEMBERS ON ROWS
+FROM [Olist Sales];

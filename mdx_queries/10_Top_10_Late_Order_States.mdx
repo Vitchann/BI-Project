@@ -1,0 +1,15 @@
+SELECT
+  {
+    [Measures].[Late Orders],
+    [Measures].[On Time Orders],
+    [Measures].[Late Delivery Rate]
+  } ON COLUMNS,
+  TOPCOUNT(
+    NONEMPTY(
+      [Dim Customer].[Customer State].[Customer State].MEMBERS,
+      [Measures].[Late Orders]
+    ),
+    10,
+    [Measures].[Late Orders]
+  ) ON ROWS
+FROM [Olist Sales];
