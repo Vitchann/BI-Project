@@ -1,0 +1,86 @@
+﻿check,actual,expected,status
+FactSales rows,112650.0,112650.0,PASS
+FactSales empty keys,0.0,0.0,PASS
+FactSales duplicate keys,0.0,0.0,PASS
+PreparedData rows,112650.0,112650.0,PASS
+PreparedData empty keys,0.0,0.0,PASS
+PreparedData duplicate keys,0.0,0.0,PASS
+SourceData rows,112650.0,112650.0,PASS
+SourceData empty keys,0.0,0.0,PASS
+SourceData duplicate keys,0.0,0.0,PASS
+DimCustomer rows,98666.0,98666.0,PASS
+DimCustomer empty keys,0.0,0.0,PASS
+DimCustomer duplicate keys,0.0,0.0,PASS
+DimProduct rows,32951.0,32951.0,PASS
+DimProduct empty keys,0.0,0.0,PASS
+DimProduct duplicate keys,0.0,0.0,PASS
+DimSeller rows,3095.0,3095.0,PASS
+DimSeller empty keys,0.0,0.0,PASS
+DimSeller duplicate keys,0.0,0.0,PASS
+DimDate rows,616.0,616.0,PASS
+DimDate empty keys,0.0,0.0,PASS
+DimDate duplicate keys,0.0,0.0,PASS
+DimOrderStatus rows,7.0,7.0,PASS
+DimOrderStatus empty keys,0.0,0.0,PASS
+DimOrderStatus duplicate keys,0.0,0.0,PASS
+Prepared vs Source (calendar days) / order_id,0.0,0.0,PASS
+Prepared vs Source (calendar days) / order_item_id,0.0,0.0,PASS
+Prepared vs Source (calendar days) / order_status,0.0,0.0,PASS
+Prepared vs Source (calendar days) / order_purchase_timestamp,0.0,0.0,PASS
+Prepared vs Source (calendar days) / order_delivered_customer_date,0.0,0.0,PASS
+Prepared vs Source (calendar days) / order_estimated_delivery_date,0.0,0.0,PASS
+Prepared vs Source (calendar days) / customer_id,0.0,0.0,PASS
+Prepared vs Source (calendar days) / customer_unique_id,0.0,0.0,PASS
+Prepared vs Source (calendar days) / customer_city,0.0,0.0,PASS
+Prepared vs Source (calendar days) / customer_state,0.0,0.0,PASS
+Prepared vs Source (calendar days) / product_id,0.0,0.0,PASS
+Prepared vs Source (calendar days) / product_category_name,0.0,0.0,PASS
+Prepared vs Source (calendar days) / product_category_name_english,0.0,0.0,PASS
+Prepared vs Source (calendar days) / seller_id,0.0,0.0,PASS
+Prepared vs Source (calendar days) / seller_city,0.0,0.0,PASS
+Prepared vs Source (calendar days) / seller_state,0.0,0.0,PASS
+Prepared vs Source (calendar days) / price,0.0,0.0,PASS
+Prepared vs Source (calendar days) / freight_value,0.0,0.0,PASS
+Fact vs Prepared / order_id,0.0,0.0,PASS
+Fact vs Prepared / order_item_id,0.0,0.0,PASS
+Fact vs Prepared / customer_id,0.0,0.0,PASS
+Fact vs Prepared / product_id,0.0,0.0,PASS
+Fact vs Prepared / seller_id,0.0,0.0,PASS
+Fact vs Prepared / order_date,0.0,0.0,PASS
+Fact vs Prepared / order_status,0.0,0.0,PASS
+Fact vs Prepared / order_purchase_timestamp,0.0,0.0,PASS
+Fact vs Prepared / order_delivered_customer_date,0.0,0.0,PASS
+Fact vs Prepared / order_estimated_delivery_date,0.0,0.0,PASS
+Fact vs Prepared / price,0.0,0.0,PASS
+Fact vs Prepared / freight_value,0.0,0.0,PASS
+Fact vs Prepared / delay_days,0.0,0.0,PASS
+Fact vs Prepared / delivery_outcome,0.0,0.0,PASS
+DimCustomer orphan fact rows,0.0,0.0,PASS
+DimCustomer vs Prepared / customer_unique_id,0.0,0.0,PASS
+DimCustomer vs Prepared / customer_city,0.0,0.0,PASS
+DimCustomer vs Prepared / customer_state,0.0,0.0,PASS
+DimProduct orphan fact rows,0.0,0.0,PASS
+DimProduct vs Prepared / product_category_name,0.0,0.0,PASS
+DimProduct vs Prepared / product_category_name_english,0.0,0.0,PASS
+DimSeller orphan fact rows,0.0,0.0,PASS
+DimSeller vs Prepared / seller_city,0.0,0.0,PASS
+DimSeller vs Prepared / seller_state,0.0,0.0,PASS
+DimDate orphan fact rows,0.0,0.0,PASS
+DimOrderStatus orphan fact rows,0.0,0.0,PASS
+DimDate year,0.0,0.0,PASS
+DimDate month,0.0,0.0,PASS
+DimDate year_month,0.0,0.0,PASS
+Order date mismatch,0.0,0.0,PASS
+Missing price / freight,0.0,0.0,PASS
+Orders,98666.0,98666.0,PASS
+Total price BRL,13591643.7,13591643.7,PASS
+Total freight BRL,2251909.54,2251909.54,PASS
+Recomputed / delay_days,0.0,0.0,PASS
+Recomputed / delivery_outcome,0.0,0.0,PASS
+Orders with inconsistent item attributes,0.0,0.0,PASS
+Delivered rows,110197.0,110197.0,PASS
+Delivered orders,96478.0,96478.0,PASS
+Delivered price BRL,13221498.11,13221498.11,PASS
+Delivered freight BRL,2198275.64,2198275.64,PASS
+Eligible orders,96470.0,96470.0,PASS
+Late orders,6534.0,6534.0,PASS

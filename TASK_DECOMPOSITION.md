@@ -102,7 +102,7 @@ Công thức đã có: order_date, delay_days, delivery_outcome trong PreparedDa
 | P01 | [ ] | P0 | Nhận olist.xlsx, chuẩn bị môi trường | Excel hỗ trợ Data Model; SQL Server/SSMS, Visual Studio SSAS Multidimensional; kiểm tra version tương thích backup |
 | P02 | [ ] | P0 | Review và đối chiếu Excel | Kiểm tra header, ID, Natural Key, số dòng, giá trị tổng; chụp Sort/Remove Duplicates trên bản sao để minh chứng đúng |
 | P03 | [ ] | P0 | Excel PivotTable cho 10 BQ | 10 PivotTable, worksheet đặt tên BQ01–BQ10, dùng Data Model và Distinct Count; lưu bản riêng olist_pivot.xlsx |
-| P04 | [ ] | P1 | K-means RFM | Notebook: một dòng/customer_unique_id, delivered, Recency/Frequency/Monetary, StandardScaler, Elbow/Silhouette, cluster profile, khuyến nghị |
+| P04 | [x] | P1 | K-means RFM | [Notebook](data_mining/kmeans/kmeans_rfm.ipynb) đã chạy trên 93.358 khách với đơn delivered, StandardScaler, Elbow/Silhouette và [hồ sơ cụm, khuyến nghị](docs/phong/kmeans_rfm.md). K = 2, so sánh thêm K = 4. |
 | P05 | [ ] | P0 | Restore DW và kiểm tra | Backup từ Việt, chạy validation, xác nhận kết quả; nếu không tương thích version thì tái tạo bằng scripts và CSV |
 | P06 | [ ] | P0 | Tạo SSAS Cube | DSV, Dimensions, hierarchy thời gian, Dimension Usage, một Fact; deploy và process thành công |
 | P07 | [ ] | P0 | Measures và calculated measures | Sum price/freight, Item Count, Distinct Order Count, AOV và Late Rate; kiểm thử các filter delivered/outcome |
