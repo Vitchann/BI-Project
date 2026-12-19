@@ -1,6 +1,6 @@
 # Excel • Đối chiếu 10 PivotTable của Phong
 
-Các bảng trong [checks](checks/) được tính trực tiếp từ workbook bằng Python. Dùng để kiểm tra PivotTable, SQL và Power BI. Chúng chưa có bộ lọc tương tác của Excel. File [check_olist.py](check_olist.py) chỉ đọc dữ liệu nguồn.
+Mở [BQ_Comparison.xlsx](BQ_Comparison.xlsx) và chọn trang BQ01–BQ10 tương ứng để đối chiếu kết quả giữa các công cụ.
 
 ## 1. Kiểm tra dữ liệu và lưu minh chứng
 
@@ -34,25 +34,19 @@ Sao chép sheet BQ01 thành BQ02 đến BQ10 để dùng lại Data Model. Xóa 
 
 | Sheet và bảng đối chiếu | Rows | Values | Thứ tự |
 |---|---|---|---|
-| [BQ01](checks/BQ01.csv) | Trống | Sales BRL, Orders, Items | Tổng |
-| [BQ02](checks/BQ02.csv) | year_month | Sales BRL, Orders | Tháng tăng dần |
-| [BQ03](checks/BQ03.csv) | product_category_name_english | Sales BRL | Top 10 |
-| [BQ04](checks/BQ04.csv) | customer_state | Sales BRL | Sales BRL |
-| [BQ05](checks/BQ05.csv) | seller_id | Sales BRL | Top 10 |
-| [BQ06](checks/BQ06.csv) | product_category_name_english | Items | Items |
-| [BQ07](checks/BQ07.csv) | customer_state | Sales BRL, Orders, AOV BRL | AOV BRL |
-| [BQ08](checks/BQ08.csv) | customer_state | Freight BRL | Freight BRL |
-| [BQ09](checks/BQ09.csv) | year_month | Late Orders, Eligible Orders, Late Rate | Tháng tăng dần |
-| [BQ10](checks/BQ10.csv) | customer_state | Late Orders, Eligible Orders, Late Rate | Late Rate |
+| [BQ01](BQ_Comparison.xlsx) | Trống | Sales BRL, Orders, Items | Tổng |
+| [BQ02](BQ_Comparison.xlsx) | year_month | Sales BRL, Orders | Tháng tăng dần |
+| [BQ03](BQ_Comparison.xlsx) | product_category_name_english | Sales BRL | Top 10 |
+| [BQ04](BQ_Comparison.xlsx) | customer_state | Sales BRL | Sales BRL |
+| [BQ05](BQ_Comparison.xlsx) | seller_id | Sales BRL | Top 10 |
+| [BQ06](BQ_Comparison.xlsx) | product_category_name_english | Items | Items |
+| [BQ07](BQ_Comparison.xlsx) | customer_state | Sales BRL, Orders, AOV BRL | AOV BRL |
+| [BQ08](BQ_Comparison.xlsx) | customer_state | Freight BRL | Freight BRL |
+| [BQ09](BQ_Comparison.xlsx) | year_month | Late Orders, Eligible Orders, Late Rate | Tháng tăng dần |
+| [BQ10](BQ_Comparison.xlsx) | customer_state | Late Orders, Eligible Orders, Late Rate | Late Rate |
 
 Để minh chứng Distinct Count trong giao diện, ở BQ01 tạm lọc order_status = delivered, kéo order_id vào Values, chọn **Value Field Settings → Distinct Count**. Chụp kết quả 96.478, so với Items bằng 110.197. Sau đó bỏ trường đếm tạm. Chụp mỗi sheet cùng PivotTable Fields, bộ lọc và kết quả. Chụp thêm hộp thoại Top 10 và công thức AOV, Late Rate. Không dùng ảnh bảng CSV thay ảnh PivotTable.
 
 ## 4. Kiểm tra kết quả
 
-Chạy từ thư mục gốc dự án trong môi trường đã cài các thư viện của notebook K-means.
-
-```powershell
-python excel/check_olist.py
-```
-
-[validation.csv](checks/validation.csv) liệt kê kết quả so với mục 2 của TASK_DECOMPOSITION và các phép so sánh dữ liệu. Script dùng giá trị công thức đã lưu trong Excel, chuẩn hóa các cột thời gian về ngày lịch và tính lại ngày trễ. Nếu kiểm tra thất bại, script dừng trước khi ghi 10 CSV. CSV tỷ lệ lưu theo đơn vị điểm trên thang 0–100, nên 6,77 tương ứng 6,77% trong Excel. Đối chiếu tổng bằng tỷ số của hai số đếm riêng biệt, không cộng hoặc lấy trung bình tỷ lệ giữa các bang.
+[validation.csv](checks/validation.csv) liệt kê kết quả so với mục 2 của TASK_DECOMPOSITION và các phép so sánh dữ liệu. Nhập tỷ lệ trong Excel dưới dạng phần trăm, chẳng hạn 6,77%. Đối chiếu tổng bằng tỷ số của hai số đếm riêng biệt, không cộng hoặc lấy trung bình tỷ lệ giữa các bang.

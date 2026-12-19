@@ -29,4 +29,4 @@ Nguồn duy nhất là [olist.xlsx](../../data/processed/olist.xlsx) trên nhán
 | [03_profiles.png](figures/03_profiles.png) | Tỷ trọng và đặc trưng chuẩn hóa |
 | [04_segments.png](figures/04_segments.png) | Phân bố Recency và Monetary trên mẫu theo cụm |
 
-Không cần SQL Server hoặc SSAS để chạy phần này. Để đối chiếu tổng số liệu với FactSales, chạy [script kiểm tra Excel](../../excel/check_olist.py) trong cùng môi trường.
+Không cần SQL Server hoặc SSAS để chạy phần này. Để đối chiếu tổng số liệu với FactSales, xem [kết quả kiểm tra Excel](../../excel/checks/validation.csv).
