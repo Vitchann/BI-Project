@@ -53,9 +53,9 @@ Các tỷ lệ trong Cube Browser có thể hiện dưới dạng số thập ph
 
 ### 1.3. MDX và Excel kết nối Cube
 
-Việt đã tạo 10 truy vấn MDX trên **toàn bộ dữ liệu**, không cố định giai đoạn 07–12/2017. Các truy vấn đã được lưu riêng theo chủ đề trong `mdx_queries/`. Một số truy vấn đã chạy và trả kết quả trong SSMS, gồm doanh số/đơn theo tháng, doanh số theo danh mục và theo bang người bán. Chưa có bảng đối chiếu chứng minh toàn bộ 10 truy vấn tương ứng một-một với BQ01–BQ10 ở mục 6.
+[Bộ truy vấn BQ01–BQ10](mdx_queries/README.md) chạy trên Olist Sales với trạng thái delivered. Mỗi tệp tương ứng với một câu hỏi ở mục 6 của TASK_DECOMPOSITION.md và một trang trong [bảng đối chiếu](excel/BQ_Comparison.xlsx).
 
-Việt đã thử kết nối Excel tới Analysis Services, dựng PivotTable/PivotChart để xem các measure trong cube. **Workbook thử nghiệm này chưa được lưu**, nên không có file Excel OLAP để bàn giao hoặc tái mở. Biểu đồ trong ảnh còn lọc 07–12/2017, chỉ minh chứng thao tác thử. Đầu ra `olist_pivot.xlsx` lập trực tiếp từ `olist.xlsx` vẫn do Phong chủ trì và chưa được xác nhận hoàn thành.
+Việt đã thử kết nối Excel tới Analysis Services, dựng PivotTable/PivotChart để xem các measure trong cube. **Workbook thử nghiệm này chưa được lưu**, nên không có file Excel OLAP để bàn giao hoặc tái mở. Biểu đồ trong ảnh còn lọc 07–12/2017, chỉ minh chứng thao tác thử. Phong đã kiểm tra 10 PivotTable trong [olist_pivot.xlsx](excel/olist_pivot.xlsx).
 
 ### 1.4. Decision Tree — Việt
 
@@ -195,7 +195,7 @@ Olist_DecisionSupport/
 ├── sql/                         # schema, validation và SQL phân tích
 ├── ssis/Olist_ETL/              # project và hai package SSIS
 ├── ssas/Olist_OLAP/             # project SSAS Multidimensional
-├── mdx_queries/                 # truy vấn MDX theo chủ đề
+├── mdx_queries/                 # truy vấn MDX BQ01–BQ10
 ├── data_mining/decision_tree/   # v01, v02, v03 và kết quả
 ├── powerbi/                     # sản phẩm Power BI khi hoàn thiện
 ├── reports/                     # báo cáo, minh chứng khi hoàn thiện

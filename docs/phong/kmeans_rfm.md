@@ -6,7 +6,7 @@ Trong 93.358 khách có đơn đã giao, 90.557 khách chỉ đặt một đơn.
 
 ## 1. Dữ liệu và đơn vị phân tích
 
-Dữ liệu lấy từ sheet PreparedData trong [olist.xlsx](../../data/processed/olist.xlsx). Sau khi lọc trạng thái delivered, 110.197 dòng mặt hàng được tổng hợp thành 96.478 đơn. Mỗi đơn chỉ gắn với một khách và một ngày đặt. Tổng giá trị hàng hóa là **13.221.498,11 BRL**, khớp với [BQ01](../../excel/checks/BQ01.csv). Mỗi khách được định danh bằng customer_unique_id để nối được các lần mua khác nhau.
+Dữ liệu lấy từ sheet PreparedData trong [olist.xlsx](../../data/processed/olist.xlsx). Sau khi lọc trạng thái delivered, 110.197 dòng mặt hàng được tổng hợp thành 96.478 đơn. Mỗi đơn chỉ gắn với một khách và một ngày đặt. Tổng giá trị hàng hóa là **13.221.498,11 BRL**, khớp với [BQ01](../../excel/BQ_Comparison.xlsx). Mỗi khách được định danh bằng customer_unique_id để nối được các lần mua khác nhau.
 
 | Biến | Cách tính cho một khách | Trung vị | Khoảng quan sát |
 |---|---|---:|---:|

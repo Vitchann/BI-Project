@@ -2,7 +2,7 @@
 
 **Thành viên:** Đinh Hoàng Việt và Đặng Như Phong  
 **Phạm vi:** Toàn bộ dữ liệu Olist, ngày đặt hàng 04/09/2016–17/10/2018.  
-**Cập nhật ngày 18/12/2026** — Phong đã hoàn thành 10 PivotTable (P03) và K-means RFM (P04). Phần đối chiếu giữa các công cụ và bàn giao chung vẫn đang thực hiện.
+**Cập nhật ngày 19/12/2026** — Phong đã hoàn thành kiểm tra dữ liệu Excel (P02), 10 PivotTable (P03) và K-means RFM (P04). Đã lưu 19 ảnh Excel gồm 9 ảnh kiểm tra dữ liệu và 10 ảnh PivotTable cho báo cáo (P11).
 
 **Nguồn làm việc:** `data/processed/olist.xlsx`; CSV duy nhất cho SSIS là `data/processed/olist_prepared.csv`.
 
@@ -32,7 +32,7 @@
 
 Công thức đã có: order_date, delay_days, delivery_outcome trong PreparedData và FactSales; year, month, year_month trong DimDate. Ngày giao thiếu để trống; category thiếu được ghi Unknown trên bản xử lý. Workbook giữ toàn bộ 112.650 dòng mặt hàng và không có khóa ghép trùng. Có 775 đơn trong bảng orders gốc không có item, không xuất hiện trong nguồn grain Order Item. Không coi 112.650 dòng là 112.650 đơn.
 
-**Data Warehouse đã triển khai:** `Olist_DW_Course` có 5 Dimension vật lý (`DimCustomer`, `DimProduct`, `DimSeller`, `DimDate`, `DimOrderStatus`) và 1 `FactSales`. Việt đã chạy `01_Load_Dimensions.dtsx`, rồi `02_Load_Facts.dtsx`, thực hiện Data Warehouse Validation và tạo `backup/Olist_DW_Course.bak`. Kết quả validation: 112.650 dòng mặt hàng, 98.666 đơn hàng duy nhất, tổng giá trị hàng hóa 13.591.643,70 BRL, tổng phí vận chuyển 2.251.909,54 BRL; 0 khóa `(order_id, order_item_id)` trùng, 0 Orphan Foreign Key và 0 dòng sai công thức `delay_days`. Các số đếm, tổng tiền, khóa và công thức đã được đối chiếu độc lập trên CSV; phiên cập nhật tài liệu này chưa truy vấn lại được SQL Server cục bộ.
+**Data Warehouse đã triển khai:** `Olist_DW_Course` có 5 Dimension vật lý (`DimCustomer`, `DimProduct`, `DimSeller`, `DimDate`, `DimOrderStatus`) và 1 `FactSales`. Việt đã chạy `01_Load_Dimensions.dtsx`, rồi `02_Load_Facts.dtsx`, thực hiện Data Warehouse Validation và tạo `backup/Olist_DW_Course.bak`. Kết quả validation: 112.650 dòng mặt hàng, 98.666 đơn hàng duy nhất, tổng giá trị hàng hóa 13.591.643,70 BRL, tổng phí vận chuyển 2.251.909,54 BRL; 0 khóa `(order_id, order_item_id)` trùng, 0 Orphan Foreign Key và 0 dòng sai công thức `delay_days`. Các số đếm, tổng tiền, khóa và công thức đã được đối chiếu độc lập trên CSV. Phong đã chạy lại script 04 và 05 trên SQL Server 2022 cục bộ. Cả 6 bảng đạt PASS, 426/426 giá trị SQL khớp chuẩn Excel theo quy tắc làm tròn của nhóm.
 
 ### Mốc chuẩn để kiểm tra chéo
 
@@ -99,24 +99,28 @@ Công thức đã có: order_date, delay_days, delivery_outcome trong PreparedDa
 
 | ID | Done | Ưu tiên | Nhiệm vụ | Deliverable / nghiệm thu |
 |---|---|---|---|---|
-| P01 | [ ] | P0 | Nhận olist.xlsx, chuẩn bị môi trường | Đã có dữ liệu, Excel Data Model, SQL Server, SSMS và Visual Studio với SSAS Multidimensional. Còn kiểm tra phiên bản SQL Server có thể restore bản backup. |
-| P02 | [ ] | P0 | Review và đối chiếu Excel | Đã đạt 85/85 kiểm tra dữ liệu, gồm ID, khóa tự nhiên, số dòng và tổng tiền. Còn lưu ảnh Sort và Remove Duplicates trên bản sao. |
-| P03 | [x] | P0 | Excel PivotTable cho 10 BQ | [olist_pivot.xlsx](excel/olist_pivot.xlsx) có 10 PivotTable trên BQ01–BQ10 từ dữ liệu Excel, dùng Data Model và Distinct Count. Đã đối chiếu 426/426 giá trị theo mục 6. |
-| P04 | [x] | P1 | K-means RFM | Đã chạy notebook cho 93.358 khách hàng, đánh giá Elbow và Silhouette, lập hồ sơ cụm và đề xuất hành động. Kết quả ở `feature/phong-analysis`, commit `9725bdf`. |
-| P05 | [ ] | P0 | Restore DW và kiểm tra | Backup từ Việt, chạy validation, xác nhận kết quả; nếu không tương thích version thì tái tạo bằng scripts và CSV |
-| P06 | [ ] | P0 | Tạo SSAS Cube | DSV, Dimensions, hierarchy thời gian, Dimension Usage, một Fact; deploy và process thành công |
-| P07 | [ ] | P0 | Measures và calculated measures | Sum price/freight, Item Count, Distinct Order Count, AOV và Late Rate; kiểm thử các filter delivered/outcome |
-| P08 | [ ] | P0 | SSAS Manual Analysis 10 BQ | Cube Browser, thao tác và ảnh kết quả cho từng câu |
-| P09 | [ ] | P0 | Viết 10 truy vấn MDX | File .mdx, kết quả, giải thích KPI; đối chiếu bảng Pivot và SQL |
+| P01 | [x] | P0 | Chuẩn bị môi trường | [SQL Server 2022 và backup 2025](docs/phong/screenshots/04_restore_dw/01_SQL_Version_Check.png) khác phiên bản. Đã chọn dựng lại kho bằng SQL và SSIS. |
+| P02 | [x] | P0 | Kiểm tra và đối chiếu Excel | Đạt [85/85 kiểm tra](excel/checks/validation.csv) về ID, khóa tự nhiên, số dòng và tổng tiền. Đã lưu [9 ảnh minh chứng](docs/phong/screenshots/01_excel_validation/). |
+| P03 | [x] | P0 | Excel PivotTable cho 10 BQ | [olist_pivot.xlsx](excel/olist_pivot.xlsx) có 10 PivotTable trên BQ01–BQ10 từ dữ liệu Excel, dùng Data Model và Distinct Count. Đã đối chiếu 426/426 giá trị theo mục 6. Đã lưu [10 ảnh PivotTable](docs/phong/screenshots/02_pivottable/). |
+| P04 | [x] | P1 | K-means RFM | Đã phân cụm 93.358 khách hàng, đánh giá Elbow và Silhouette, lập hồ sơ cụm và đề xuất hành động. Đã xuất đủ [5 bảng kết quả](data_mining/kmeans/outputs/) và [4 biểu đồ](data_mining/kmeans/figures/). |
+| P05 | [x] | P0 | Dựng lại DW và kiểm tra | Đã nạp [5 Dimension](docs/phong/screenshots/04_restore_dw/09_Load_Dimensions.png) và [112.650 dòng FactSales](docs/phong/screenshots/04_restore_dw/11_Load_FactSales.png). Không có khóa trùng, khóa ngoại mồ côi hay lỗi ngày và kết quả giao hàng. SQL khớp 426/426 giá trị. |
+| P06 | [x] | P0 | Tạo SSAS Cube | Đã kiểm tra DSV, Calendar và 12 liên kết Dimension Usage. [Deploy và xử lý Cube Olist Sales thành công](docs/phong/screenshots/05_ssas_cube/07_Deployment_Success.png) trên localhost, database Olist_OLAP. Build có 9 cảnh báo, Deploy không có lỗi. |
+| P07 | [x] | P0 | Measures và calculated measures | Đã kiểm tra [Order Count, AOV và Late Delivery Rate](docs/phong/screenshots/06_measures/) trên Cube với bộ lọc delivered. AOV đạt 137,04 BRL. Có 6.534 đơn trễ trên 96.470 đơn đủ điều kiện (6,77%). |
+| P08 | [x] | P0 | SSAS Manual Analysis 10 BQ | Đã lưu [ảnh 10/10 câu](docs/phong/screenshots/07_manual_analysis/) bằng Cube Browser và Excel kết nối Cube. BQ06 chỉ chụp 34 danh mục đầu. [BQ09](docs/phong/screenshots/07_manual_analysis/BQ09_02.png) khớp 23 tháng, [BQ10](docs/phong/screenshots/07_manual_analysis/BQ10.png) khớp 27 bang. AL cao nhất với 85/397 đơn trễ (21,41%). |
+| P09 | [x] | P0 | Viết 10 truy vấn MDX | Đã chạy BQ01–BQ10 trên Olist Sales, đối chiếu đủ 426 giá trị theo mục 6. [10 truy vấn, ảnh và giải thích KPI](mdx_queries/README.md). |
 | P10 | [ ] | P0 | Bàn giao Cube và hỗ trợ Power BI | Server/database/cube, connection instructions, project SSAS; Việt kiểm tra truy cập hoặc dùng bản restore cục bộ |
-| P11 | [ ] | P0 | Báo cáo và slide phần mình | Excel PivotTable, Cube, Manual Analysis, MDX, K-means; ảnh thao tác và kết quả thật |
+| P11 | [ ] | P0 | Báo cáo và slide phần mình | Đã đủ minh chứng K-means. Dùng trực tiếp bảng và biểu đồ đã xuất khi hoàn thiện báo cáo và slide. |
 
 ### Minh chứng và phạm vi đã kiểm tra
 
+- [x] P02 đã kiểm tra trên bản sao Excel. Sau khi [sắp xếp theo hai cột](docs/phong/screenshots/01_excel_validation/02_Sort_Configuration.png), FactSales vẫn có 112.650 dòng. [Remove Duplicates](docs/phong/screenshots/01_excel_validation/04_Remove_Duplicates_Config.png) xác nhận [không có khóa ghép trùng](docs/phong/screenshots/01_excel_validation/05_Remove_Duplicates_Result.png) theo `order_id` và `order_item_id`. Ảnh 06–09 trên PreparedData ghi lại các công thức `order_date`, `delay_days`, `delivery_outcome` và [ba trạng thái giao hàng](docs/phong/screenshots/01_excel_validation/09_Delivery_Outcome_Result.png).
 - [x] P03 có workbook trên `feature/phong-integration` tại commit `75c55b4`. Kết quả đã lưu khớp với dữ liệu tham chiếu từ Excel và CSV dùng cho SSIS. Bản thử kết nối Cube của Việt là phiên kiểm tra riêng.
-- [x] P04 có notebook `data_mining/kmeans/kmeans_rfm.ipynb`, bảng kết quả, 4 biểu đồ và nhận xét trong `docs/phong/kmeans_rfm.md` tại `9725bdf`. Kết quả kiểm tra P02 nằm ở `excel/checks/validation.csv` trong cùng commit.
+- [x] P04 đã hoàn thành. [Notebook đã chạy](data_mining/kmeans/kmeans_rfm.ipynb), [kết quả](data_mining/kmeans/outputs/), [biểu đồ](data_mining/kmeans/figures/) và [phân tích cụm](docs/phong/kmeans_rfm.md) là minh chứng đầy đủ. Không cần chụp thêm màn hình K-means.
 - [x] Bản gộp của Phong có [notebook K-means](data_mining/kmeans/kmeans_rfm.ipynb), [hồ sơ cụm](docs/phong/kmeans_rfm.md), [kết quả kiểm tra](excel/checks/validation.csv) và hai workbook Excel. Giữ nguyên danh sách BQ ở mục 6.
-- [ ] P11 cần ảnh Excel thực tế, kết quả Cube, Manual Analysis, MDX và slide. Điền các cột G–K của [BQ_Comparison.xlsx](excel/BQ_Comparison.xlsx) bằng kết quả từng công cụ trước khi nghiệm thu chung.
+- [x] P11 đã lưu đủ 10 ảnh PivotTable, từ [BQ01.png](docs/phong/screenshots/02_pivottable/BQ01.png) đến [BQ10.png](docs/phong/screenshots/02_pivottable/BQ10.png), theo thứ tự thời gian chụp.
+- [x] P11 đã có minh chứng K-means và ảnh [Cube](docs/phong/screenshots/05_ssas_cube/), [Manual Analysis](docs/phong/screenshots/07_manual_analysis/) và [MDX](docs/phong/screenshots/08_mdx/).
+- [ ] P11 đưa kết quả các phần vào báo cáo và slide.
+- [ ] Điền [BQ_Comparison.xlsx](excel/BQ_Comparison.xlsx) bằng kết quả thực tế của Excel Pivot (G), SQL Server (H), SSAS (I), MDX (J) và Power BI (K). Kiểm tra các dòng còn thiếu hoặc lệch trước khi nghiệm thu.
 
 ## 6. 10 Business Questions và quy tắc KPI
 
@@ -159,24 +163,27 @@ Phân tích doanh số và số lượng dùng phạm vi delivered. Tiền tệ 
 
 | Thứ tự | Việt | Phong | Điều kiện xác nhận |
 |---|---|---|---|
-| 1 | Chốt BQ và KPI cùng Phong, hoàn thiện V14 | Bổ sung ảnh P02 và P03. So sánh phiên bản SQL Server với backup (P01). | Có ảnh thao tác, kết quả và xác nhận phiên bản phù hợp |
-| 2 | Hỗ trợ nếu gặp lỗi restore | Restore `backup/Olist_DW_Course.bak` thành `Olist_DW_Course`. Chạy [04_validate_data_warehouse.sql](sql/04_validate_data_warehouse.sql), rồi [05_business_questions.sql](sql/05_business_questions.sql) (P05). | Khớp mục 2, không có khóa trùng, khóa ngoại mồ côi hoặc lỗi delay_days |
+| 1 | Chốt BQ và KPI cùng Phong, hoàn thiện V14 | Đã lưu [10 ảnh PivotTable](docs/phong/screenshots/02_pivottable/). Đã kiểm tra phiên bản và chọn dựng lại kho (P01). | Đã xác nhận cần dựng lại kho |
+| 2 | Hỗ trợ đối chiếu | Đã dựng lại Olist_DW_Course và chạy hai script SQL 04, 05 (P05). | Đạt toàn bộ kiểm tra mục 2 |
 | 3 | Hỗ trợ cấu hình Cube | Mở [Olist_OLAP.slnx](ssas/Olist_OLAP/Olist_OLAP.slnx), chỉnh Data Source và máy chủ đích, kiểm tra DSV và Dimension Usage, deploy rồi Process Full. Thử các measure với bộ lọc delivered và delivery_outcome (P06–P07). | Cube Olist Sales xử lý thành công, kiểm tra được BQ01, AOV và tỷ lệ trễ |
 | 4 | Kiểm tra kết nối và làm Power BI (V12) | Chạy BQ01–BQ10 trong Cube Browser (P08), rà và chạy từng truy vấn MDX tương ứng (P09). Bàn giao kết nối và dự án Cube cho Việt (P10). | Mỗi BQ có ảnh Browser, tệp MDX, kết quả và giải thích. Việt xác nhận kết nối. |
 | 5 | Bổ sung Power BI, Decision Tree, báo cáo và slide | Hoàn thiện bảng so sánh, đưa Excel, SSAS, MDX, K-means vào báo cáo và slide (P11) | Hai người kiểm tra sai lệch, file nộp và chạy thử demo |
 
 Các công việc do Phong chủ trì chỉ được đánh dấu hoàn thành sau khi Phong xác nhận deliverable. Bản triển khai của Việt được ghi nhận là tiến độ chung và tài liệu đối chiếu.
 
-**Cần chốt phạm vi đối chiếu chung.** P03 đã hoàn thành theo mục 6 và bộ câu hỏi SQL. Hai người cần thống nhất cách ghép từng truy vấn MDX với BQ trước khi nghiệm thu liên công cụ. Ví dụ, [10_Top_10_Late_Order_States.mdx](mdx_queries/10_Top_10_Late_Order_States.mdx) đang xếp hạng theo số đơn trễ. BQ10 yêu cầu xếp hạng theo tỷ lệ trễ. Mốc kiểm tra từ Excel là bang AL với 85/397 đơn, tương ứng 21,41%.
+**Bộ MDX dùng cho P09.** [BQ01–BQ10](mdx_queries/README.md) theo mục 6. BQ10 xếp 27 bang theo tỷ lệ trễ.
 
 ## 9. Bàn giao và nghiệm thu chung
 
 - [x] Có dữ liệu tổng hợp và workbook 8 sheet, có công thức.
-- [ ] Xác nhận cô chấp nhận pipeline và chốt 10 BQ/KPI/Natural Key; chụp ảnh Excel thực tế.
+- [ ] Xác nhận cô chấp nhận pipeline và chốt 10 BQ/KPI/Natural Key.
 - [x] Việt đã tạo CSV chính thức, SQL scripts, hai package SSIS, chạy validation và tạo backup.
 - [ ] Việt hoàn tất ERD riêng, ảnh thao tác/chạy, hướng dẫn restore và xác nhận bàn giao cho Phong.
+- [x] Phong đã đối chiếu dữ liệu Excel và lưu 9 ảnh minh chứng (P02).
 - [x] Phong đã tạo và kiểm tra 10 PivotTable từ dữ liệu Excel (P03).
-- [ ] Phong xác nhận restore, kiểm tra Cube, hoàn thành Manual Analysis, MDX và bàn giao workbook, Cube cùng ảnh minh chứng (P05–P10, P11).
+- [x] Phong đã lưu [10 ảnh PivotTable BQ01–BQ10](docs/phong/screenshots/02_pivottable/) cho báo cáo (P11).
+- [x] Phong đã kiểm tra Cube và hoàn thành Manual Analysis cùng MDX (P06–P09).
+- [ ] Phong bàn giao workbook, Cube cùng ảnh minh chứng và xác nhận kết nối với Việt (P10–P11).
 - [ ] Cả hai so sánh 10 BQ giữa SQL, Excel, SSAS, MDX và Power BI; giải thích sai lệch nếu có (filter, grain, denominator).
 - [x] Decision Tree v01–v03 đã có kết quả thực nghiệm và nêu rõ giới hạn.
 - [x] Phong đã hoàn thành thực nghiệm K-means RFM, hồ sơ cụm và khuyến nghị (P04).
