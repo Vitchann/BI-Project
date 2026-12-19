@@ -1,0 +1,10 @@
+WITH MEMBER [Measures].[Eligible Orders] AS
+  CoalesceEmpty([Measures].[Late Orders],0) + CoalesceEmpty([Measures].[On Time Orders],0)
+SELECT {
+    [Measures].[Late Orders], [Measures].[Eligible Orders], [Measures].[Late Delivery Rate]
+} ON COLUMNS,
+  ORDER(
+    NONEMPTY([Dim Customer].[Customer State].[Customer State].MEMBERS, [Measures].[Eligible Orders]),
+    [Measures].[Late Delivery Rate], BDESC) ON ROWS
+FROM [Olist Sales]
+WHERE ([Dim Order Status].[Order Status].&[delivered]);

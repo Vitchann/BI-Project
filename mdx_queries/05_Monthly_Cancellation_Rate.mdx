@@ -1,8 +1,0 @@
-SELECT
-  {
-    [Measures].[Order Count],
-    [Measures].[Delivered Orders],
-    [Measures].[Cancellation Rate]
-  } ON COLUMNS,
-  NON EMPTY [Dim Date].[Year Month].[Year Month].MEMBERS ON ROWS
-FROM [Olist Sales];

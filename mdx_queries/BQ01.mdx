@@ -1,0 +1,5 @@
+SELECT {
+    [Measures].[Merchandise Value], [Measures].[Order Count], [Measures].[Item Count]
+} ON COLUMNS
+FROM [Olist Sales]
+WHERE ([Dim Order Status].[Order Status].&[delivered]);

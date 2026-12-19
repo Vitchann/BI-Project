@@ -1,8 +1,0 @@
-SELECT
-  {
-    [Measures].[Order Count],
-    [Measures].[Item Count],
-    [Measures].[Merchandise Value]
-  } ON COLUMNS,
-  NON EMPTY [Dim Order Status].[Order Status].[Order Status].MEMBERS ON ROWS
-FROM [Olist Sales];

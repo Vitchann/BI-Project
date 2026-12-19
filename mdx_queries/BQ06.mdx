@@ -1,0 +1,8 @@
+SELECT {
+    [Measures].[Item Count]
+} ON COLUMNS,
+  ORDER(
+    NONEMPTY([Dim Product].[Product Category Name English].[Product Category Name English].MEMBERS, [Measures].[Item Count]),
+    [Measures].[Item Count], BDESC) ON ROWS
+FROM [Olist Sales]
+WHERE ([Dim Order Status].[Order Status].&[delivered]);
