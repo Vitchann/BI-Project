@@ -81,7 +81,7 @@ Công thức đã có: order_date, delay_days, delivery_outcome trong PreparedDa
 | V09 | [x] | — | SSIS nạp FactSales | `02_Load_Facts.dtsx`: chạy sau Dimensions, nạp 112.650 dòng theo khóa ghép |
 | V10 | [x] | — | Data Warehouse Validation và tạo backup | `sql/04_validate_data_warehouse.sql`; số dòng/tổng tiền khớp, 0 duplicate, 0 orphan, 0 sai `delay_days`; `backup/Olist_DW_Course.bak` |
 | V11 | [x] | P1 | Decision Tree dự đoán giao hàng trễ: hai lớp và bốn lớp | `data_mining/decision_tree/` (`v01`, `v02`, `v03`); notebook, so sánh phiên bản, metric và confusion matrix. V03 hai lớp là kết quả thử nghiệm hồi cứu; kết quả bốn lớp chưa đạt để đề xuất sử dụng. |
-| V12 | [x] | P0 | Power BI BQ01–10 | [PBIX](powerbi/Olist_Dashboard_Final.pbix) gồm 3 trang, [báo cáo](docs/PowerBI_Olist.md), [426/426 giá trị khớp](docs/screenshots/10_powerbi/15_BQ_Comparison.png), 0 sai lệch |
+| V12 | [x] | P0 | Power BI BQ01–10 | [PBIX](powerbi/Olist_Dashboard.pbix) gồm 3 trang, [báo cáo](docs/PowerBI_Olist.md), [426/426 giá trị khớp](docs/screenshots/10_powerbi/15_BQ_Comparison.png), 0 sai lệch |
 | V13 | [ ] | P0 | Báo cáo và slide phần mình | Excel preparation, Star Schema, SSIS, validation, Power BI, Decision Tree; hình thật và kết luận |
 | V14 | [ ] | P0 | Hoàn tất minh chứng và bàn giao DW cho Phong | ERD riêng, ảnh thao tác/chạy, hướng dẫn restore và xác nhận Phong đã nhận backup |
 

@@ -1,6 +1,6 @@
 # Phân tích bán hàng và giao hàng trên Power BI
 
-[Báo cáo Power BI](../powerbi/Olist_Dashboard_Final.pbix) kết nối trực tiếp với Cube Olist Sales trong Olist_OLAP. Cả ba trang chỉ xét đơn delivered. Người xem có thể chọn năm đặt hàng và bang của khách hàng trên từng trang. Giá trị hàng hóa tính bằng BRL và tách riêng phí vận chuyển. Order Count đếm mã đơn duy nhất, còn Item Count đếm dòng mặt hàng.
+[Báo cáo Power BI](../powerbi/Olist_Dashboard.pbix) kết nối trực tiếp với Cube Olist Sales trong Olist_OLAP. Cả ba trang chỉ xét đơn delivered. Người xem có thể chọn năm đặt hàng và bang của khách hàng trên từng trang. Giá trị hàng hóa tính bằng BRL và tách riêng phí vận chuyển. Order Count đếm mã đơn duy nhất, còn Item Count đếm dòng mặt hàng.
 
 ## Tổng quan bán hàng · BQ01, BQ02, BQ04, BQ07
 
