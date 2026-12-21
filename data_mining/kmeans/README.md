@@ -1,6 +1,6 @@
 # K-means RFM • Đặng Như Phong
 
-Mở [kmeans_rfm.ipynb](kmeans_rfm.ipynb) để xem quy trình, bảng và biểu đồ. [Phần viết cho báo cáo](../../docs/phong/kmeans_rfm.md) trình bày lựa chọn K, đặc điểm từng cụm, gợi ý thử nghiệm và hạn chế.
+Mở [kmeans_rfm.ipynb](kmeans_rfm.ipynb) để xem quy trình, bảng và biểu đồ. [Phần viết cho báo cáo](../../docs/kmeans_rfm.md) trình bày lựa chọn K, đặc điểm từng cụm, gợi ý thử nghiệm và hạn chế.
 
 ## Chạy lại
 

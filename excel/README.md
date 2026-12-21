@@ -6,7 +6,7 @@ Mở [BQ_Comparison.xlsx](BQ_Comparison.xlsx) và chọn trang BQ01–BQ10 tươ
 
 Giữ nguyên [olist_pivot.xlsx](olist_pivot.xlsx) đã có 10 PivotTable. Dùng một bản sao tạm của `data/processed/olist.xlsx` để kiểm tra dữ liệu. Giữ nguyên SourceData. Trên bản sao tạm của FactSales, chọn toàn bộ bảng và vào **Data → Sort**. Sắp xếp theo order_id, thêm cấp order_item_id. Chọn **Data → Remove Duplicates**, bật tiêu đề và chỉ đánh dấu hai cột trên cùng lúc. Chụp hộp thoại và thông báo kết quả. Đúng dữ liệu sẽ có 112.650 dòng, không có khóa ghép trùng. Chỉ chọn order_id sẽ làm mất mặt hàng của đơn nhiều sản phẩm.
 
-Ở PreparedData, chụp thanh công thức các ô S2, T2, U2. Kiểm tra ngày lịch, dấu của số ngày giao trễ và trường hợp thiếu ngày. Chụp một dòng Late và một dòng Not eligible. Lưu ảnh thật theo từng bước, ví dụ `docs/phong/screenshots/01_sort.png`.
+Ở PreparedData, chụp thanh công thức các ô S2, T2, U2. Kiểm tra ngày lịch, dấu của số ngày giao trễ và trường hợp thiếu ngày. Chụp một dòng Late và một dòng Not eligible. Lưu ảnh thật theo từng bước, ví dụ `docs/screenshots/01_excel_validation/02_Sort_Configuration.png`.
 
 ## 2. Tạo Data Model trên bản sao mới (chỉ khi cần dựng lại)
 

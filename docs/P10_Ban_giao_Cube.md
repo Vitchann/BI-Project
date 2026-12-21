@@ -11,7 +11,7 @@ Việt cần nhận riêng tệp `Olist_OLAP.abf` (24.580.096 byte) vì Git bỏ
 
 ## Đối chiếu BQ01
 
-Trong SSMS chọn database vừa khôi phục, mở **New Query → MDX** và chạy [BQ01](../../mdx_queries/BQ01.mdx). Với trạng thái `delivered`, kết quả cần có 96.478 đơn, 110.197 mặt hàng và 13.221.498,11 BRL. SSMS có thể hiển thị doanh số làm tròn đến đơn vị.
+Trong SSMS chọn database vừa khôi phục, mở **New Query → MDX** và chạy [BQ01](../mdx_queries/BQ01.mdx). Với trạng thái `delivered`, kết quả cần có 96.478 đơn, 110.197 mặt hàng và 13.221.498,11 BRL. SSMS có thể hiển thị doanh số làm tròn đến đơn vị.
 
 Trong Power BI Desktop chọn **Get Data → SQL Server Analysis Services database**, nhập máy chủ SSAS rồi chọn **Connect live**. Chọn database vừa khôi phục và Cube `Olist Sales`. Tạo bảng gồm Merchandise Value, Order Count và Item Count. Lọc Dim Order Status → Order Status bằng delivered và so với BQ01.
 
@@ -19,4 +19,4 @@ Gửi lại Phong ảnh kết quả cùng tên database đã dùng để xác nh
 
 ## Khi cần cập nhật dữ liệu
 
-Mở [dự án SSAS](../../ssas/Olist_OLAP/Olist_OLAP.slnx). Kiểm tra DS_Olist_DW trỏ đúng kho SQL Server `Olist_DW_Course`, tài khoản dịch vụ SSAS có quyền đọc và đích Deployment đúng với database đã chọn. Chỉ Process Full khi nguồn đã sẵn sàng. Xem [10 truy vấn và kết quả tham chiếu](../../mdx_queries/README.md).
+Mở [dự án SSAS](../ssas/Olist_OLAP/Olist_OLAP.slnx). Kiểm tra DS_Olist_DW trỏ đúng kho SQL Server `Olist_DW_Course`, tài khoản dịch vụ SSAS có quyền đọc và đích Deployment đúng với database đã chọn. Chỉ Process Full khi nguồn đã sẵn sàng. Xem [10 truy vấn và kết quả tham chiếu](../mdx_queries/README.md).
