@@ -1,0 +1,9 @@
+SELECT {
+    [Measures].[Merchandise Value], [Measures].[Order Count]
+} ON COLUMNS,
+    GENERATE(
+        [Dim Date].[Year Month].[Year Month].MEMBERS,
+        NONEMPTY({[Dim Date].[Year Month].CURRENTMEMBER}, [Measures].[Merchandise Value])
+    ) ON ROWS
+FROM [Olist Sales]
+WHERE ([Dim Order Status].[Order Status].&[delivered]);

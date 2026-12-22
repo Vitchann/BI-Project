@@ -1,0 +1,11 @@
+SELECT {
+    [Measures].[Merchandise Value]
+} ON COLUMNS,
+  TOPCOUNT(
+    GENERATE(
+        [Dim Seller].[Seller Id].[Seller Id].MEMBERS,
+        NONEMPTY({[Dim Seller].[Seller Id].CURRENTMEMBER}, [Measures].[Merchandise Value])
+    ),
+    10, [Measures].[Merchandise Value]) ON ROWS
+FROM [Olist Sales]
+WHERE ([Dim Order Status].[Order Status].&[delivered]);

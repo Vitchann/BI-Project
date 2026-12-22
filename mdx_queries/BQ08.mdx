@@ -1,0 +1,11 @@
+SELECT {
+    [Measures].[Total Freight]
+} ON COLUMNS,
+  ORDER(
+    GENERATE(
+        [Dim Customer].[Customer State].[Customer State].MEMBERS,
+        NONEMPTY({[Dim Customer].[Customer State].CURRENTMEMBER}, [Measures].[Total Freight])
+    ),
+    [Measures].[Total Freight], BDESC) ON ROWS
+FROM [Olist Sales]
+WHERE ([Dim Order Status].[Order Status].&[delivered]);

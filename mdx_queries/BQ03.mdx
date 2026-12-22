@@ -1,0 +1,11 @@
+SELECT {
+    [Measures].[Merchandise Value]
+} ON COLUMNS,
+  TOPCOUNT(
+    GENERATE(
+        [Dim Product].[Product Category Name English].[Product Category Name English].MEMBERS,
+        NONEMPTY({[Dim Product].[Product Category Name English].CURRENTMEMBER}, [Measures].[Merchandise Value])
+    ),
+    10, [Measures].[Merchandise Value]) ON ROWS
+FROM [Olist Sales]
+WHERE ([Dim Order Status].[Order Status].&[delivered]);

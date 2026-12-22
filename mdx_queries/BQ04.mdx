@@ -1,0 +1,11 @@
+SELECT {
+    [Measures].[Merchandise Value]
+} ON COLUMNS,
+  ORDER(
+    GENERATE(
+        [Dim Customer].[Customer State].[Customer State].MEMBERS,
+        NONEMPTY({[Dim Customer].[Customer State].CURRENTMEMBER}, [Measures].[Merchandise Value])
+    ),
+    [Measures].[Merchandise Value], BDESC) ON ROWS
+FROM [Olist Sales]
+WHERE ([Dim Order Status].[Order Status].&[delivered]);

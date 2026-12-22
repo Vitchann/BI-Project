@@ -1,0 +1,10 @@
+SELECT GENERATE(
+    {
+        [Measures].[Merchandise Value],
+        [Measures].[Order Count],
+        [Measures].[Item Count]
+    },
+    {[Measures].CURRENTMEMBER}
+) ON COLUMNS
+FROM [Olist Sales]
+WHERE ([Dim Order Status].[Order Status].&[delivered]);

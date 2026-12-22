@@ -1,0 +1,14 @@
+WITH MEMBER [Measures].[Late Count] AS
+ CoalesceEmpty([Measures].[Late Orders],0)
+MEMBER [Measures].[Eligible Orders] AS
+ [Measures].[Late Count] + CoalesceEmpty([Measures].[On Time Orders],0)
+SELECT {
+    [Measures].[Late Count], [Measures].[Eligible Orders],
+ [Measures].[Late Delivery Rate]
+} ON COLUMNS,
+    GENERATE(
+        [Dim Date].[Year Month].[Year Month].MEMBERS,
+        FILTER({[Dim Date].[Year Month].CURRENTMEMBER}, [Measures].[Eligible Orders] > 0)
+    ) ON ROWS
+FROM [Olist Sales]
+WHERE ([Dim Order Status].[Order Status].&[delivered]);
